@@ -1,0 +1,220 @@
+[
+  {
+    "id": "http://arxiv.org/abs/2312.07264v2",
+    "title": "Dual Structure-Aware Image Filterings for Semi-supervised Medical Image Segmentation",
+    "authors": [
+      "Yuliang Gu",
+      "Zhichao Sun",
+      "Tian Chen",
+      "Xin Xiao",
+      "Yepeng Liu",
+      "Yongchao Xu",
+      "Laurent Najman"
+    ],
+    "primary_category": null,
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "2023-12-12T13:44:53+00:00",
+    "updated": "2024-03-27T14:09:10+00:00",
+    "comments": "",
+    "journal_ref": null,
+    "venue_inferred": null,
+    "summary": "Semi-supervised image segmentation has attracted great attention recently. The key is how to leverage unlabeled images in the training process. Most methods maintain consistent predictions of the unlabeled images under variations (e.g., adding noise/perturbations, or creating alternative versions) in the image and/or model level. In most image-level variation, medical images often have prior structure information, which has not been well explored. In this paper, we propose novel dual structure-aware image filterings (DSAIF) as the image-level variations for semi-supervised medical image segmentation. Motivated by connected filtering that simplifies image via filtering in structure-aware tree-based image representation, we resort to the dual contrast invariant Max-tree and Min-tree representation. Specifically, we propose a novel connected filtering that removes topologically equivalent nodes (i.e. connected components) having no siblings in the Max/Min-tree. This results in two filtered images preserving topologically critical structure. Applying the proposed DSAIF to mutually supervised networks decreases the consensus of their erroneous predictions on unlabeled images. This helps to alleviate the confirmation bias issue of overfitting to noisy pseudo labels of unlabeled images, and thus effectively improves the segmentation performance. Extensive experimental results on three benchmark datasets demonstrate that the proposed method significantly/consistently outperforms some state-of-the-art methods. The source codes will be publicly available.",
+    "html_url": "https://arxiv.org/abs/2312.07264v2",
+    "pdf_url": "https://arxiv.org/pdf/2312.07264v2",
+    "code_urls": [
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [],
+    "figure_status": "not_found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2312.07264v2",
+      "format": "pdf",
+      "pages": 13,
+      "text_pages": 13,
+      "characters": 93145,
+      "bytes": 2736290,
+      "sha256": "04727953cafd82662a0359b0b520232b93845d0a99614703298da10160075ea6"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "论文提出双结构感知图像滤波（DSAIF）作为半监督医学图像分割的图像级扰动：在Max-tree/Min-tree中删除无兄弟节点（拓扑等价于父节点）并过滤小面积节点，重建出USAIF与LSAIF两幅外观不同但拓扑结构与原图一致的图像；再结合单调递增对比度变换（Gamma或Bezier曲线）增加外观多样性。将DSAIF嵌入CPS或MC-Net互监督框架，可降低两网络在错误预测上的一致性，缓解伪标签确认偏差。在LA、Pancreas-NIH、PROMISE12三个数据集上，DSAIF一致提升CPS/MC-Net基线并优于多种SOTA；例如LA 10%标签下CPS+DSAIF达90.20% Dice，较CPS提升3.41%；PROMISE12 10%标签下提升18.27% Dice。消融显示提升主要来自DSAIF而非普通增强；τ=100在LA 10%设置下最佳。局限是训练阶段需额外构建树的CPU时间，推理无额外开销。",
+      "tldr": "",
+      "full_md": "## 1. 问题与动机\n\n半监督医学图像分割的主流做法是一致性正则：对无标签图像施加图像级和/或模型级扰动，要求预测保持一致。现有图像级扰动多为高斯噪声、对抗扰动、CutMix或弱到强增强，但作者指出这些方法没有充分利用医学图像中重要的先验结构信息；同时医学图像分布方差通常小于自然图像，模型更容易在确认偏差下过拟合到噪声伪标签[p. 2]。因此，论文希望设计一种图像级变化：既产生外观差异足够大的两个视图，又保留原图的关键拓扑结构，从而降低两个互监督网络在错误预测上的一致性[p. 2]。\n\n## 2. 方法\n\n### 2.1 总体框架\n\n任务设定为少量有标签图像 $D_l=\\{(x_l,y_l)\\}$ 与大量无标签图像 $D_u=\\{x_u\\}$，$N\\ll M$[p. 4]。框架沿用一致性正则的半监督分割结构，包含图像级变化与模型级变化。图像级变化即DSAIF；模型级变化以CPS（两个同架构、不同初始化的网络 $f_{\\theta_1},f_{\\theta_2}$）为示例，作者说明DSAIF也可用于MC-Net等互监督框架[p. 4][p. 13]。\n\n### 2.2 Max-tree/Min-tree构建\n\n对灰度图 $x$ 按从 $h_{\\max}$ 到 $h_{\\min}$ 阈值分解，得到嵌套上层集 $X_h(x)=\\{v\\in V\\mid x(v)\\ge h\\}$；其连通分量 $P_v^h(x)$ 之间满足包含或不相交关系，由此形成Max-tree，节点对应连通分量，父子关系对应包含关系[p. 4]。Min-tree由下层集 $X_h(x)=\\{v\\in V\\mid x(v)\\le h\\}$ 对偶构建[p. 4]。树可用Union-Find类算法以关于像素数的准线性复杂度构建[p. 4]。\n\n### 2.3 双结构感知图像滤波（DSAIF）\n\n核心观察：叶节点对应局部极大/极小；有多个孩子的节点表示连通分量融合，即拓扑变化；没有兄弟的节点与其父节点拓扑等价。因此删除所有无兄弟节点不会改变图像拓扑结构，只保留拓扑关键节点[p. 5]。重建后的图像分别称USAIF（基于Max-tree）和LSAIF（基于Min-tree），二者拓扑结构与原图相同但外观差异明显[p. 5]。图2给出示意：红色标记的无兄弟节点被删除，重建图像中同一输入灰度可映射到不同输出灰度（如A和E），这与Gamma校正等逐灰度单调变换不同[p. 5]。\n\n算法1描述实现：先计算树；统计面积大于阈值 $\\tau$ 的节点的孩子数；面积不大于 $\\tau$ 的节点标记删除；若某父节点只有一个有效孩子，则该孩子也删除；对每个像素找到包含它的最小节点，若被删除则沿父链上溯，输出该节点灰度[p. 7]。$\\tau$ 用于去除可能由噪声引起、不贡献拓扑变化的小区域[p. 5]。\n\n### 2.4 对比度不变性增强\n\nMax/Min-tree对单调递增对比度变化不变。作者在DSAIF前对每幅训练图像施加单调递增对比度变换：Gamma校正时独立随机采样两个 $[0.5,1.5]$ 内的Gamma值；或使用三次Bezier曲线\n\n$$B(t)=(1-t)^3P_0+3(1-t)^2tP_1+3(1-t)t^2P_2+t^3P_3,\\ t\\in[0,1],$$\n\n固定 $P_0=(-1,-1)$、$P_3=(1,1)$，令 $P_1=(-z,z)$、$P_2=(z,-z)$，每轮从 $\\{0,0.5,0.75\\}$ 随机选 $z_1,z_2$ 生成两个变换[p. 6]。这样可在保持拓扑结构的同时进一步增加外观多样性（图3）[p. 6]。\n\n### 2.5 互监督损失\n\n对每幅图像生成两个保持拓扑的视图 $x_1,x_2$，分别输入两个网络。有标签损失为\n\n$$L_s=\\ell_{ce}(p_{l1},y_l)+\\ell_{dc}(p_{l1},y_l)+\\ell_{ce}(p_{l2},y_l)+\\ell_{dc}(p_{l2},y_l),$$\n\n无标签损失为\n\n$$L_u=\\ell_{ce}(p_{u1},\\hat y_2)+\\ell_{ce}(p_{u2},\\hat y_1),$$\n\n总损失 $L=L_s+\\lambda L_u$，其中 $\\hat y_1,\\hat y_2$ 为另一网络预测的伪标签，$\\lambda$ 为平衡权重[p. 6]。\n\n## 3. 贡献\n\n作者主张的贡献有三点：1）提出DSAIF作为图像级变化，产生两幅外观差异大但拓扑结构与原图相同的图像；2）利用Max/Min-tree的对比度不变性，在DSAIF前施加单调递增对比度变化以增加外观多样性；3）在三个基准数据集上显著/一致优于部分SOTA，尤其仅用20%有标签图像即可达到接近全量数据的性能[p. 2]。\n\n我的解读：方法的新颖点主要在于把连通滤波中的“删除无兄弟节点”操作重新解释为半监督分割的图像级扰动，并用双树（Max/Min）提供互补视图；其有效性依赖于“错误预测在两种结构保持视图下不一致”这一经验假设，而非严格理论保证。\n\n## 4. 实验与结果\n\n### 4.1 数据集与设置\n\n- LA：100例MRI，80训练/20测试[p. 7]。\n- Pancreas-NIH：82例3D腹部CT，62训练/20测试[p. 7]。\n- PROMISE12：50例T2 MRI，35训练/5验证/10测试，因层间分辨率低按2D逐层分割[p. 7]。\n\n评价指标为Dice、Jaccard（JAC）、95% Hausdorff距离（95HD）、平均表面距离（ASD）[p. 7]。优化器SGD，学习率 $10^{-2}$，权重衰减 $10^{-4}$；$\\lambda$ 采用时间相关高斯预热函数；3D用V-Net、2D用U-Net作为骨干，遵循MC-Net+设置；$\\tau$ 在2D为50、3D为100；使用PyTorch和两块RTX 3090[p. 7]。\n\n### 4.2 主要结果\n\nLA（表1）：10%标签下CPS+DSAIF为90.20% Dice、82.22% JAC、6.72 95HD、1.77 ASD；CPS基线为86.79% Dice、77.05% JAC、14.19 95HD、4.25 ASD，提升3.41% Dice和5.17% JAC[p. 8]。20%标签下CPS+DSAIF为91.20% Dice、83.90% JAC、5.49 95HD、1.57 ASD；MC-Net+DSAIF为91.63% Dice、84.61% JAC、5.33 95HD、1.35 ASD[p. 8]。作者称20%标签达到全量数据约99.8%的Dice性能[p. 8]。\n\nPancreas-NIH（表2）：10%标签下CPS+DSAIF为80.91% Dice、68.31% JAC、7.67 95HD、2.18 ASD；CPS基线为74.95% Dice、60.86% JAC、13.49 95HD、4.59 ASD，提升5.96% Dice和7.45% JAC[p. 8]。20%标签下CPS+DSAIF为82.66% Dice、70.75% JAC、7.11 95HD、1.75 ASD[p. 8]。作者称20%标签达到全量数据约99.9%的Dice性能[p. 8]。\n\nPROMISE12（表3）：10%标签下CPS+DSAIF为81.82% Dice、69.75% JAC、5.14 95HD、1.42 ASD；CPS基线为63.55% Dice、48.08% JAC、40.50 95HD、12.20 ASD，提升18.27% Dice和21.67% JAC[p. 9]。20%标签下CPS+DSAIF为83.99% Dice、72.88% JAC、5.04 95HD、1.24 ASD；CPS基线为72.06% Dice、59.53% JAC、9.55 95HD、1.71 ASD，提升11.93% Dice和13.35% JAC[p. 9]。作者称20%标签达到全量数据约99.2%的Dice性能[p. 9]。\n\n### 4.3 消融\n\nLA 10%标签、CPS基线（表4）：仅加单调对比度变化和随机旋转，Dice从86.79%到87.20%，提升不显著；仅加DSAIF到87.20%？原文表4显示CPS+DSAIF为88.17% Dice、79.02% JAC、11.26 95HD、3.02 ASD，作者称较基线提升1.38% Dice和1.97% JAC；两者结合为90.20% Dice、82.22% JAC、6.72 95HD、1.77 ASD，作者称提升3.0% Dice和4.54% JAC，并归因于DSAIF[p. 9]。\n\n面积阈值 $\\tau$（表5）：在LA 10%设置下，$\\tau=0,50,100,150,200$ 对应Dice为89.23、90.03、90.33、89.76、89.01，$\\tau=100$ 最佳；作者称过小对噪声敏感、过大可能滤掉重要区域[p. 9]。\n\n### 4.4 域泛化\n\n在PROMISE12上训练、在NCI-ISBI13的Site A/B测试（表6）：10%标签下，DSAIF较仅用单调对比度变化的基线在Site A提升11.56% Dice和9.16% JAC，在Site B提升8.61% Dice和7.53% JAC；20%标签下Site A提升4.77% Dice和4.76% JAC，Site B提升9.02% Dice和8.39% JAC[p. 9]。\n\n### 4.5 确认偏差分析\n\n作者定义两网络错误预测集合 $E_1,E_2$ 的Dice一致性 $D_e=2|E_1\\cap E_2|/(|E_1|+|E_2|)$，并在PROMISE12训练中比较（图6）；同时展示无标签图像上网络输出与真值的Dice随迭代变化（图7）。作者称DSAIF降低错误预测一致性并改善伪标签质量[p. 10]。这些图的具体数值在正文中未给出，无法从文本核实。\n\n## 5. 评估\n\n支持的结论：在三个数据集、两种标签预算下，DSAIF一致提升CPS和MC-Net基线，并在报告的数字上优于所列SOTA；消融支持“提升主要来自DSAIF而非普通增强”的作者解释；域泛化实验支持跨站点有效性。\n\n局限与缺失证据：作者明确承认DSAIF在训练阶段需要额外时间构建Max/Min-tree（当前为CPU实现，GPU算法不支持3D），但推理无额外开销[p. 10]。未报告训练时间增量、树构建耗时、内存开销；未报告$\\lambda$预热的具体参数；未报告DSAIF在更多互监督框架上的系统实验（仅补充材料给出MC-Net流程）；图6/图7的定量数值未在正文列出；部分表格因PDF排版难以逐项核对，本文只引用正文明确陈述的数字。\n\n## 6. 复现\n\n已报告：SGD，学习率 $10^{-2}$，权重衰减 $10^{-4}$；$\\lambda$ 为时间相关高斯预热；3D V-Net、2D U-Net；$\\tau$ 2D=50、3D=100；Gamma范围 $[0.5,1.5]$；Bezier的 $z\\in\\{0,0.5,0.75\\}$；LA 80/20、Pancreas 62/20、PROMISE12 35/5/10划分；PROMISE12按2D切片；两块RTX 3090[p. 6][p. 7]。\n\n未报告：具体训练迭代数/epoch、批大小、图像预处理与重采样细节、$\\lambda$预热的高斯参数、随机种子、树构建所用库或实现、DSAIF在线/离线策略、推理时是否使用双网络集成。复现时需自行确定这些设置。",
+      "source": "fulltext"
+    }
+  },
+  {
+    "id": "http://arxiv.org/abs/2403.18271v1",
+    "title": "Unleashing the Potential of SAM for Medical Adaptation via Hierarchical Decoding",
+    "authors": [
+      "Zhiheng Cheng",
+      "Qingyue Wei",
+      "Hongru Zhu",
+      "Yan Wang",
+      "Liangqiong Qu",
+      "Wei Shao",
+      "Yuyin Zhou"
+    ],
+    "primary_category": null,
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "2024-03-27T05:55:16+00:00",
+    "updated": "2024-03-27T05:55:16+00:00",
+    "comments": "CVPR 2024",
+    "journal_ref": null,
+    "venue_inferred": "CVPR 2024",
+    "summary": "The Segment Anything Model (SAM) has garnered significant attention for its versatile segmentation abilities and intuitive prompt-based interface. However, its application in medical imaging presents challenges, requiring either substantial training costs and extensive medical datasets for full model fine-tuning or high-quality prompts for optimal performance. This paper introduces H-SAM: a prompt-free adaptation of SAM tailored for efficient fine-tuning of medical images via a two-stage hierarchical decoding procedure. In the initial stage, H-SAM employs SAM's original decoder to generate a prior probabilistic mask, guiding a more intricate decoding process in the second stage. Specifically, we propose two key designs: 1) A class-balanced, mask-guided self-attention mechanism addressing the unbalanced label distribution, enhancing image embedding; 2) A learnable mask cross-attention mechanism spatially modulating the interplay among different image regions based on the prior mask. Moreover, the inclusion of a hierarchical pixel decoder in H-SAM enhances its proficiency in capturing fine-grained and localized details. This approach enables SAM to effectively integrate learned medical priors, facilitating enhanced adaptation for medical image segmentation with limited samples. Our H-SAM demonstrates a 4.78% improvement in average Dice compared to existing prompt-free SAM variants for multi-organ segmentation using only 10% of 2D slices. Notably, without using any unlabeled data, H-SAM even outperforms state-of-the-art semi-supervised models relying on extensive unlabeled training data across various medical datasets. Our code is available at https://github.com/Cccccczh404/H-SAM.",
+    "html_url": "https://arxiv.org/abs/2403.18271v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.18271v1",
+    "code_urls": [
+      "https://github.com/Cccccczh404/H-SAM",
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [],
+    "figure_status": "not_found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2403.18271v1",
+      "format": "pdf",
+      "pages": 16,
+      "text_pages": 16,
+      "characters": 87984,
+      "bytes": 2262920,
+      "sha256": "af1356c197da1b5d111a62e634436270c23309663ba269e7add9a8f888a4f630"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "H-SAM 是一种无需提示（prompt-free）的 SAM 医学图像适配方法：冻结 SAM 图像编码器并插入 LoRA，用 SAM 原解码器产生先验概率掩码，再经第二阶段分层解码（类别平衡掩码引导自注意力 CMAttn、可学习掩码交叉注意力、带跳连的分层像素解码器）细化分割。在 Synapse 多器官 CT 上仅用 10% 2D 切片时平均 Dice 达 80.35%，比 SAMed 的 75.57% 高 4.78 个百分点；全监督下为 86.49%。在 LA（4 例标注）和 PROMISE12（3 例标注）上分别达 89.22% 和 87.27%，且训练未使用任何无标注数据。消融显示三项设计各自带来约 1.2%–2.2% 的 Dice 提升。",
+      "tldr": "",
+      "full_md": "## 1. 问题与动机\n\nSAM 在自然图像上具备强零样本分割能力，但在医学图像上零样本性能明显下降，原因是其预训练主要基于自然图像 [p. 2]。把 SAM 完全在医学数据上重训成本高且易过拟合单一数据集；已有适配工作多采用带提示（点/框）的 SAM 变体，而测试时的高质量提示需要医学专家知识、耗时且易含噪声 [p. 2]。无提示（prompt-free）适配方法（如 AutoSAM、SAMed）虽避免提示依赖，但因缺少提示所携带的医学先验，效果通常较差 [p. 2]。作者因此提出 H-SAM：在冻结图像编码器、仅用 LoRA 微调的前提下，通过两阶段分层解码把第一阶段预测的概率掩码作为先验，引导第二阶段更精细的解码，以在少量标注样本下提升医学分割 [p. 2–3]。\n\n## 2. 方法\n\n**整体流程**：输入尺寸 W×H 的图像 I，输出同尺寸的逐像素类别图，与真值 gt 对齐 [p. 3]。框架基于 SAM，由 LoRA 适配的图像编码器和两阶段分层解码器组成（图 2，[p. 3]）。\n\n**LoRA 图像编码器**：保留 SAM 原图像编码器并冻结全部层，按 SAMed 的实现加入由两个低秩矩阵组成的可训练旁路；旁路先把 Transformer 特征压缩到低秩空间，再投影回冻结块的输出通道，训练中只更新这些旁路矩阵 [p. 3]。提示编码器不需要任何提示，训练时仅更新一个默认嵌入 [p. 4]。\n\n**第一阶段**：用 SAM 原始 mask decoder（Transformer decoder + pixel decoder）生成先验概率掩码，作为第二阶段引导 [p. 4]。\n\n**第二阶段与两个关键模块**：\n- **CMAttn（类别平衡、掩码引导自注意力，图 3，[p. 4]）**：以第一阶段上采样得到的掩码特征作为输入，在自注意力前做类别平衡增强：对归一化掩码特征 P 按类别样本频率的倒数设置方差加入高斯噪声，即 P(gt==i) += N(0, var(i))，var 离线计算并存储 [p. 4]。自注意力后用线性层压缩通道，将掩码特征与输入图像嵌入做 Hadamard 积 ⊙，并保留残差路径 [p. 4]。其目的是缓解头类实例多、尾类实例少的不平衡。\n- **可学习掩码交叉注意力（图 4，[p. 5]）**：原始 mask-attention 为 X = softmax(t(M)+KQ^T)V + X，其中 t(M) 把二值掩码 {0,1} 映射到 {−∞,0}；作者指出其两个局限：M 的梯度经 t(M) 消失，且二值掩码不区分前景像素 [p. 4]。H-SAM 改为 X = M ⊙ softmax(KQ^T)V + X，M 为未变换的概率图并缩放到与显著性图相同分辨率，用逐元素乘积让掩码外区域以近零概率被忽略，同时保留梯度 [p. 5]。\n\n**分层像素解码器**：SAM 原像素解码器直接把图像嵌入上采样到 H/4×W/4，作者认为该分辨率难以捕捉精细局部细节和小目标 [p. 5]。H-SAM 仅在像素解码器部分采用 U 形结构，两个连续像素解码器通过跳连把第一阶段特征并入第二阶段，并把分辨率从 H/4×W/4 上采样到 H×W [p. 5]。\n\n**损失与深监督**：L = λce·Lce + λdice·Ldice，Lce 为逐像素分类（二元交叉熵）损失，Ldice 为 Dice 损失 [p. 5]。两阶段各有权重 λw：Ltotal = λw·Lstage1 + (1−λw)·Lstage2，λw 从 0.8 指数衰减，衰减系数 0.005 [p. 5]。第一阶段输出由 1/4 分辨率真值监督，第二阶段由全分辨率真值监督；最终输出为两阶段概率的平均集成 [p. 5]。补充材料给出另一组设置：λw 从 0.4 衰减到 0、共 300 epoch，Ldice 权重 0.9、Lce 权重 0.1 [p. 13]。正文与补充材料在 λw 初值（0.8 vs 0.4）和损失权重表述上不一致，论文未解释。\n\n## 3. 贡献\n\n作者主张的新颖点：一是两阶段分层解码，用第一阶段概率掩码作为先验引导第二阶段；二是类别平衡、掩码引导的自注意力 CMAttn；三是可学习的掩码交叉注意力；四是带跳连的分层像素解码器 [p. 2–5]。作者将其与 SAMed 等无提示 SAM 适配方法区分，强调引入医学先验的分层解码 [p. 2]。我的解读：核心增量在于解码器侧的先验复用与掩码注意力改造，编码器侧沿用 SAMed 的 LoRA 方案，因此性能提升主要来自解码设计而非新的预训练或编码器结构；这一点由消融实验支持（见下）。\n\n## 4. 实验与结果\n\n**数据集与划分**：Synapse 多器官 CT（MICCAI 2015 挑战数据，共 3779 张轴位增强腹部 CT，训练集 2212 张；按 TransUnet/SAMed 划分为 18 例训练、12 例测试，评估 8 个腹部器官）[p. 5–6]。LA 数据集（2018 心房分割挑战，80 例训练/20 例评估，取 4 例即 5% 作为标注数据，其余训练扫描视为无标注但 H-SAM 不使用）[p. 6]。PROMISE12 前列腺 MRI（50 例 3D T2 加权图像，40/10 划分，取 3 例标注，其余 37 例为无标注但不使用）[p. 6]。指标为 Dice 和平均 Hausdorff 距离（HD）[p. 5]。\n\n**训练设置**：PyTorch，4 块 NVIDIA RTX A5000；数据增强为弹性形变、旋转、缩放；损失为交叉熵 + Dice；LoRA rank=4；少样本与全监督分别用 ViT-B 和 ViT-L 骨干；全监督 Synapse 用 224×224 分辨率以公平对比，少样本用 512×512；最多 300 epoch；AdamW，β1=0.9、β2=0.999、weight decay=0.1 [p. 6]。补充材料：初始学习率 0.0025、batch size 32、warmup 250 [p. 13]。\n\n**Synapse 少样本（10% 切片）**：H-SAM 平均 Dice 80.35%、HD 15.54；对比 AutoSAM 55.69%（HD 31.67）、SAM Adapter 58.28%（HD 54.22）、SAMed 75.57%（HD 23.02）[p. 6, 表 1]。作者称相对其他无提示 SAM 变体提升约 5%，摘要给出 4.78% 的平均 Dice 提升 [p. 1, 6]。\n\n**Synapse 全监督**：H-SAM 平均 Dice 86.49%、HD 8.18；对比 SAMed 81.88%（HD 20.64）、AutoSAM 62.08%、SAM Adapter 72.80%、TransUnet 77.48%、SwinUnet 79.13%、TransDeepLab 80.16%、DAE-Former 82.43%、MERIT 84.90% [p. 6, 表 1]。摘要称全监督下相对无提示 SAM 变体提升 3.48% [p. 1]。\n\n**LA（4 例标注）**：H-SAM 89.22%，SAMed 87.72%，AutoSAM 82.79%，SAM Adapter 75.45%，nnUnet 84.22%；半监督方法 UA-MT 82.26%、MC-Net 82.48%、SS-Net 83.59%、BCP 88.02%、MLB-Seg 78.27% [p. 7, 表 2]。作者强调 H-SAM 未用无标注数据仍超过使用 76 例无标注扫描的半监督方法 [p. 7]。\n\n**PROMISE12（3 例标注）**：H-SAM 87.27%，SAMed 86.00%，AutoSAM 74.73%，SAM Adapter 68.40%，nnUnet 64.02%；半监督 MLB-Seg 77.71%、BCP 78.76%、SS-Net 78.58%、UA-MT 65.05% 等 [p. 7, 表 3]。作者称相对 MLB-Seg 提升约 10.94% [p. 7]。\n\n**消融（Synapse 少样本，表 4/5/11）**：基线（无三项设计）75.57%；仅可学习掩码注意力 77.68%（+2.1%）；仅 CMAttn 76.77%（+1.2%）；仅分层像素解码器 77.71%（+2.2%）；可学习掩码注意力 + CMAttn 78.76%（+3.2%）；可学习掩码注意力 + 分层像素解码器 78.58%（+3.0%）；CMAttn + 分层像素解码器 79.03%（+3.5%）；三者全开 80.35% [p. 7–8, 13, 15]。表 5 比较普通交叉注意力、不可学习掩码注意力与可学习掩码注意力，作者称不可学习版本因缺少梯度回传提升很小，可学习版本带来 2.1% 提升 [p. 7–8]。补充材料表 11 给出逐器官结果，例如仅可学习掩码注意力时 Liver 达 94.43%，三者组合时 Pancreas 58.18%、Aorta 84.37% [p. 13, 15]。\n\n**效率分析（表 6）**：SAMed 2/4/6 层 Transformer 分别为 108.8M/112.5M/116.2M 参数、Dice 75.57%/76.80%/78.05%；SAM Adapter 131.5M、72.80%；H-SAM 112.3M、80.35% [p. 8]。作者称 H-SAM 训练成本约等于 SAMed 加一个轻量 mask decoder，并以更少参数优于 SAM Adapter 7.5% [p. 8]。\n\n**其他**：补充材料表 9 报告 Synapse 按 volume 选择 5 例（30%）标注时 H-SAM 79.36%，对比 MagicNet 75.53%、UA-MT 61.20%、SS-Net 56.74% [p. 14]。表 10 的 LoRA rank 消融显示 rank=4 时 80.35%，rank 1/8/16 分别为 71.14/79.15/76.14 [p. 14]。定性结果（图 5–8）称 H-SAM 噪声更少、小器官更准，并展示了一个第二阶段继承第一阶段错误先验的失败案例 [p. 8, 14, 16]。\n\n## 5. 评估\n\n支持的结论：在报告的数据划分与少样本设置下，H-SAM 在 Synapse、LA、PROMISE12 上均优于所列无提示 SAM 变体，且未使用无标注数据；消融支持三项解码设计各自有效，组合后增益最大 [p. 6–8, 13–15]。需要注意：表 1 中部分单元格排版拥挤，个别数字（如少样本行中 HD 与 Dice 的对应）在文本中不易完全辨认，应以原表为准；正文与补充材料的 λw 初值、损失权重不一致 [p. 5, 13]；少样本 Synapse 采用按切片随机选 10%（221 张）而非按病例划分，与按病例划分的补充实验（表 9）设置不同 [p. 6, 13–14]；LA/PROMISE12 的对比中半监督方法使用了额外无标注数据，比较条件并不对等，作者已说明但未做同数据量对照。论文未报告多次运行的方差（表 1 仅全监督 H-SAM 行给出标准差）、未报告推理耗时，也未在更多模态/数据集上验证泛化性。\n\n## 6. 复现\n\n已报告：PyTorch；4×RTX A5000；LoRA rank=4，冻结图像编码器，仅更新 LoRA 旁路与默认提示嵌入；ViT-B（少样本）/ViT-L（全监督）；Synapse 少样本 512×512、全监督 224×224；LA 与 PROMISE12 为 512×512；最多 300 epoch；AdamW（β1=0.9，β2=0.999，weight decay=0.1）；初始学习率 0.0025、batch size 32、warmup 250；损失权重 Ldice=0.9、Lce=0.1；λw 从 0.4 指数衰减到 0（补充材料）或从 0.8 衰减（正文），需以代码为准；第一阶段用 1/4 分辨率真值监督，最终输出为两阶段平均 [p. 5–6, 13]。数据划分与预处理分别遵循 TransUnet/SAMed（Synapse）、UA-MT/BCP（LA）、MLB-Seg（PROMISE12）[p. 5–6]。未报告：具体 LoRA 注入的层位置与缩放系数、优化器之外的训练细节（如是否混合精度）、推理时间与显存占用、随机种子与重复次数；代码链接为 https://github.com/Cccccczh404/H-SAM [p. 1]。",
+      "source": "fulltext"
+    }
+  },
+  {
+    "id": "http://arxiv.org/abs/2403.16009v1",
+    "title": "SM2C: Boost the Semi-supervised Segmentation for Medical Image by using Meta Pseudo Labels and Mixed Images",
+    "authors": [
+      "Yifei Wang",
+      "Chuhong Zhu"
+    ],
+    "primary_category": null,
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "2024-03-24T04:39:40+00:00",
+    "updated": "2024-03-24T04:39:40+00:00",
+    "comments": "",
+    "journal_ref": null,
+    "venue_inferred": null,
+    "summary": "Recently, machine learning-based semantic segmentation algorithms have demonstrated their potential to accurately segment regions and contours in medical images, allowing the precise location of anatomical structures and abnormalities. Although medical images are difficult to acquire and annotate, semi-supervised learning methods are efficient in dealing with the scarcity of labeled data. However, overfitting is almost inevitable due to the limited images for training. Furthermore, the intricate shapes of organs and lesions in medical images introduce additional complexity in different cases, preventing networks from acquiring a strong ability to generalize. To this end, we introduce a novel method called Scaling-up Mix with Multi-Class (SM2C). This method uses three strategies - scaling-up image size, multi-class mixing, and object shape jittering - to improve the ability to learn semantic features within medical images. By diversifying the shape of the segmentation objects and enriching the semantic information within each sample, the SM2C demonstrates its potential, especially in the training of unlabelled data. Extensive experiments demonstrate the effectiveness of the SM2C on three benchmark medical image segmentation datasets. The proposed framework shows significant improvements over state-of-the-art counterparts.",
+    "html_url": "https://arxiv.org/abs/2403.16009v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.16009v1",
+    "code_urls": [
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [
+      {
+        "filename": "46d16b3d6cc37a68c30ecf74.png",
+        "number": 5,
+        "page": 5,
+        "caption": "Figure 5: Illustration of the application of SM2C in a semi-supervised framework based on MPL. The framework consists of two networks: the teacher network and the studentnetwork. The teacher network generates pseudo-labels for unlabelled images and thestudentnetworktrainsonthesesamples. Ineachiteration,thefeedbackgeneratedbythestudentnetworkguidesthetraining of the teacher network. In addition, the UDA part, based on SM2C, allows the teacher network to be trained on unlabelled",
+        "kind": "figure",
+        "source_url": "https://arxiv.org/pdf/2403.16009v1#page=5",
+        "sha256": "46d16b3d6cc37a68c30ecf74f0f5b2def23315250c072931a5173c758f1597ca",
+        "width": 1272,
+        "height": 774,
+        "bytes": 167977
+      }
+    ],
+    "figure_status": "found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2403.16009v1",
+      "format": "pdf",
+      "pages": 14,
+      "text_pages": 14,
+      "characters": 85375,
+      "bytes": 8690886,
+      "sha256": "4fdab77f40091428c34f05deee50f680ee23afdec8e0cce935c80f409c412054"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "论文提出SM2C数据增强方法，包含放大拼接（Scaling-up Mix）、多类混合（Multi-Class Mix）和对象形变抖动（Multi-Class-Jittering Mix）三个组件，并将其嵌入Meta Pseudo Labels（MPL）半监督框架，以提升医学图像分割在标注稀缺下的泛化能力。在ACDC、SCGM和Prostate三个数据集上，SM2C在3例/7例标注设置下多数指标优于CPS、MT、CT-CT、S4CVnet等基线；ACDC 7例标注下平均DSC达90.15%、HD95为1.62mm，接近全监督的91.73%/1.63mm。消融显示三组件组合最优，但额外叠加常规增强、cutout或颜色扰动反而降低性能；部分轮廓指标（如LV/Myo的HD）并非全面领先，作者将其归因于强增强对复杂轮廓学习的干扰。",
+      "tldr": "",
+      "full_md": "## 1. 问题与动机\n\n医学图像语义分割依赖像素级标注，而专家标注成本高，形成数据瓶颈。半监督学习（SSL）通过引入无标注图像缓解该问题，主流路线包括一致性正则化与伪标签/多模型协同。作者指出：伪标签框架中教师网络主要从少量标注图像学习，难以生成可靠伪标签；同时医学图像存在器官/病灶形状复杂、切片间形态差异大、部分类别在某些切片中缺失导致的类间不平衡（如心脏基底段缺少RV等结构，见Figure 1，[p. 1]）。因此需要一种能同时增强区域语义与轮廓学习、并适用于无标注数据训练的扰动/增强方法。\n\n作者认为传统分类导向增强（旋转、翻转、缩放、颜色变换、高斯噪声）在分割中因类间低密度区域而效果有限，而Mixup、CutMix、CowMix、ClassMix等混合方法虽提升多样性，却可能破坏对象轮廓完整性，且未针对医学图像的多类结构做专门设计（[p. 3]）。\n\n## 2. 方法\n\n### 2.1 问题设定\n数据分为标注集 D_l={(x_i,y_i)} 与无标注集 D_u={x_j}，N_l≪N_u；教师网络 f_T(θ_T) 与学生网络 f_S(θ_S) 参数独立更新（[p. 4]）。\n\n### 2.2 Scaling-up Mix\n随机选4张无标注图像 x0–x3，统一尺寸后按 x=Concat(x0,x1,x2,x3) 拼接，得到4倍于单图尺寸的输入（式1，[p. 4]；Figure 3，[p. 4]）。其目的不是简单增大batch，而是让单张输入包含4组分割对象、更复杂上下文，迫使网络在更大范围内识别更多对象，并降低某类对象缺失的概率。作者强调这与单纯增大batch size不同，引用Keskar等关于大batch可能泛化更差的观点（[p. 4]）。\n\n### 2.3 Multi-Class Mix\n对每张图 x_i，从其余图像中裁剪对象区域并粘贴进来：M=Σ_{k≠i}M_k，x̃_i=(1−M)⊙x_i+Σ_{k≠i}(M_k⊙x_k)（式2–3，[p. 4]）。M_k 来自标注或网络预测的二值掩码（1为对象、0为背景），随机选择类别，用逐元素乘⊙提取并粘贴。与CutMix的矩形块不同，该操作保留对象轮廓结构，同时增加单图内对象数量与背景多样性（[p. 4]）。\n\n### 2.4 Multi-Class-Jittering Mix\n对提取出的对象掩码施加仿射变换：M_i′=A(s,r,f,θ)·M_i（式4，[p. 6]），其中 s、θ、f、t、r 分别调节尺寸、旋转、翻转、平移和长宽比。旋转/翻转促使网络适应更广的数据集，尺寸/平移/长宽比模拟不同患者与设备造成的形态差异（[p. 6]；Figure 4，[p. 5]）。整体流程为：先对多图对象做形变，再执行Multi-Class Mix，最后Scaling-up拼接（Figure 2，[p. 2]；Algorithm 1，[p. 6]）。\n\n### 2.5 半监督框架与损失\n基于MPL：学生用教师伪标签做监督，L_u^S=ℓ_ce(f_S(x_u;θ_S^(t)), f_T(x_u;θ_T))（式5），并按式6更新。教师总损失 L_T=L_T^l+L_T^u+L_T^feedback（式7）：L_T^l 为标注图像上的交叉熵（式8）；L_T^u 为UDA一致性损失 L_u^T=ω·ℓ_cons(f_T(aug(x_u)), aug(f_T(x_u)))（式9），aug即SM2C，且要求图像与伪标签经过相同增强；L_T^feedback 用学生标注损失对学生参数更新的梯度反传，使教师参数可依据学生表现更新（式10–11，[p. 6]）。Figure 5（[p. 5]）展示教师生成伪标签、学生训练、反馈指导教师的闭环。\n\n## 3. 贡献\n\n作者声称的贡献有三点（[p. 2]）：(1) 提出SM2C，在图像尺寸与对象形状两个维度提升样本多样性，使模型更关注区域与轮廓；(2) 在三个医学数据集上优于其他流行半监督框架；(3) 通过消融验证三个组件各自作用并讨论不同增强方法。\n\n我的解读：核心新颖性在于把“对象级混合+形变+四图拼接放大”组合成一种面向分割的增强，并作为MPL教师UDA分支的扰动；其价值更多来自工程组合与医学场景适配，而非全新的半监督学习理论。\n\n## 4. 实验与结果\n\n### 4.1 数据集与设置\n- ACDC：200张短轴心脏cine-MRI，100名患者，ED/ES两期；训练/验证/测试=140/20/40；2D分割LV、RV、Myo（[p. 7]）。\n- SCGM：四个中心各20例，每中心10例有标注；划分标注4例、无标注28例、验证4例、测试4例；2D下57张标注、383张无标注（[p. 7]）。\n- Prostate：48例多参数MRI（32例有GT），划分标注4例、无标注24例、测试4例（[p. 7]）。\n预处理：像素归一化到[0,1]，缩放至256×256；标准增强含±20°随机旋转与随机翻转（[p. 7]）。\n训练：教师与学生均为U-Net同架构，poly学习率策略，初始学习率0.01；U-Net预训练于各数据集标注样本；总迭代30k；标注与无标注batch size均为6；PyTorch，4×NVIDIA 3090（24GB）（[p. 7]）。指标为DSC与HD（文中表格标为HD95），报告均值与标准差（[p. 7]）。\n\n### 4.2 对比结果\nACDC（Table 1，[p. 10]）：3例标注下，所提方法平均DSC 85.19%、HD95 4.80mm，优于S4CVnet的69.98%/3.35mm（DSC高约15个百分点，但HD更高）、CT-CT的69.11%/6.51mm；7例标注下平均DSC 90.15%、HD95 1.62mm，S4CVnet为87.1%/4.51mm，全监督FS为91.73%/1.63mm。作者称7例下平均DSC约提升3%、HD降低约3mm（[p. 7]）。但LV与Myo的HD在3例设置下高于S4CVnet（LV 6.79 vs 3.17；Myo 3.41 vs 1.37），作者归因于复杂形状与强增强可能妨碍教师学习（[p. 7]）。\nSCGM（Table 2，[p. 10]）：灰质DSC 82.55%、HD 1.10；白质89.68%、1.25；平均86.12%/1.18，优于MPL的85.77%/1.25与S4CVnet的84.52%/1.67，接近FS的86.99%/1.16（[p. 9–10]）。\nProstate（Table 3，[p. 11]）：平均DSC 67.20%、HD 10.29mm，较CT-CT的59.61%/12.68mm提升；但中央腺体HD 13.59mm差于CT-CT的9.46mm与S4CVnet的9.22mm；FS为72.33%/5.65mm（[p. 9, 11]）。\n\n### 4.3 消融\n- 组件消融（Table 4，[p. 11]）：基线MPL平均84.77%/3.23mm；仅part-1为84.2%/8.86mm（HD变差）；仅part-2为87.82%/2.75mm；part-1+2为88.70%/2.78mm；part-2+3为88.42%/5.43mm；三者全用为90.15%/1.62mm。作者据此称三组件组合必要（[p. 10]）。\n- Scaling-up vs 增大batch（Table 5，[p. 11]）：batch size 48时平均DSC 83.75%、HD 9.91mm，Scaling-up为90.15%/1.62mm，说明拼接优于单纯增加样本数。\n- 混合对象组数σ（Table 6，[p. 12]）：σ=1时84.2%/8.86mm（弱于基线），σ=2时89.82%/2.28mm，σ=3时88.49%/3.34mm，σ=4时90.15%/1.62mm；作者指出σ需按任务选择，增加对象数并非单调有益（[p. 11]）。\n- 额外增强（Table 7，[p. 12]）：在SM2C上加入输入形变、cutout、颜色扰动后，平均DSC分别降至86.52%、87.8%、87.56%，HD升至5.28、3.71、3.47mm，作者认为组合不合理（[p. 11]）。\n- 与其他增强对比（Table 8，[p. 12]）：3例下ClassMix平均76.48%/5.3mm，SM2C为85.19%/4.80mm；7例下ClassMix 89.34%/3.08mm，SM2C 90.15%/1.62mm；作者称相对ClassMix在3例与7例下DSC分别提升7.68%与0.84%（[p. 11]）。\n\n## 5. 评估\n\n支持的结论：SM2C在三个数据集、两种标注预算下多数DSC指标领先，ACDC 7例设置接近全监督；消融表明三组件组合带来最大增益，且Scaling-up优于等量增大batch。\n\n局限与缺失证据：作者自述在ACDC 3例下LV/Myo的HD高于S4CVnet，7例下HD优势也不明显，推测强增强干扰复杂轮廓学习（[p. 7, 11]）；Prostate中央腺体HD劣于对比方法（[p. 11]）。论文未报告参数量、推理时间、显存开销与统计显著性检验；未说明伪标签置信度阈值或筛选策略；未给出σ等超参的选择规则；SCGM与Prostate的部分对比方法数量少于ACDC；表格中HD标注为HD95但正文公式写HD，存在术语不一致。此外，Table 4中part-2+3行Mean DSC的标准差写作0.88，与其余行量级不一致，可能为排版错误，无法确认。\n\n## 6. 复现\n\n已报告：U-Net教师/学生同架构；初始学习率0.01、poly策略；30k迭代；标注与无标注batch size各6；输入256×256；像素归一化[0,1]；标准增强±20°旋转与翻转；4×3090；ACDC/SCGM/Prostate划分如4.1；SM2C使用4图拼接、K=4、σ=4为默认最佳；损失权重ω未给出具体数值（式9仅符号）。未报告：优化器类型、权重衰减、预热策略、伪标签生成是否用argmax及是否阈值化、教师/学生更新顺序与反馈步长、随机种子与重复次数、HD95的具体百分位实现、代码与预训练模型链接。复现需按Algorithm 1实现掩码提取与拼接，并注意图像与伪标签需同步增强（[p. 6]）。",
+      "source": "fulltext"
+    }
+  },
+  {
+    "id": "http://arxiv.org/abs/2403.12695v1",
+    "title": "Federated Semi-supervised Learning for Medical Image Segmentation with intra-client and inter-client Consistency",
+    "authors": [
+      "Yubin Zheng",
+      "Peng Tang",
+      "Tianjie Ju",
+      "Weidong Qiu",
+      "Bo Yan"
+    ],
+    "primary_category": null,
+    "categories": [
+      "eess.IV",
+      "cs.CV",
+      "cs.LG"
+    ],
+    "published": "2024-03-19T12:52:38+00:00",
+    "updated": "2024-03-19T12:52:38+00:00",
+    "comments": "Working in progress",
+    "journal_ref": null,
+    "venue_inferred": null,
+    "summary": "Medical image segmentation plays a vital role in clinic disease diagnosis and medical image analysis. However, labeling medical images for segmentation task is tough due to the indispensable domain expertise of radiologists. Furthermore, considering the privacy and sensitivity of medical images, it is impractical to build a centralized segmentation dataset from different medical institutions. Federated learning aims to train a shared model of isolated clients without local data exchange which aligns well with the scarcity and privacy characteristics of medical data. To solve the problem of labeling hard, many advanced semi-supervised methods have been proposed in a centralized data setting. As for federated learning, how to conduct semi-supervised learning under this distributed scenario is worth investigating. In this work, we propose a novel federated semi-supervised learning framework for medical image segmentation. The intra-client and inter-client consistency learning are introduced to smooth predictions at the data level and avoid confirmation bias of local models. They are achieved with the assistance of a Variational Autoencoder (VAE) trained collaboratively by clients. The added VAE model plays three roles: 1) extracting latent low-dimensional features of all labeled and unlabeled data; 2) performing a novel type of data augmentation in calculating intra-client consistency loss; 3) utilizing the generative ability of itself to conduct inter-client consistency distillation. The proposed framework is compared with other federated semi-supervised or self-supervised learning methods. The experimental results illustrate that our method outperforms the state-of-the-art method while avoiding a lot of computation and communication overhead.",
+    "html_url": "https://arxiv.org/abs/2403.12695v1",
+    "pdf_url": "https://arxiv.org/pdf/2403.12695v1",
+    "code_urls": [
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [
+      {
+        "filename": "b8145fd0dbcd7e3afb82d513.png",
+        "number": 2,
+        "page": 3,
+        "caption": "Figure 2: The overall architecture of the proposed federated semi-supervised learning framework. The red box shows the trainingprocessforeachclient’slocalmodel.Theinter-clientconsistencydistillationprocessisillustratedinthebluebox.",
+        "kind": "figure",
+        "source_url": "https://arxiv.org/pdf/2403.12695v1#page=3",
+        "sha256": "b8145fd0dbcd7e3afb82d51364e405f29b7f0a35643444b92513e60c9a3f0f2a",
+        "width": 1299,
+        "height": 631,
+        "bytes": 209655
+      }
+    ],
+    "figure_status": "found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2403.12695v1",
+      "format": "pdf",
+      "pages": 9,
+      "text_pages": 9,
+      "characters": 59196,
+      "bytes": 6545572,
+      "sha256": "10aae7ff8c1a78255b423257ac1f098bcd24a564813a9e11a6bc4e9c3ae24930"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "论文提出 FV2IC：面向医学图像分割的联邦半监督框架，在 Labels-at-Client 场景下，用客户端协同训练的 VAE 同时承担全局特征提取、基于重建的客户端内一致性增强，以及服务器端基于生成样本的客户端间一致性蒸馏。ACDC 2017（10 客户端，每客户端 20% 标注）Dice 85.57%，ISIC 2018（10 客户端，每客户端 20% 标注）Dice 86.56%，均优于 FedMatch、FCL、FedCons、FedIRM、F2CMT、RSCFed、FDPL；消融显示 VAE 重建增强、VAE 特征与客户端间蒸馏分别带来增益。",
+      "tldr": "",
+      "full_md": "# FV2IC：带客户端内与客户端间一致性的联邦半监督医学图像分割\n\n## 1. 问题与动机\n\n医学图像分割依赖大量像素级标注，而标注需要放射科等专业人员，成本高；同时医学图像受隐私与敏感性约束，难以把多机构数据集中到一处。联邦学习（FL）允许各客户端在不交换原始数据的情况下协同训练共享模型，契合上述“标注稀缺 + 数据孤岛”问题 [p. 1]。\n\n但常规监督式 FL 无法利用客户端大量无标注图像。集中式半监督学习（SSL）已有伪标签、一致性正则、熵最小化等路线，然而在联邦场景下如何做 SSL 研究很少；已有联邦半监督学习（FSSL）工作如 FedMatch、FedCons、F2CMT、FDPL 等，往往通过更复杂的联邦协议或跨客户端集成提升性能，同时显著增加通信与计算开销 [p. 2-3]。作者因此聚焦 FSSL 的 Labels-at-Client 场景（标注与无标注数据都在本地客户端），目标是在利用无标注数据的同时避免高通信成本 [p. 2]。\n\n## 2. 方法\n\n### 2.1 总体流程\n\n框架由每个客户端本地的 VAE（编码器 ge、解码器 gd）与分割 UNet f 组成，二者协同训练；服务器用 FedAvg 聚合参数，随后在服务器端用 VAE 生成样本做客户端间一致性蒸馏，再把全局模型下发 [p. 3, Figure 2]。本地训练分两段：先只用 VAE 损失训练 VAE；再联合训练 VAE 与 UNet，使用监督分割损失、客户端内一致性损失，并让 VAE 编码特征参与 UNet 输入 [p. 4, Algorithm 1]。\n\n### 2.2 VAE 与监督分割\n\nVAE 的训练目标是最大化证据下界 ELBO = E_qθ(z|x) log pθ(x|z) − KL(qθ(z|x)||p(z))，对应损失 LV AE = LKL + LMSE，其中 KL 项把编码器后验 N(μi, σi²) 拉向标准正态 N(0,1)，MSE 项衡量输入 xi 与重建 fv(xi) 的差异 [p. 3, 式(1)(2)]。\n\n为让隐特征 z 与分割任务相关，作者把 VAE 编码器与 UNet 结合：UNet 编码器接收标注图像 xl 提取特征，再与对应 z 结合送入 UNet 解码器，最大化 p(yl|xl, z)。监督损失为 Lsup = LDice + ωLCE，ω 为平衡 Dice 与交叉熵的超参数 [p. 3-4, 式(3)]。\n\n### 2.3 客户端内一致性\n\n与传统 SSL 对原图做几何/噪声增强不同，作者用本地 VAE 重建图像 xr = gd(z) 作为增强视图，并认为 FedAvg 聚合 VAE 会引入一定的全局数据噪声，使重建视图近似条件分布 p(y|xr, z) 逼近 p(y|xt, z)（xt 为原图）[p. 4]。一致性损失为 LCons = (1/n)Σ‖fu(xi, zi) − fu(xr, zi)‖² = (1/n)Σ‖fu(xi, zi) − fu(gd(zi), zi)‖²，其中 fu 表示以原图及其 VAE 隐特征为输入的 UNet [p. 4, 式(4)]。总损失 LSeg = LSup + λ(t)LCons，LSup 只用于标注数据，LCons 同时用于标注与无标注数据；λ(t) 随训练轮次逐渐增大，以平衡监督与无监督项、避免训练初期梯度震荡 [p. 4, 式(5)]。\n\n### 2.4 客户端间一致性蒸馏\n\n为缓解本地模型对标注数据的确认偏差，服务器先 FedAvg 聚合得到全局 VAE 与 UNet，再从 N(0,1) 采样固定批次噪声 z，分别送入各客户端模型与全局模型，得到集成预测 pc(y|gd(z), z) 与全局预测 ps(y|gd(z), z)，最小化二者 KL 散度 LKL = Ez∼Z KL(pc, ps) [p. 4, 式(6)-(8)]。集成权重按客户端数据量 |xc| 归一化；服务器用该损失更新全局 VAE 与 UNet，再分发回客户端 [p. 5, Algorithm 2]。作者论证：由于客户端内一致性使 p(y|xr, z) 接近 p(y|xt, z)，在生成样本上做蒸馏可把集成信息注入 p(y|xt, z)，从而降低确认偏差 [p. 5]。\n\n## 3. 贡献\n\n作者声称的贡献包括：(1) 面向 Labels-at-Client 的 FSSL 分割框架；(2) 协同训练 VAE 提取全局特征以增强分割；(3) 提出并验证客户端内与客户端间一致性学习；(4) 在两个临床数据集上以较少计算与通信资源超过 SOTA [p. 2]。\n\n我的解读：核心新颖点是把 VAE 同时用作特征提取器、重建式增强器和生成式蒸馏媒介，使无标注信息通过轻量 VAE 参数而非大量样本/预测在客户端与服务器间流动；这更像“以生成模型为通信枢纽”的工程化组合，而非全新的联邦优化理论。\n\n## 4. 实验与结果\n\n### 4.1 数据与设置\n\nACDC 2017：100 例心脏 MRI，按 70%/10%/20% 划分训练/验证/测试；70 例训练数据均分给 10 个客户端，每个客户端本地数据中随机 20% 为标注、80% 为无标注；min-max 归一化并中心裁剪到 224×224 [p. 5]。ISIC 2018：2594 张皮肤镜图像，按 7:1:2 随机分为 1800/260/534；训练集每个客户端 180 张，其中 20% 标注；图像缩放到 192×256 [p. 5]。\n\n实现：PyTorch、NVIDIA RTX3090；所有方法统一 2D UNet 骨干；Adam，UNet 学习率 0.0002、VAE 0.001；联邦训练 200 轮，每轮每客户端本地训练 1 个 epoch；batch size 24（4 张标注 + 20 张无标注）；指标为 Dice、Jaccard、Sensitivity、Accuracy，ACDC 三类取平均 [p. 5]。\n\n### 4.2 与 FSSL/自监督方法比较\n\nACDC（每客户端 20 标注/80 无标注）：FV2IC Dice 85.57%、Jaccard 77.48%、Sensitivity 86.67%、Accuracy 99.18%；对比 FedMatch 82.32%、FCL 82.12%、FedCons 83.20%、FedIRM 84.17%、F2CMT 83.73%、RSCFed 83.96%、FDPL 83.50%。作者称相对最佳对比方法 Dice 提升 1.40% [p. 5-6, Table 1]。全监督 FedAvg（100 标注/客户端）Dice 89.83%，仅 20% 标注的 FedAvg 为 79.17% [p. 6, Table 1]。\n\nISIC（每客户端 36 标注/144 无标注）：FV2IC Dice 86.56%、Jaccard 78.94%、Sensitivity 87.03%、Accuracy 94.40%；FedIRM 85.65%、FDPL 85.81%、RSCFed 85.53%、F2CMT 85.46%、FCL 85.32%、FedMatch 85.21%、FedCons 84.93%；作者称 Dice 提升 0.35% [p. 5-6, Table 1]。全监督 FedAvg（180 标注/客户端）Dice 88.68%，20% 标注 FedAvg 为 84.85% [p. 6]。\n\n成本：Table 1 报告 FV2IC 在 ACDC 训练 2.6 h、每轮通信 844 M，在 ISIC 为 5.2 h、836 M；F2CMT 为 4.9 h/2288 M 与 8.8 h/2288 M，RSCFed 为 5.1 h/2376 M 与 9.2 h/2376 M，FDPL 为 3.2 h/935 M 与 5.8 h/948 M [p. 6, Table 1]。作者据此主张在较低通信量下取得更优精度。\n\n### 4.3 标注比例与可视化\n\nFigure 3 比较不同标注比例下 FV2IC、FedIRM 与仅用 20% 标注的全监督 UNet；作者报告标注越少，FV2IC 与全监督 UNet 的差距越大，且 FV2IC 始终高于 FedIRM；当标注占 60% 时 Dice 接近 100% 标注的上界 [p. 5-6]。Figure 4 对 ACDC 与 ISIC 做定性比较，作者称对比方法存在假阳性或较多假阴性，而本方法假阴性更少、细节保留更多 [p. 6]。这些结论依赖作者对图像的描述，正文未给出逐例量化。\n\n### 4.4 消融\n\nTable 2 在 ACDC 上逐步加入组件：仅 LDice 为 79.00%；加 LCE 为 79.17%（+0.17%）；再加高斯噪声增强为 80.79%；改用 VAE 重建增强为 83.01%（作者称相对高斯增强 Dice 提升 2.3%）；加 VAE 特征为 81.88%（高斯增强 + VAE 特征）与 84.68%（VAE 增强 + VAE 特征，作者称相对仅 VAE 增强提升 1.67%）；最后加客户端间蒸馏达 85.57%（+0.89%）[p. 6-7, Table 2]。该消融提供了各模块在 ACDC 上的增量证据，但未在 ISIC 上重复。\n\n### 4.5 特征与收敛分析\n\nFigure 5 可视化 VAE 隐特征 z：作者称联合 VAE-UNet 训练后红点（Dice>0.9 样本）更聚集，第 200 epoch 的平均欧氏距离小于单独 VAE [p. 7]。Figure 6 展示客户端 1 与 6 的监督 Dice 损失及无监督一致性损失随轮次下降，作者据此认为模型收敛良好、全局模型可在不确定特征空间优化 [p. 7-8]。\n\n## 5. 评估\n\n支持的结论：在作者设定的 10 客户端、每客户端 20% 标注、统一 UNet 骨干条件下，FV2IC 在 ACDC 与 ISIC 上四项指标均优于所列七种方法，且通信量低于 F2CMT/RSCFed/FDPL；消融支持 VAE 重建增强、VAE 特征和客户端间蒸馏各自有正贡献 [p. 5-7]。\n\n局限与缺失证据：论文未报告多次随机种子或均值±方差，单次结果难以判断显著性；未给出客户端数据异质性设置（如 Non-IID 程度），而 FedAvg 假设与医学机构分布差异可能影响结论；未报告 VAE 结构细节、λ(t) 具体形式、ω 取值、服务器蒸馏迭代次数与噪声 batch 大小等关键超参数 [p. 4-5]；通信量以 M 为单位但未说明统计口径；隐私安全仅作为未来工作提及，未做差分隐私或加密实验 [p. 8]；Figure 3/4/5/6 的结论主要依赖作者文字描述，正文未给对应数值表。\n\n## 6. 复现\n\n已报告：ACDC 70/10/20 划分、10 客户端均分、每客户端 20% 标注；ISIC 1800/260/534 划分、每客户端 180 张、20% 标注；裁剪/缩放尺寸；2D UNet 骨干；Adam 学习率 0.0002（UNet）与 0.001（VAE）；200 联邦轮、每轮 1 本地 epoch；batch 24（4 标注 + 20 无标注）；损失为 Dice + ωCE + λ(t) 一致性 + VAE 的 KL/MSE；服务器端 FedAvg 后按式(6)-(8) 做 KL 蒸馏 [p. 4-5]。\n\n未报告或无法从正文确定：VAE 网络层数与通道、隐变量维度、λ(t) 函数形式与上限、ω 数值、服务器蒸馏的 iter_max 与 batch 大小、是否使用验证集选模、随机种子与重复次数、Non-IID 划分方式、通信量计算方法。复现时需向作者确认这些细节，不能从表中反推。",
+      "source": "fulltext"
+    }
+  }
+]
