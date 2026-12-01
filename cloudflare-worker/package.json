@@ -1,0 +1,16 @@
+{
+  "name": "arxiv-tracker-cron",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers Cron trigger for uuiii221/Arxiv-tracker GitHub Actions workflow_dispatch",
+  "scripts": {
+    "test": "node --test test/index.test.js",
+    "deploy": "wrangler deploy",
+    "secret:token": "wrangler secret put GITHUB_TOKEN",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.0"
+  }
+}

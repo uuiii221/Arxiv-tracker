@@ -5,3 +5,7 @@
 .pytest_cache/
 .env
 .env.*
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*

@@ -4,13 +4,20 @@ on:
   workflow_dispatch:
     inputs:
       send_email:
-        description: "Send email for this manual run?"
+        description: "Send email and update seen state for this run?"
         required: false
         default: "false"
         type: choice
         options: ["false", "true"]
-  schedule:
-    - cron: "17 19 * * *"  # 03:17 Asia/Shanghai the next day; avoid the busy start of the hour
+      trigger_source:
+        description: "Trigger source label (manual or cloudflare-cron)"
+        required: false
+        default: "manual"
+        type: string
+  # Disabled: GitHub Actions native schedule events are frequently delayed or dropped.
+  # Daily triggering at 03:17 Asia/Shanghai (19:17 UTC) is handled by cloudflare-worker/.
+  # schedule:
+  #   - cron: "17 19 * * *"  # 03:17 Asia/Shanghai the next day
 
 # Queue runs: never cancel a job between sending mail and persisting state.
 concurrency:
@@ -29,17 +36,17 @@ jobs:
       - name: Record invocation details
         env:
           RUN_EVENT: ${{ github.event_name }}
-          RUN_SCHEDULE: ${{ github.event.schedule || 'manual' }}
-          MANUAL_SEND_EMAIL: ${{ inputs.send_email || 'false' }}
+          TRIGGER_SOURCE: ${{ inputs.trigger_source || 'manual' }}
+          SEND_EMAIL_INPUT: ${{ inputs.send_email || 'false' }}
         shell: bash
         run: |
           {
             printf '### arxiv-digest invocation\n\n'
             printf -- '- Started (Asia/Shanghai): `%s`\n' "$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S')"
-            printf -- '- Trigger: `%s`\n' "$RUN_EVENT"
-            printf -- '- Schedule expression (UTC): `%s`\n' "$RUN_SCHEDULE"
-            printf -- '- Daily target: 03:17 Asia/Shanghai; GitHub may delay scheduled runs.\n'
-            printf -- '- Manual send_email input: `%s` (scheduled runs use the email config).\n' "$MANUAL_SEND_EMAIL"
+            printf -- '- Event: `%s`\n' "$RUN_EVENT"
+            printf -- '- Trigger source: `%s`\n' "$TRIGGER_SOURCE"
+            printf -- '- Daily target: 03:17 Asia/Shanghai via Cloudflare Workers Cron (`17 19 * * *` UTC).\n'
+            printf -- '- send_email input: `%s`\n' "$SEND_EMAIL_INPUT"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Checkout latest state on the triggering branch

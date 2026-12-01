@@ -1,0 +1,15 @@
+name = "arxiv-tracker-cron"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Daily at 19:17 UTC = 03:17 Asia/Shanghai (next day)
+[triggers]
+crons = ["17 19 * * *"]
+
+[vars]
+GITHUB_OWNER = "uuiii221"
+GITHUB_REPO = "Arxiv-tracker"
+GITHUB_WORKFLOW = "digest.yml"
+GITHUB_REF = "main"
+SEND_EMAIL = "true"
+TRIGGER_SOURCE = "cloudflare-cron"
