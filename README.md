@@ -6,13 +6,23 @@
 
 ## 检索配置
 
-当前只用两个主题条件：**半监督 AND 医学图像分割**。项目名称、邮件标题、网页标题和阅读助手提示词均保持通用。
+当前主题条件为：**医学图像分割 AND（半监督 OR 稀疏标注）**。项目名称、邮件标题、网页标题和阅读助手提示词均保持通用。
 
 ```yaml
 categories: ["cs.CV", "cs.LG", "cs.AI", "eess.IV"]
 keywords: ["medical image segmentation"]
 keyword_groups:
-  - ["semi-supervised", "semisupervised"]
+  - - "semi-supervised"
+    - "semisupervised"
+    - "sparse annotation"
+    - "sparse annotations"
+    - "sparsely annotated"
+    - "sparse label"
+    - "sparse labels"
+    - "sparsely labeled"
+    - "sparsely labelled"
+    - "sparse supervision"
+    - "sparsely supervised"
 exclude_keywords: []
 logic: "AND"
 max_results: 5
@@ -20,7 +30,7 @@ sort_by: "lastUpdatedDate"
 sort_order: "descending"
 ```
 
-`keywords` 内部 OR；`keyword_groups` 每组内部 OR，组间及与原查询之间 AND。`semi-supervised` 自动包含 `semi supervised` 写法。当前从最近 365 天找到最多 5 篇未读论文，跳过已读条目后继续分页。首次回溯可增大 `freshness.since_days`。这是关键词检索，仍需阅读论文判断相关性。
+`keywords` 内部 OR；`keyword_groups` 每组内部 OR，组间及与原查询之间 AND，并自动展开连字符/空格变体（如 `semi supervised`、`sparsely-annotated`）。当前从最近 365 天找到最多 5 篇未读论文，跳过已读条目后继续分页。首次回溯可增大 `freshness.since_days`。这是关键词检索，仍需阅读论文判断相关性。
 
 当前的 `medical image segmentation` 按完整词组检索。
 

@@ -7,9 +7,20 @@ categories:
 keywords:
   - "medical image segmentation"
 
-# 仅限定：半监督 AND 医学图像分割。
+# 仅限定：医学图像分割 AND (半监督 OR 稀疏标注)。
+# 每组内部为 OR，且自动包含连字符/空格变体（如 semi supervised、sparsely-annotated）。
 keyword_groups:
-  - ["semi-supervised", "semisupervised"]  # 自动包含 semi supervised 写法
+  - - "semi-supervised"
+    - "semisupervised"
+    - "sparse annotation"
+    - "sparse annotations"
+    - "sparsely annotated"
+    - "sparse label"
+    - "sparse labels"
+    - "sparsely labeled"
+    - "sparsely labelled"
+    - "sparse supervision"
+    - "sparsely supervised"
 
 exclude_keywords: []
   

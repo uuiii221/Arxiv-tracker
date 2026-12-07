@@ -6,13 +6,23 @@ Find arXiv papers, read their full text, and produce individual reading notes in
 
 ## Search
 
-The default topic is **semi-supervised AND medical image segmentation**. Project branding, email/site titles and assistant prompts remain generic.
+The default topic is **medical image segmentation AND (semi-supervised OR sparse annotation)**. Project branding, email/site titles and assistant prompts remain generic.
 
 ```yaml
 categories: ["cs.CV", "cs.LG", "cs.AI", "eess.IV"]
 keywords: ["medical image segmentation"]
 keyword_groups:
-  - ["semi-supervised", "semisupervised"]
+  - - "semi-supervised"
+    - "semisupervised"
+    - "sparse annotation"
+    - "sparse annotations"
+    - "sparsely annotated"
+    - "sparse label"
+    - "sparse labels"
+    - "sparsely labeled"
+    - "sparsely labelled"
+    - "sparse supervision"
+    - "sparsely supervised"
 exclude_keywords: []
 logic: "AND"
 max_results: 5

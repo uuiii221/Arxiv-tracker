@@ -68,6 +68,29 @@ class QueryTests(unittest.TestCase):
         self.assertEqual(len(settings.keyword_groups), 1)
         self.assertEqual(settings.logic, "AND")
 
+    def test_repo_config_matches_semi_supervised_or_sparse_annotation_medical_segmentation(self):
+        repo_config = Path(__file__).resolve().parent.parent / "config.yaml"
+        settings = Settings.from_file(str(repo_config))
+        query = build_search_query(settings.categories, settings.keywords, settings.exclude_keywords,
+                                   settings.logic, keyword_groups=settings.keyword_groups)
+        self.assertEqual(len(settings.keyword_groups), 1)
+        for text in (
+            "Semi-supervised medical image segmentation",
+            "Medical image segmentation with sparse annotations",
+            "Sparsely-annotated medical image segmentation",
+            "Medical image segmentation from sparse labels",
+            "Sparsely labelled medical image segmentation",
+            "Sparsely supervised medical image segmentation",
+        ):
+            self.assertTrue(self.matches(query, text), msg=text)
+        for text in (
+            "Fully supervised medical image segmentation",
+            "Medical image segmentation with sparse attention",
+            "Sparsely annotated natural image segmentation",
+            "Sparse annotation for medical image classification",
+        ):
+            self.assertFalse(self.matches(query, text), msg=text)
+
 
 class TrackingTests(unittest.TestCase):
     def test_identity_ignores_scheme_version_and_pdf_form(self):
