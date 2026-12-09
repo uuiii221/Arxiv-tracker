@@ -2,7 +2,7 @@
 import re
 from typing import List
 
-FIELDS = ("ti", "abs", "co")  # 标题/摘要/评论（会议常在 comments）
+FIELDS = ("ti", "abs")  # 标题与摘要（避免在 comments 中重复展开过多子句导致 arXiv 查询过长）
 
 def _quote(term: str) -> str:
     # 有空格或连字符时加引号，避免被拆词
@@ -16,11 +16,9 @@ def _field_or(fields: List[str], term: str) -> str:
     return "(" + " OR ".join(f"{f}:{q}" for f in fields) + ")"
 
 def _expand_variants(kw: str) -> List[str]:
-    """为一个关键词生成若干变体：连字符/空格、大小写不敏感"""
+    """为含连字符的复合词生成空格变体（如 semi-supervised -> semi supervised），避免普通短语无谓膨胀"""
     k = kw.strip()
     out = {k}
-    if " " in k:
-        out.add(k.replace(" ", "-"))
     if "-" in k:
         out.add(k.replace("-", " "))
     return sorted(out, key=lambda value: (-len(value), value))

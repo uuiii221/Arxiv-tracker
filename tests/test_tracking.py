@@ -74,6 +74,7 @@ class QueryTests(unittest.TestCase):
         query = build_search_query(settings.categories, settings.keywords, settings.exclude_keywords,
                                    settings.logic, keyword_groups=settings.keyword_groups)
         self.assertEqual(len(settings.keyword_groups), 1)
+        self.assertLess(len(query), 3500)
         for text in (
             "Semi-supervised medical image segmentation",
             "Medical image segmentation with sparse annotations",
@@ -81,12 +82,20 @@ class QueryTests(unittest.TestCase):
             "Medical image segmentation from sparse labels",
             "Sparsely labelled medical image segmentation",
             "Sparsely supervised medical image segmentation",
+            "Scribble-supervised cardiac segmentation on ACDC",
+            "Point-supervised polyp segmentation with point annotations",
+            "Partially labeled multi-organ segmentation in abdominal CT",
+            "Box-supervised tumor segmentation in brain MRI",
+            "Sparse slice annotation for 3D ultrasound segmentation",
+            "Partial annotation for skin lesion segmentation",
         ):
             self.assertTrue(self.matches(query, text), msg=text)
         for text in (
             "Fully supervised medical image segmentation",
+            "Fully supervised organ segmentation",
             "Medical image segmentation with sparse attention",
             "Sparsely annotated natural image segmentation",
+            "Scribble-supervised natural image segmentation",
             "Sparse annotation for medical image classification",
         ):
             self.assertFalse(self.matches(query, text), msg=text)
