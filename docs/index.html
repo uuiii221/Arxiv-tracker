@@ -74,283 +74,354 @@ summary{cursor:pointer;color:var(--acc)}
   <button class="btn" onclick="__expandAll(false)">Collapse All</button>
 </div>
 
-        <span class="badge">2026-12-10 03:20</span>
+        <span class="badge">2026-12-11 03:19</span>
       </div>
     </div>
     <div class="hr"></div>
     <div>Latest digest</div>
     <div class="row"><div class="card">
-<div class="title">UniMedMICS: Generalizing Training-free Universal Multimodal In-Context 3D Medical Image Segmentation</div>
-<div class="meta-line">Authors: Soumitri Chattopadhyay, Yinzhu Jin, Basar Demir, Marc Niethammer</div>
-<div class="meta-line">First: 2026-12-01T05:27:35+00:00 · Latest: 2026-12-01T05:27:35+00:00</div>
-<div class="meta-line">Comments: \c{opyright} 2027 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works</div>
-<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.01001v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.01001v1">PDF</a> · <a href="https://github.com/ucsdbiag/UniMedMICS">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<div class="title">MambaX-Net: Dual-Input Mamba-Enhanced Cross-Attention Network for Longitudinal Prostate MRI Segmentation</div>
+<div class="meta-line">Authors: Yovin Yahathugoda, Davide Prezzi, Patricia A. Gutierrez, Piyalitt Ittichaiwong, Vicky Goh, Sebastien Ourselin, Michela Antonelli</div>
+<div class="meta-line">Venue: Medical Image Analysis 114 (2026) 104251</div>
+<div class="meta-line">First: 2025-10-20T13:32:42+00:00 · Latest: 2026-08-20T10:07:43+00:00</div>
+<div class="meta-line">Comments: Added version of record from Medical Image Analysis</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2510.17529v3">Abs</a> · <a href="https://arxiv.org/pdf/2510.17529v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://github.com/yoviny/MambaX-Net.git">Code3</a></div>
 <details class="detail"><summary>Abstract</summary>
-<div class="mono">In-context segmentation promises to segment novel structures from a single annotated exemplar, but existing methods remain brittle for 3D medical volumes, especially under cross-domain and cross-modal shifts. We introduce UniMedMICS, a training-free framework for universal multimodal in-context 3D medical image segmentation. Our key idea is to disentangle contextual prior generation from final mask prediction: instead of directly transferring support-query correspondences into a segmentation output, UniMedMICS first aggregates complementary context cues and then converts them into dense prompts for an off-the-shelf interactive segmentation model. Specifically, we combine structural priors from test-time optimized registration, domain-invariant semantic correspondences from localized feature matching, and anatomy-aware global priors from vision-language and spatial context models. To improve robustness under severe distribution shift, we further introduce a lightweight quality-control mechanism that scores and filters unreliable context branches before fusion. The resulting fused context is transformed into multi-axial positive and negative scribbles and bounding-box prompts for full-resolution 3D inference with nnInteractive. Across seven datasets spanning CT, MRI, abdominal, cardiac, and pelvic anatomies, UniMedMICS achieves state-of-the-art performance on intra-dataset, cross-domain, and cross-modal in-context segmentation, including challenging CT-MRI transfer settings. Our results establish UniMedMICS as a practical and scalable recipe for annotation-efficient 3D medical segmentation. Source codes are at: https://github.com/ucsdbiag/UniMedMICS</div></details>
+<div class="mono">Active Surveillance (AS) is a treatment option for managing low and intermediate-risk prostate cancer (PCa), aiming to avoid overtreatment while monitoring disease progression through serial MRI and clinical follow-up. Accurate prostate segmentation is an important preliminary step for automating this process, enabling automated detection and diagnosis of PCa. However, existing deep-learning segmentation models are often trained on single-time-point, expertly annotated datasets, making them unsuitable for longitudinal AS analysis, where multiple time points and a scarcity of expert labels hinder effective fine-tuning. To address these challenges, we propose MambaX-Net, a novel semi-supervised, dual-scan 3D segmentation architecture that computes the segmentation for time point t by leveraging the MRI and the corresponding segmentation mask from the previous time point. We introduce two new components: (i) a Mamba-enhanced Cross-Attention Module, which integrates the Mamba block into cross-attention to efficiently capture temporal evolution and long-range spatial dependencies, and (ii) a Shape Extractor Module that encodes the previous segmentation mask into a latent anatomical representation for refined zone delineation. Moreover, we use a semi-supervised self-training strategy that leverages pseudo-labels generated from a pre-trained nnU-Net, enabling effective learning without expert annotations. MambaX-Net was evaluated on a longitudinal AS dataset, and results showed that it significantly outperforms state-of-the-art U-Net and Transformer-based models, achieving superior prostate zone segmentation even when trained on limited and noisy data.</div></details>
 <details class="detail"><summary>中文标题/摘要</summary>
-<div class="mono"><b>标题：</b>UniMedMICS：泛化免训练通用多模态上下文3D医学图像分割</div>
-<div class="mono" style="margin-top:8px">上下文分割有望从单个标注样本中分割新结构，但现有方法在3D医学体数据上仍然脆弱，尤其是在跨域和跨模态偏移下。我们提出UniMedMICS，一个免训练的通用多模态上下文3D医学图像分割框架。我们的核心思想是将上下文先验生成与最终掩码预测解耦：UniMedMICS不直接将支持-查询对应关系转换为分割输出，而是先聚合互补的上下文线索，再将其转换为密集提示，供现成的交互式分割模型使用。具体而言，我们结合了来自测试时优化配准的结构先验、来自局部特征匹配的域不变语义对应关系，以及来自视觉-语言和空间上下文模型的解剖感知全局先验。为提高严重分布偏移下的鲁棒性，我们进一步引入轻量级质量控制机制，在融合前对不可靠的上下文分支进行评分和过滤。融合后的上下文被转换为多轴正负涂鸦和边界框提示，用于nnInteractive的全分辨率3D推理。在涵盖CT、MRI、腹部、心脏和盆腔解剖的七个数据集上，UniMedMICS在数据集内、跨域和跨模态上下文分割上取得了最先进性能，包括具有挑战性的CT-MRI迁移设置。我们的结果确立了UniMedMICS作为一种实用且可扩展的标注高效3D医学分割方案。源代码见：https://github.com/ucsdbiag/UniMedMICS</div>
+<div class="mono"><b>标题：</b>MambaX-Net：用于纵向前列腺MRI分割的双输入Mamba增强交叉注意力网络</div>
+<div class="mono" style="margin-top:8px">主动监测（AS）是管理低危和中危前列腺癌（PCa）的一种治疗选择，旨在避免过度治疗，同时通过系列MRI和临床随访监测疾病进展。准确的前列腺分割是实现该过程自动化的重要前置步骤，可支持PCa的自动检测和诊断。然而，现有深度学习分割模型通常在单时间点、专家标注的数据集上训练，使其不适用于纵向AS分析，因为纵向分析涉及多个时间点且专家标签稀缺，阻碍了有效微调。为应对这些挑战，我们提出MambaX-Net，一种新颖的半监督双扫描3D分割架构，通过利用前一时间点的MRI和对应分割掩膜来计算时间点t的分割。我们引入两个新组件：（i）Mamba增强交叉注意力模块，将Mamba块集成到交叉注意力中，以高效捕捉时间演变和长程空间依赖；（ii）形状提取器模块，将前一分割掩膜编码为潜在解剖表示，以实现更精细的区域 delineation。此外，我们采用半监督自训练策略，利用预训练nnU-Net生成的伪标签，在无专家标注的情况下实现有效学习。MambaX-Net在纵向AS数据集上进行了评估，结果表明其显著优于最先进的U-Net和基于Transformer的模型，即使在有限且噪声数据上训练，也能实现更优的前列腺区域分割。</div>
 </details>
 <details class="detail"><summary>总结</summary>
-<div class="mono" style="margin-top:8px">UniMedMICS 是一个免训练、模块化的 3D 医学图像上下文分割框架，核心是把上下文先验生成与最终掩码预测解耦：先用配准、局部域不变特征匹配、视觉语言解剖先验和空间上下文模型生成四类软激活先验，再用 Dice 回归评分器过滤不可靠分支并融合，最后自动生成多轴正负涂鸦与边界框提示，交给现成的 nnInteractive 做全分辨率 3D 推理。作者在 7 个 CT/MRI 数据集上报告了 7 个 intra-dataset、6 个 cross-domain（合计 13 个单模态）和 12 个 cross-modal 任务，多数设置取得 SOTA，尤其 CT↔MRI 迁移优势明显；但骨盆 MRI 直肠分割仍失败，且部分消融表在正文中排版混乱、数字难以可靠对应。</div>
+<div class="mono" style="margin-top:8px">论文提出 MambaX-Net，一种面向纵向前列腺 MRI 的双输入半监督 3D 分割网络：以 t−1 时刻图像及伪标签掩膜为额外输入，通过 Mamba 增强交叉注意力模块（M-CAM）和形状提取模块（SEM）融合时间与解剖先验，在 nnU-Net 骨架上微调。在 66 例独立测试集上，n=50 时 t=1 的 WP/PZ/TZ Dice 为 0.90/0.77/0.87，显著优于 nnU-Net、SwinUNETR、SegMamba 和 DSM；但 n≥100 时优势缩小甚至不显著，且对伪标签噪声更敏感。</div>
 </details>
 <details class="detail" open><summary>论文解读</summary>
-<div class="meta-line">来源：PDF 全文，共 13 页；13 页可提取文字</div>
-<p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
+<div class="meta-line">来源：PDF 全文，共 14 页；14 页可提取文字</div>
+<div style="margin:12px 0"><p><b>原论文流程图 · Figure 1 · PDF 第 3 页</b></p><img src="assets/figures/650caa08a3733b40ca30b12e.png" alt="原论文流程图 · Figure 1 · PDF 第 3 页" style="display:block;max-width:100%;height:auto" width="700"><p style="font-size:12px;color:#667085">Fig. 1. High-level architecture of MambaX-Net showing a U-Net-like dual- ciently model long-range dependencies with linear scaling, providing encoder structure (𝐸𝑛𝑐 𝑡 ,𝐸𝑛𝑐 𝑡−1 ) with shared weights for processing scans at robust performance across training datasets of varying sizes. M-CAM two time points (𝐼 𝑡 <a href="https://arxiv.org/pdf/2510.17529v3#page=3">原文来源</a></p></div>
 <div class="reading-notes"><h2>1. 问题与动机</h2>
-<p>论文针对 3D 医学体积的上下文分割（in-context segmentation, ICS）：给定一个带标注的 support 体积和一张无标注 query 体积，分割出同一解剖结构。作者指出，现有方法在 3D 医学场景下不够用：跨域少样本/跨域分割方法通常需要针对源-目标域对训练或重训，扩展性差 [p. 2]；现有医学 ICS 方法多局限于 2D 或同模态，3D 跨域与跨模态 ICS 研究不足 [p. 2]。同时，3D 体积的高维性使穷举跨图像相似度计算不可行，而过度下采样 tokenization 会侵蚀小器官；逐切片处理又会因不同域/模态的层数与视野差异导致空间上下文错位 [p. 2]。作者因此提出直接在 3D 体积上做 ICS，并利用“同一朝向解剖结构位于一致空间位置”的假设 [p. 2]。</p>
+<p>论文针对主动监测（Active Surveillance, AS）场景下的纵向前列腺 MRI 分割：同一患者有多个时间点的 T2W 扫描，但专家标注稀缺，且现有分割模型几乎都按单时间点训练，无法利用既往扫描与既往分割掩膜中的时间信息 [p. 1–2]。作者指出，脑影像中常见的纵向分割依赖跨时间点配准，而前列腺随时间存在明显非刚性形变，配准容易出错 [p. 2]。其先前工作 DSM 已尝试双扫描输入，但使用交叉注意力加 SimAM，只能做局部空间抑制，无法建模长程时间依赖，也不能把上一时间点的分区掩膜作为解剖先验，导致前列腺尖部出现不规则分割 [p. 2]。因此本文要解决两个问题：一是纵向建模，二是在缺少专家标注时利用伪标签进行半监督学习。</p>
 <h2>2. 方法</h2>
-<p>整体管线如图 2 所示 [p. 3]：先由四个互补模块生成上下文先验，再评分过滤、融合，最后转成 nnInteractive 的密集提示。</p>
-<p><strong>问题定义</strong>：support 图像 X_support ∈ R^{H×W×D} 与掩码 Y_support ∈ {0,1}^{H×W×D}，query 图像 X_query ∈ R^{H×W×D}，目标是分割出与 support 概念一致的 query 掩码；方法假设 support 与 query 尺寸和空间朝向一致 [p. 2]。</p>
-<p><strong>结构上下文模块</strong>：用预训练配准网络 R(·) 估计稠密形变 Φ_{s→q}=R([X_support; X_query])，将 support 掩码 warp 到 query 得到二值伪分割 Y_struct_query，再用 3D 高斯核 G_σ（σ=2.0）卷积得到软激活 C_struct=G_σ⊛Y_struct_query [p. 3]。为应对跨域/多模态配准困难，作者在推理时对每个 support-query 对加入 test-time instance optimization（IO），共 75 步、学习率 8e-5 [p. 3, p. 6]。</p>
-<p><strong>域不变语义上下文模块</strong>：用 Anatomix 作为共享特征编码器 E(·)，它是基于合成跨域数据自监督预训练的模型 [p. 3]。为缓解全局特征匹配的弥散与虚假相似性，作者先围绕 support 前景取紧 3D 边界框，膨胀 γ=1.5，归一化为分数坐标后映射到 query，得到局部裁剪 X_crop；从 E(·) 第一个解码层取 128 通道特征 F_support、F_query [p. 3]。语义相似度被表述为 query 特征对 support 前景键的 softmax 注意力总和：α_ij=exp(⟨q_i,k_j⟩/τ_sem)/Σ_j' exp(⟨q_i,k_j'⟩/τ_sem)，s_i=Σ_{j∈FG} α_ij，τ_sem=0.1；背景键类似对比学习负样本 [p. 4]。随后对相似度图做各向异性高斯空间正则（η=0.4，σ_d=η·ℓ_d）、sigmoid 软激活（sharpness t=3.0），再零填充逆映射回 query 分辨率，得到 C_DISC [p. 4]。</p>
-<p><strong>全局解剖先验</strong>：解剖感知分支用 BiomedParse（v2 3D checkpoint），文本提示形如“[ANATOMY] CT/MR scan”，经文本编码器与视觉 token 交叉注意力得到 logits，再 sigmoid 得 C_anatomy [p. 4, p. 6]。空间上下文分支复用 WS-ICL 网络 S(·)，输入 (X_query, X_support, Y_support)，输出 logits 后 sigmoid 得 C_spatial [p. 4]。</p>
-<p><strong>评分与融合</strong>：作者把分支可靠性建模为 Dice 回归问题，在 TotalSegmentator CT/MRI 上训练 UNet、SwinUNETR、nnUNet 三个分割网络，跨训练 epoch 收集不同质量的预测，得到 CT 250K、MRI 85K 个掩码，分别训练小型 3D ResNet18 预测 Dice [p. 5]。推理时对每个分支输出二值化，若 SCORE(X_query, binarize(C_k))≥0.5 则保留，否则丢弃 [p. 5]。保留的 K 个上下文按体素均值融合：C_fused(r)=1/K Σ_{k∈1...K} C_k(r)；前景 F={r:C_fused(r)&gt;0.5}；不确定带 U={r:C_fused(r)∈(min(1/K,0.49),0.5]}，用于表达“至少一个分支投票前景但集成未达共识” [p. 5]。</p>
-<p><strong>多视角提示生成</strong>：在 axial/coronal/sagittal 三个平面上分别生成提示，并选信息量最大的视图。正涂鸦为所选切片前景形态学腐蚀，半径 r=clip(⌊0.3 d̄_v⌋,2,5) 像素；负涂鸦为不确定带外侧的细环；边界框为前景 2D 框外扩 δ=5 体素，边长截断到 [64,256] 像素，以匹配 nnInteractive 的 192³ 推理 patch [p. 5, p. 6]。最终把初始分割 F、正涂鸦、负涂鸦和边界框按顺序送入 nnInteractive；边界框放在最后，因为其 patch 裁剪依赖最后一个提示 [p. 6]。</p>
+<h3>2.1 整体流程</h3>
+<p>MambaX-Net 以 3D nnU-Net 的编码器–解码器为骨架，输入为当前扫描 $I_t$、上一时间点扫描 $I_{t-1}$ 及其 3 通道伪标签 $M_{t-1}$（WP、PZ、TZ），输出当前时间点的 3 通道分割 $\hat{M}<em>t$ [p. 3]。两个编码器 $Enc_t$ 与 $Enc</em>{t-1}$ 共享权重；主编码器有 6 个下采样块，辅助编码器只保留前 3 个特征层级，作者称这是经超参数优化经验确定的，以在计算量与高分辨率细节/深层语义之间折中 [p. 3]。M-CAM 融合后的特征注入解码器最后三个上采样块，较早的块仅使用标准跳跃连接 [p. 3]。</p>
+<h3>2.2 SEM（形状提取模块）</h3>
+<p>SEM 由三个 3D 卷积块组成，每块含 3D 卷积、实例归一化和 LeakyReLU，步长均为 1，保持输入掩膜的空间分辨率；通道数依次映射为 16、32、64，将上一时间点的分区掩膜编码为潜在解剖表示 $f^{SEM}_{t-1}$ [p. 3]。其动机是前列腺分区形态具有患者特异性但空间受限，随时间变化通常渐进 [p. 3]。</p>
+<h3>2.3 M-CAM（Mamba 增强交叉注意力）</h3>
+<p>对每个选定的编码层级 $i$（前三个层级），流程为 [p. 3–4，算法 1]：</p>
+<ol>
+<li>当前与上一扫描特征 $f^i_t$、$f^i_{t-1}$ 经 patch embedding（线性层＋重排）和归一化，得到 $P^i_t, P^i_{t-1} \in \mathbb{R}^{B\times N\times E}$。</li>
+<li>SEM 输出先 resize 到 $f^i_{t-1}$ 的空间分辨率，经 $1\times1\times1$ 卷积投影、LayerNorm 和 patch embedding 得到 $S^i_{t-1}$，再与上一扫描 patch 嵌入相加：$\hat{P}^i_{t-1}=P^i_{t-1}+S^i_{t-1}$。作者强调 SEM 特征是在 patch embedding 之后注入，而非之前，以避免结构细节扭曲 $f^i_{t-1}$ 的语义编码 [p. 4]。</li>
+<li>两组 patch 序列分别经 Mamba 块得到 $Z^i_t$ 与 $Z^i_{t-1}$；以 $Z^i_t$ 为 query、$Z^i_{t-1}$ 为 key/value 做交叉注意力，得到 $A^i_t$，unpack 回空间布局后与当前特征残差相加：$f^i_{CAM,t}=f^i_t+f^i_{att}$ [p. 4]。</li>
+<li>实现细节：M-CAM 用于前三个编码层级，token 嵌入 256 维，4 个注意力头，dropout 0.2，Mamba 块采用 Gu &amp; Dao 2024 默认配置 [p. 3]。</li>
+</ol>
+<p>作者称该设计可防止网络学习“直接复制上一掩膜”的捷径，最终预测仍由当前扫描特征驱动，仅由时间相关解剖上下文正则化 [p. 3, p. 5]。若没有先验掩膜，SEM 分支可省略，但会损失语义增强并降低性能 [p. 4]。</p>
+<h3>2.4 损失函数</h3>
+<p>采用改进的 Focal Tversky Dice Cross-Entropy（FT_DCE）：</p>
+<p>$$\mathcal{L}<em>{FT_DCE}=\omega\mathcal{L}</em>{DiceCE}+(1-\omega)\mathcal{L}_{FT}$$</p>
+<p>其中 $\mathcal{L}<em>{DiceCE}=\mathcal{L}</em>{Dice}+\mathcal{L}<em>{BCE}$，$\mathcal{L}</em>{FT}=(1-T(\alpha,\beta))^{1/\gamma}$，$T(\alpha,\beta)$ 为 Tversky 指数，$\alpha$、$\beta$ 分别控制假阳性与假阴性的惩罚，$\omega$、$\gamma$、$\alpha$、$\beta$ 均通过超参数优化经验设定 [p. 4]。作者引用前人工作称 DiceCE 对不规则区域欠佳，而 Focal/Tversky 能聚焦困难负样本 [p. 4]。</p>
+<h3>2.5 半监督自训练</h3>
+<p>两阶段训练：先在 $PI\text{-}CAI_{train}$ 上训练标准 3D nnU-Net（nnU-Net$<em>{PICAI}$），用于（i）初始化 MambaX-Net 编码器/解码器权重，（ii）为 $AS</em>{train}$ 的 t=0 和 t=1 生成伪标签 $M_0$、$M_1$ [p. 5]。训练时 $M_0$ 与 $I_0$、$I_1$ 一起输入，$M_1$ 仅作为损失计算的“真值” [p. 5]。推理时同样提供 t−1 的伪标签用于细化 [p. 3]。</p>
 <h2>3. 贡献</h2>
-<p>作者声称的贡献包括：首次形式化 3D 医学体积的跨域与跨模态 ICS；提出免训练模块化框架，将上下文先验生成与最终分割解耦；提出结合结构、语义、解剖与空间线索的多先验策略；提出质量控制的融合与自动提示机制；在 7 个 CT/MRI 数据集上取得 SOTA [p. 2]。我的理解是：真正的方法创新更多在“把多个现成基础模型的输出转成 nnInteractive 提示”的系统组合与评分过滤，而非单一新网络；其价值取决于各分支在分布偏移下的互补性，这一点由消融部分支持但并非所有组合都一致最优 [p. 7]。</p>
+<p>作者声称的贡献是：(i) M-CAM 将 Mamba 块集成进交叉注意力，以线性复杂度捕捉时间演化与长程空间依赖；(ii) SEM 将上一时间点分割掩膜编码为潜在解剖表示；(iii) 基于预训练 nnU-Net 伪标签的半监督自训练框架；并称这是首个同时建模纵向 MRI 演化与显式先验掩膜解剖上下文的 Mamba 分割网络 [p. 2–3]。</p>
+<p>我的解读：核心新颖性在于“双扫描＋上一掩膜作为输入”的架构组合，而非 Mamba 或交叉注意力本身；SEM 结构较浅（三个卷积块），其作用更像解剖锚点而非强形状先验。作者也承认与 DSM 的差异主要在长程时间建模和显式掩膜条件化两点 [p. 2]。</p>
 <h2>4. 实验与结果</h2>
-<p><strong>数据与协议</strong>：7 个数据集包括 BTCV 腹部 CT（30 例）、CHAOS T1w/T2w 腹部 MRI（各 20 例）与 Liver-CT（20 例）、MSD-Spleen（41 例 CT）、MSD-Heart（20 例心脏 MRI，左心房）、MOGaMBO 骨盆 MRI（94 例 T2w，膀胱与直肠）[p. 6, p. 12]。协议分三类：intra-dataset（同数据集同模态）、cross-domain（同模态但跨数据集或跨序列）、cross-modal（CT↔MRI 且跨数据集）[p. 6]。评估覆盖所有可能 support-query 对，例如 BTCV 870×4、MOGaMBO 8742×2、BTCV↔MSD-Spleen 1230 等 [p. 13]。指标为原始分辨率下的 3D Dice（DSC%）；2D 基线由作者重跑官方代码并聚合切片预测 [p. 6]。</p>
-<p><strong>实现设置</strong>：PyTorch；使用 nnInteractive、UniGradICON、MultiGradICON、BiomedParse v2、WS-ICL、Anatomix 的官方代码与权重；UniGradICON/MultiGradICON 输入 175³，Anatomix 与 WS-ICL 重塑为 192³，但最终推理始终在全原生分辨率；75 步 IO，学习率 8e-5；单张 24GB RTX 3090 [p. 6]。</p>
-<p><strong>Intra-dataset</strong>：表 1 显示 UniMedMICS 在多数器官上领先。例如 BTCV 肝脏 95.7、左肾 83.5、右肾 71.4、脾 88.7；CHAOS-T1w 肝脏 90.8、左肾 81.6、右肾 83.3、脾 83.3；CHAOS-T2w 肝脏 93.2、左肾 89.8、右肾 94.0、脾 90.6；单器官 MSD-Spleen 92.7、MSD-Heart 85.2、CHAOS-Liver-CT 97.0 [p. 6]。但 MOGaMBO 膀胱仅 56.1、直肠 44.7，作者明确说直肠上多个上下文分支不可靠 [p. 6]。自然图像 ICS 方法 SegIC、INSID3 在医学设置中严重失败，例如 SegIC 在 BTCV 肝脏仅 25.0 [p. 6]。</p>
-<p><strong>Cross-domain</strong>：表 2 中，BTCV→Spleen 92.4、Spleen→BTCV 90.1、BTCV→Liver 96.9、Liver→BTCV 92.5；CHAOS-T1w→T2w 肝脏 92.7、左肾 71.9、右肾 74.2、脾 72.8；T2w→T1w 肝脏 91.6、左肾 71.7、右肾 86.0、脾 81.6 [p. 7]。作者称 UniMedMICS 在单模态跨域设置中一致优于 CDFSS 与 ICS 基线 [p. 6]。</p>
-<p><strong>Cross-modal</strong>：表 3 报告 CT→MRI 与 MRI→CT 迁移。例如 BTCV→CHAOS-T1w 的肝脏 89.7、左肾 90.5、右肾 96.9、脾 97.0；BTCV→CHAOS-T2w 肝脏 92.1、左肾 67.9、右肾 75.4、脾 80.9；CHAOS-T2w→BTCV 肝脏 93.2、左肾 67.8、右肾 81.8、脾 89.5；MSD-Spleen→CHAOS-T1w 85.8、→T2w 91.8；Liver-CT→CHAOS-T1w 91.8、→T2w 93.3 [p. 8]。作者称跨模态差距随基线方法增大而扩大，现有 ICS 方法无法处理模态偏移 [p. 7]。</p>
-<p><strong>消融</strong>：分支消融（表 4）显示没有单一分支或组合在所有任务上最优，完整方法最好；例如 BTCV 上仅结构 63.7、仅空间 35.5、仅语义 23.3，完整 85.4；CHAOS-T2w 上仅结构 77.0、仅空间 67.1、仅语义 41.4，完整 91.9 [p. 8]。提示消融（表 5）显示仅负涂鸦较差（BTCV 62.8），正+负涂鸦最好（BTCV 85.4、CHAOS-T2w 91.9、BTCV→T2w 70.7、T2w→BTCV 86.1）[p. 8]。过滤阈值消融（表 6）显示 0.3 或 0.7 都变差，0.5 附近最优；例如 BTCV→T2w 在 0.3 为 59.8、0.4 为 69.4、0.5 为 70.7、0.6 为 70.5、0.7 为 62.7 [p. 8]。补充材料表 9 显示去掉评分过滤后跨模态大幅下降：BTCV→T2w 从 70.7 降到 56.2，T2w→BTCV 从 86.1 降到 53.1，而单模态影响较小（BTCV 85.4→83.8，CHAOS-T2w 91.9→92.9）[p. 13]。</p>
-<p><strong>运行成本</strong>：单张 24GB RTX 3090，峰值约 22GB 显存，每器官 1.5–2.0 分钟；表 7 给出各模块耗时，上下文生成（全部）均值 78.3 s、评分+融合 3.2 s、nnInteractive 1.1 s，完整方法均值 82.6 s（BTCV）等 [p. 8]。</p>
+<h3>4.1 数据与设置</h3>
+<ul>
+<li><strong>PI-CAI</strong>：1500 例 bpMRI，仅用 T2W；其中 195 例有专家分区标注（来自 ProstateX），其余为 AI 生成掩膜。为防泄漏，排除全部 328 个 ProstateX 患者 ID，得到 $PI\text{-}CAI_{train}$ 共 1170 例，按患者 5 折交叉验证训练 nnU-Net 骨干；195 例专家标注子集作为外部测试 $PI\text{-}CAI_{test}$ [p. 5]。</li>
+<li><strong>内部 AS 数据集</strong>：317 例纵向扫描（2012–2022，Siemens 1.5T/3T，以 1.5T 为主）。92 例由两位泌尿放射科医生标注 WP/PZ/TZ（66 例＋26 例），每例扫描约 10 分钟；其中 66 例×3 时间点=198 次扫描作为独立测试集 $AS_{test}$，26 例×2 时间点=52 次扫描作为验证集 $AS_{val}$ 用于超参数优化 [p. 5]。另有 225 例（450 次扫描）无专家标注的 $AS_{train}$，用伪标签训练 [p. 5]。</li>
+<li><strong>预处理</strong>：z-score 归一化，重采样至 0.5×0.5×3.0 mm，轴位裁剪 384×384，3D patch 16 层；双扫描模型在匹配 z 坐标提取配对 patch；SwinUNETR 需 z 轴填充至 32 层 [p. 5]。未做图像配准，依赖 M-CAM 在潜空间隐式对齐 [p. 5]。</li>
+<li><strong>训练</strong>：SGD＋基于验证的早停；PI-CAI 上 1000 epoch、多项式衰减；AS 上微调 50 epoch、OneCycle；Optuna 调参；推理用随机翻转/旋转 TTA [p. 5–6]。</li>
+<li><strong>基线</strong>：nnU-Net-V2、SwinUNETR-V2、SegMamba、DSM；指标 DSC 与 HD95（mm）；$AS_{test}$ 报告均值与 95% CI（10,000 次 bootstrap），统计检验为 Friedman＋Holm 事后分析，α&lt;0.05 [p. 6]。</li>
+</ul>
+<h3>4.2 主要结果</h3>
+<p>在 $AS_{test}$ t=1（表 1）[p. 7]：</p>
+<ul>
+<li>n=50 时 MambaX-Net 的 WP/PZ/TZ DSC 为 0.90/0.77/0.87，HD95 为 5.20/5.14/5.80 mm；nnU-Net$<em>{AS}$ 为 0.84/0.58/0.81，DSM 为 0.80/0.50/0.79，SegMamba$</em>{AS}$ 为 0.76/0.40/0.73，SwinUNETR$_{AS}$ 仅 0.33/0.19/0.32 [p. 7]。</li>
+<li>n=5 和 n=10 时 MambaX-Net 同样最优，例如 n=10 时 WP/PZ/TZ DSC 0.86/0.73/0.82 [p. 7]。</li>
+<li>n≥100 时优势缩小：n=100 时 MambaX-Net WP 0.83、PZ 0.66、TZ 0.82，nnU-Net$_{AS}$ 为 0.83/0.63/0.81，PZ 差异显著但 WP/TZ 不显著；n=238 时 MambaX-Net PZ 0.59 反而低于 nnU-Net 的 0.65（显著）[p. 7]。作者称此时“始终最好或第二好”，但未获统计显著提升 [p. 6]。</li>
+<li>零样本 n=0：nnU-Net$<em>{PICAI}$ DSC 仅 0.46/0.28/0.50，SegMamba$</em>{PICAI}$ 低至 0.14/0.02/0.16，显示域偏移严重 [p. 7]。</li>
+</ul>
+<p>在 t=2、t=3 的滚动推理（表 2、表 3）[p. 7, p. 9]：n≤50 时 MambaX-Net 多数指标最优；t=2 n=5 时 nnU-Net$_{AS}$ 与之相当且无显著差异；t=3 n=10 时 PZ 的 HD95 被 DSM 略胜（8.33 vs 8.53 mm）[p. 7, p. 9]。</p>
+<h3>4.3 区域与体积分层</h3>
+<p>表 4（n=50，t=1）[p. 10]：MambaX-Net 在 apex/mid/base 三个区域、WP/TZ/PZ 三个分区均取得最高 DSC 和最低 HD95，且均显著。例如 WP apex DSC 0.87 vs nnU-Net 0.74；PZ apex 0.76 vs nnU-Net 0.45。按体积三分位分层后优势仍一致 [p. 10]。</p>
+<h3>4.4 伪标签噪声</h3>
+<p>向 $AS_{train}$ 的 100 例伪标签注入腐蚀噪声（图 7）[p. 11]：单扫描模型在噪声达 80% 前较稳定；MambaX-Net 在 PZ 上约 60% 噪声后开始下降，作者解释为 SEM 会把错误的先验形状传播到输出，PZ 因薄而不规则最敏感 [p. 11]。这解释了 n≥100 时性能下降的可能原因：更多伪标签累积噪声导致对错误监督过拟合 [p. 11]。</p>
+<h3>4.5 骨干选择与消融</h3>
+<p>表 5：在 $PI\text{-}CAI_{test}$ 上 nnU-Net$_{PICAI}$ 的 WP/PZ/TZ DSC 为 0.94/0.85/0.91，显著优于 SwinUNETR（0.92/0.81/0.88）和 SegMamba（0.91/0.79/0.88），故选为骨干 [p. 12]。</p>
+<p>表 6（$AS_{val}$，t=1，DSC）[p. 12]：无 SEM 无 Mamba 时 WP/PZ/TZ 为 0.69/0.51/0.67；加 SEM 为 0.75/0.60/0.72；加 Mamba 为 0.81/0.64/0.77；两者都加为 0.88/0.76/0.85；再加预配准为 0.87/0.75/0.86，无额外收益。作者据此称两组件互补，且隐式对齐足够 [p. 11–12]。注意消融仅 52 次扫描，作者也承认样本小 [p. 11]。</p>
+<h3>4.6 效率</h3>
+<p>表 7 [p. 12]：MambaX-Net 2953.1 GFLOPs、426.4M 参数、峰值显存 14.4 GB、推理 276.3 ms；SwinUNETR 为 1888.7 GFLOPs、72.6M、25.1 GB、649.5 ms；nnU-Net 为 1862.3 GFLOPs、44.6M、6.6 GB、49.3 ms。作者称参数多主要影响存储，线性复杂度避免 Transformer 的二次显存瓶颈，14.4 GB 可在 16 GB 显卡运行 [p. 12]。</p>
+<h3>4.7 可解释性</h3>
+<p>图 6 的显著性/遮挡分析 [p. 10–11]：MambaX-Net 在目标区内平均显著性质量 0.21、边界带 0.43（WP 区内 0.31），高于 nnU-Net 的 0.17/0.35 和 DSM 的 0.11/0.23，作者据此称其证据更集中于解剖区域。</p>
 <h2>5. 评估</h2>
-<p>支持的结论：多分支融合与评分过滤在跨模态设置中带来明显增益，表 9 的过滤消融是较强证据 [p. 13]；完整方法在多数 intra-dataset、cross-domain 和 cross-modal 任务上优于所列基线 [p. 6–8]。作者也报告了明确失败案例：骨盆 MRI 直肠分割差，原因是 BiomedParse 不覆盖骨盆结构、弱解剖先验下多分支失败，需要人工修正 [p. 8]。</p>
-<p>需要注意的局限与缺失证据：论文正文中表 4–7 的排版与数字交错严重，部分单元格无法可靠对应到具体配置，我在上面只引用了能辨认的行列；表 3 的完整基线数字在正文中同样存在排版混杂，未逐项核对。评分器在 TotalSegmentator 上训练，属于有监督组件，虽然最终分割免训练，但“training-free”应理解为不对目标数据集训练，而非全管线无任何训练 [p. 5]。跨模态结果中部分器官（如左肾 67.9）仍明显低于同模态，说明方法并非普遍缩小所有差距。作者未报告统计显著性检验、失败率分布或对 support 掩码质量的敏感性。</p>
+<p><strong>支持的结论</strong>：在 n≤50 的小样本、含噪声伪标签条件下，双扫描＋SEM＋M-CAM 确实带来一致且统计显著的提升，尤其在 PZ 和 apex；消融支持两组件互补；预配准无额外收益支持隐式对齐设计 [p. 7, p. 10, p. 12]。</p>
+<p><strong>局限与缺失证据</strong>：
+- 单中心、小规模 AS 数据（92 例标注），作者承认需多中心外部验证 [p. 12]。
+- 仅双时间点建模，t=2/t=3 为滚动推理，可能累积漂移，作者建议不确定性质控和定期锚定放射科医生掩膜 [p. 12]。
+- 未显式处理伪标签质量差异；噪声实验显示 PZ 在约 60% 噪声后性能下降 [p. 11–12]。
+- n≥100 时相对 nnU-Net 的优势不显著甚至反转（n=238 PZ），与摘要“显著优于 SOTA”的表述需按条件理解 [p. 7]。
+- 消融仅 52 次扫描，统计力有限 [p. 11]。
+- 表 6 的消融行标签在正文中未逐行说明（仅给出数值矩阵），具体哪行对应哪个配置需结合上下文推断，存在不可辨认风险 [p. 12]。
+- 补充材料中的软件版本、硬件与碳足迹未在正文给出 [p. 5–6]。</p>
 <h2>6. 复现</h2>
-<p>可复现的已报告设置：使用官方 nnInteractive、UniGradICON、MultiGradICON、BiomedParse v2、WS-ICL、Anatomix 代码与权重；配准 IO 75 步、学习率 8e-5；Anatomix/WS-ICL 计算时重塑 192³，最终全分辨率推理；评分阈值 0.5；正涂鸦腐蚀半径 r=clip(⌊0.3 d̄_v⌋,2,5)，边界框外扩 5 体素、边长 [64,256]；提示顺序为初始分割、正涂鸦、负涂鸦、边界框；单张 24GB RTX 3090 [p. 5–6]。未报告或无法从正文可靠辨认的细节包括：各分支的具体权重或融合是否仅用均值（正文写 per-voxel mean）、评分器训练的超参数与数据划分、IO 的具体优化目标与正则、nnInteractive 的版本/推理参数、随机种子与重复次数。复现时应优先核对补充材料表 8–11 与官方代码仓库。</p></div>
+<p>已报告：预处理（z-score、0.5×0.5×3.0 mm、384×384、16 层 patch）；双扫描配对 patch 按匹配 z 坐标；SGD＋早停；PI-CAI 1000 epoch 多项式衰减，AS 50 epoch OneCycle；Optuna 调参；TTA 随机翻转/旋转；M-CAM 用于前三个编码层级、256 维 token、4 头、dropout 0.2；SEM 三个 3D 卷积块、通道 16/32/64、步长 1；损失为 FT_DCE，ω、γ、α、β 经验设定但未给具体值 [p. 3–6]。代码承诺公开于 https://github.com/yoviny/MambaX-Net.git [p. 13]。</p>
+<p>未报告或不可得：具体学习率、batch size、ω/γ/α/β 数值、Optuna 搜索空间、数据增强的具体参数与概率、随机种子、GPU 型号（仅效率分析用 A100 40 GB）、内部 AS 数据因隐私不可共享 [p. 5–6, p. 12–13]。</p></div>
 </details>
 </div>
 <div class="card">
-<div class="title">ExiST: Existence-Aware Self-Training for Semi-Supervised Multi-Organ Segmentation</div>
-<div class="meta-line">Authors: Maxx Richard Rahman, Prakhar Kumar, Wolfgang Maass</div>
-<div class="meta-line">First: 2026-11-17T22:27:46+00:00 · Latest: 2026-11-17T22:27:46+00:00</div>
-<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.23581v1">Abs</a> · <a href="https://arxiv.org/pdf/2611.23581v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<div class="title">IBoxCLA: Towards Robust Box-supervised Segmentation of Polyp via Improved Box-dice and Contrastive Latent-anchors</div>
+<div class="meta-line">Authors: Qiang Hu, Ying Chen, Hongkuan Shi, Qiang Li, Zhiwei Wang</div>
+<div class="meta-line">First: 2023-10-11T07:25:50+00:00 · Latest: 2026-07-21T13:28:16+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2310.07248v5">Abs</a> · <a href="https://arxiv.org/pdf/2310.07248v5">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://github.com/DengPingFan/PraNet">Code3</a></div>
 <details class="detail"><summary>Abstract</summary>
-<div class="mono">Semi-supervised multi-organ segmentation should learn more than a dozen organs from a handful of labeled scans, and the smallest organs occupy less than one percent of the foreground. We identify a failure mode of self-training that is specific to this regime. When a teacher misses a small organ in a scan, every voxel of that organ receives the confident pseudo-label background, and the student is trained toward the organ absence. Repeated over many scans, this loop extinguishes tail organs. In a pilot study, removing the gallbladder from the pseudo-labels reduced its Dice on AMOS from 36.5 to 1.0. We argue that a missing organ should be treated as unresolved rather than absent and propose Existence-aware Self-Training (ExiST). It builds pseudo-labels by leave-one-out consensus of independently trained networks, screens them with a quality gate on validation scans, and infers, per scan and per organ, whether the organ was found. For every unresolved organ, the background voxels of that scan receive the set-valued target, trained with a marginal cross-entropy that accepts either answer and a Dice term that skips uncertain voxels. We show that this loss never pushes a candidate organ toward absence and never favors one member of the set, which leaves the decision to labeled evidence. ExiST outperforms the current state-of-the-art methods and reaches 77.1 mean Dice on Synapse with 20% labeled scans and 75.9 on AMOS with 5% labeled scans.</div></details>
+<div class="mono">Box-supervised polyp segmentation attracts increasing attention for its cost-effective potential. Existing solutions often rely on learning-free methods or pretrained models to laboriously generate pseudo masks, triggering Dice constraint subsequently. In this paper, we found that a model guided by the simplest box-filled masks can accurately predict polyp locations/sizes, but suffers from shape collapsing. In response, we propose two innovative learning fashions, Improved Box-dice (IBox) and Contrastive Latent-Anchors (CLA), and combine them to train a robust box-supervised model IBoxCLA. The core idea behind IBoxCLA is to decouple the learning of location/size and shape, allowing for focused constraints on each of them. Specifically, IBox transforms the segmentation map into a proxy map using shape decoupling and confusion-region swapping sequentially. Within the proxy map, shapes are disentangled, while locations/sizes are encoded as box-like responses. By constraining the proxy map instead of the raw prediction, the box-filled mask can well supervise IBoxCLA without misleading its shape learning. Furthermore, CLA contributes to shape learning by generating two types of latent anchors, which are learned and updated using momentum and segmented polyps to steadily represent polyp and background features. The latent anchors facilitate IBoxCLA to capture discriminative features within and outside boxes in a contrastive manner, yielding clearer boundaries. We benchmark IBoxCLA on five public polyp datasets. The experimental results demonstrate the competitive performance of IBoxCLA compared to recent fully-supervised polyp segmentation methods, and its superiority over other box-supervised state-of-the-arts with a relative increase of overall mDice and mIoU by at least 6.5% and 7.5%, respectively.</div></details>
 <details class="detail"><summary>中文标题/摘要</summary>
-<div class="mono"><b>标题：</b>ExiST：面向半监督多器官分割的存在感知自训练</div>
-<div class="mono" style="margin-top:8px">半监督多器官分割需要从少量标注扫描中学习十多个器官，而最小的器官占前景不到百分之一。我们识别出该场景下自训练的一种特定失效模式。当教师模型在扫描中漏检某个小器官时，该器官的每个体素都被赋予置信度高的伪标签背景，学生模型因此被训练为认为该器官不存在。在多次扫描上重复这一过程，该循环会消除尾部器官。在一项初步研究中，从伪标签中移除胆囊使其在AMOS上的Dice从36.5降至1.0。我们认为缺失的器官应被视为未确定而非不存在，并提出存在感知自训练（ExiST）。它通过独立训练网络的留一法共识构建伪标签，在验证扫描上用质量门控进行筛选，并逐扫描、逐器官推断该器官是否被找到。对于每个未确定的器官，该扫描的背景体素获得集合值目标，使用接受任一答案的边缘交叉熵和跳过不确定体素的Dice项进行训练。我们证明该损失从不将候选器官推向不存在，也从不偏向集合中的任一成员，从而将决策留给标注证据。ExiST优于当前最先进方法，在20%标注扫描的Synapse上达到77.1平均Dice，在5%标注扫描的AMOS上达到75.9。</div>
+<div class="mono"><b>标题：</b>IBoxCLA：通过改进的Box-dice和对比潜在锚点实现稳健的盒监督息肉分割</div>
+<div class="mono" style="margin-top:8px">盒监督息肉分割因其成本效益潜力而受到越来越多的关注。现有解决方案通常依赖无学习方法或预训练模型来费力地生成伪掩码，随后触发Dice约束。在本文中，我们发现由最简单的盒填充掩码引导的模型可以准确预测息肉位置/大小，但存在形状塌缩问题。为此，我们提出了两种创新的学习方式，改进的Box-dice（IBox）和对比潜在锚点（CLA），并将它们结合以训练一个稳健的盒监督模型IBoxCLA。IBoxCLA背后的核心思想是将位置/大小和形状的学习解耦，从而允许对它们各自进行集中约束。具体而言，IBox通过形状解耦和混淆区域交换依次将分割图转换为代理图。在代理图中，形状被解缠，而位置/大小被编码为类盒响应。通过约束代理图而非原始预测，盒填充掩码可以很好地监督IBoxCLA而不误导其形状学习。此外，CLA通过生成两类潜在锚点来促进形状学习，这些锚点使用动量和分割的息肉进行学习和更新，以稳定地表示息肉和背景特征。潜在锚点促进IBoxCLA以对比方式捕获盒内和盒外的判别特征，从而产生更清晰的边界。我们在五个公开息肉数据集上对IBoxCLA进行了基准测试。实验结果表明，与近期全监督息肉分割方法相比，IBoxCLA具有竞争力的性能，并且相对于其他盒监督最先进方法具有优越性，整体mDice和mIoU分别相对提高了至少6.5%和7.5%。</div>
 </details>
 <details class="detail"><summary>总结</summary>
-<div class="mono" style="margin-top:8px">论文识别出自训练在多器官半监督分割中的“伪标签灭绝”失效模式：教师漏检小器官时，其体素被高置信度标为背景，学生被训练向器官缺失，EMA教师继承弱学生后形成恶性循环；试点中从AMOS伪标签移除胆囊使其Dice由36.5降至1.0。作者提出ExiST：用三个独立种子网络做留一法共识伪标签，在验证集上以精度和有用/有害比设质量门，并按扫描与器官推断器官是否“被找到”；对未解决器官，将该扫描被接受的背景体素改为集合值目标{0,k}，用边际交叉熵（接受集合内任一答案）与跳过不确定体素的Dice项训练。理论分析表明该损失不会压低候选器官logit，也不在集合内做选择。在Synapse 20%标注上达77.13平均Dice（DCA 73.20），AMOS 5%标注上达75.91（DCA 69.90），增益主要来自小器官；但肾脏、膀胱、前列腺/子宫等器官弱于DCA，且部分对比数字来自DCA报告而非统一复现。</div>
+<div class="mono" style="margin-top:8px">IBoxCLA 是一种仅用框标注训练息肉分割模型的方法。作者发现直接用框填充掩码做 Dice 监督能准确定位息肉，但会导致形状塌缩（预测呈框状）。为此提出 IBox：对预测图做行/列 1D 最大池化得到形状解耦的代理图，并用 GT 框填充掩码自身的解耦结果定位混淆区域，将代理图与原始预测交换修正，再对修正后的代理图计算 Dice 损失。另提出 CLA：用动量教师模型生成息肉与背景潜锚点，在特征空间做对比约束以增强边界。在 5 个公开数据集上，IBoxCLA 的框监督版本总体 mDice/mIoU 为 0.824/0.746，比次优框监督方法 WeakPolyp 相对提升至少 6.5%/7.5%（p&lt;0.001）；混合监督版本总体达 0.869/0.798，超过 HSNet 等全监督方法。消融显示 IBox 主要改善定位、CLA 主要改善边界，二者互补。</div>
+</details>
+<details class="detail" open><summary>论文解读</summary>
+<div class="meta-line">来源：PDF 全文，共 14 页；14 页可提取文字</div>
+<p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
+<div class="reading-notes"><h2>1. 问题与动机</h2>
+<p>论文解决的是<strong>仅用包围框标注训练息肉像素级分割模型</strong>的问题。像素级标注昂贵且息肉边界常不清晰，框标注更便宜；但框只给出位置/尺寸，不给出形状。</p>
+<p>作者将已有路线分为两类：
+- <strong>MIL 类</strong>：把像素当实例、行/列或区域当包，用 max-pooling 聚合，并辅以颜色亲和等先验 [p. 2–3]。作者认为息肉颜色对比低，颜色亲和不可靠，且包采样策略使框架复杂、预测与监督不匹配 [p. 2–3]。
+- <strong>伪掩码类</strong>：用 GrabCut/SLIC 等无学习方法或预训练模型生成伪掩码，再用 Dice 等像素级损失训练 [p. 2, p. 4]。作者认为这带来额外开销。</p>
+<p>作者的出发点是：直接用 GT 框填充掩码监督分割图，模型能准确预测息肉位置和尺寸，但会出现<strong>形状塌缩</strong>，即预测呈框状过分割（Fig. 1(a)）[p. 2]。作者将其归因于原始分割图中位置/尺寸与形状信息纠缠，框填充掩码在形状上提供了错误监督 [p. 2]。因此目标是解耦位置/尺寸学习与形状学习。</p>
+<h2>2. 方法</h2>
+<h3>2.1 分割模型</h3>
+<p>输入图像缩放到 352×352。编码器为 PVT，四阶段下采样因子 4/8/16/32，通道 64/128/320/512；每阶段后接 RFB，四分支可分离+空洞卷积（核/膨胀率 1/3/5/7），输出统一为 32 通道的多尺度特征 {f_i} [p. 4]。解码器将深层特征上采样后逐级相乘、反卷积融合，输出分割图 m∈R^{1×352×352} [p. 4]。多尺度融合采用双线性上采样后拼接，得到 f∈R^{128×88×88}，用于后续对比约束 [p. 4–5]。</p>
+<h3>2.2 IBox：位置/尺寸学习</h3>
+<p>GT 框坐标转为二值框填充掩码 b（框内 1、框外 0）[p. 5]。IBox 分两步（Fig. 3, p. 5）：</p>
+<p><strong>形状解耦</strong>：对 m 分别沿行、列做 1D 最大池化，得到 o_m∈R^{352×1} 与 v_m∈R^{1×352}（式 1），再外积重建代理图 p_m=o_m×v_m [p. 5]。这样形状信息被挤压掉，只保留行/列方向上的位置与尺寸响应。</p>
+<p><strong>混淆区域交换</strong>：多息肉时，外积会在两个息肉的行列交叉处产生假响应（混淆区域）。作者对 b 本身做同样解耦得到 p_b=o_b×v_b，令 c=p_b−b 定位不匹配区域 [p. 6]。然后交换：p=m·c+p_m·(1−c)，即混淆区域用原始预测 m 修正，其余用代理图 p_m [p. 6]。</p>
+<p>最终在 b 与 p 之间计算改进 box-dice：L_ibox=−2|b∩p|/(|b|+|p|)（式 2）[p. 6]。作者强调约束对象是代理图而非原始预测，因此框填充掩码不会误导形状学习。</p>
+<h3>2.3 CLA：增强形状</h3>
+<p>IBox 释放了形状学习，但约束偏弱。作者不用颜色亲和，而用对比学习增强息肉/背景特征区分 [p. 6]。</p>
+<p><strong>潜锚点生成</strong>：教师模型是分割模型的 EMA 副本，θ_tea=0.99θ_tea+0.01θ_seg；教师接收扰动图像 I*，输出 m_tea 与 f_tea [p. 6]。息肉锚点 r_plp 为息肉区域特征全局平均（式 3 第一式）；背景锚点 r_bgd 用 ABP 注意力机制对相似背景像素动态聚合（式 3 第二式）[p. 6–7]。息肉/背景特征由 f_tea 在二值化 (b·m_tea) 的高/低阈值（0.8/0.5）区域索引得到，以丢弃边界模糊区域 [p. 7]。</p>
+<p><strong>锚点对比约束</strong>：对 f 中每个特征计算与两类锚点的余弦相似度并经 softmax 得到对比图 m_ctr（式 4），表示更接近息肉的概率 [p. 7]。由于只有框标注，作者只抑制框外 top 假阳性、增强框内 top 响应；将 m_ctr 上采样后经同样的形状解耦与混淆区域交换得到 p_ctr，再计算 L_cla=−2|b∩p_ctr|/(|b|+|p_ctr|)（式 5）[p. 7]。</p>
+<h3>2.4 总损失与训练</h3>
+<p>沿用 BoxTeacher 的教师掩码约束：L_px=−2|b∩m_tea∩m|/(|b∩m_tea|+|m|)（式 6）[p. 7]。总损失 L_total=L_ibox+L_cla+L_px（式 7），梯度只更新分割模型，教师模型由 EMA 更新 [p. 7]。作者指出 L_cla 与 L_px 不互斥：前者约束特征学习、对教师缺陷更稳健，后者提供更明确的像素级指导 [p. 7]。</p>
+<h2>3. 贡献</h2>
+<p>作者声称的贡献有三点 [p. 3]：
+1. 提出 IBoxCLA，无需复杂 MIL 框架或伪掩码生成，直接用框填充掩码做监督；
+2. 提出 IBox 与 CLA 两种学习方式，分别缓解框掩码的形状误导、增强息肉/背景特征对比；
+3. 在 5 个公开数据集上验证其优于框监督 SOTA，并可媲美甚至超过全监督方法。</p>
+<p>我的解读：核心新颖点在于<strong>把“框填充掩码”从伪掩码生成问题转化为代理图上的 Dice 约束问题</strong>，并用混淆区域交换处理多息肉；CLA 则是对弱形状监督的补充。与 WeakPolyp 的 M2B 相比，作者强调 IBox 能处理多息肉、CLA 提供额外形状约束 [p. 4]。</p>
+<h2>4. 实验与结果</h2>
+<h3>4.1 数据与设置</h3>
+<p>使用 ClinicDB、Kvasir-SEG、ColonDB、EndoScene、ETIS、LDPolypVideo 六个公开数据集 [p. 7, Table 1]。ClinicDB（550 训练/62 测试）与 Kvasir-SEG（900/100）共 1,450 张构成原始训练集；LDPolypVideo（33,884 张，仅框标注）作为额外训练集；其余 798 张为测试集 [p. 7]。原始训练集掩码通过连通域外接框转为 GT 框 [p. 7]。指标为 mDice 与 mIoU，在 0 到 1 的 256 个二值化阈值上平均 [p. 7]。另将任务拆为检测（P/R/F1，区域外接框与 GT 框 IoU&gt;0.5 为真阳性）与描绘（真阳性区域与对应掩码的 Hausdorff 距离 HD）[p. 7–8]。</p>
+<p>训练：PyTorch，单张 NVIDIA RTX A6000；AdamW，学习率与权重衰减均 0.0001；输入 352×352；batch size 16；100 epochs；教师输入使用随机色度增强与多尺度策略 [p. 7]。</p>
+<h3>4.2 与框监督 SOTA 比较</h3>
+<p>对比 9 个框监督方法（BoxInst、DiscoBox、BoxLevelSet、BoxTeacher、BoxShrink、WeakPolyp、BoxPolyp 等）与 5 个全监督方法（PraNet、SANet、MSNet、Polyp-PVT、HSNet）[p. 8]。框监督方法均在原始训练集图像及其转换框上训练；全监督结果直接引用原论文 [p. 8]。</p>
+<p>Table 2 报告：IBoxCLA（Box）总体 mDice/mIoU 为 <strong>0.824/0.746</strong>；次优框监督 WeakPolyp 为 0.774/0.694；相对提升 6.5%/7.5%（p&lt;0.001）[p. 8–9]。分数据集上 IBoxCLA（Box）为 ClinicDB 0.916/0.858、Kvasir-SEG 0.907/0.851、ColonDB 0.802/0.716、EndoScene 0.882/0.813、ETIS 0.779/0.696 [p. 9, Table 2]。</p>
+<h3>4.3 与全监督/混合监督比较</h3>
+<p>混合监督设置：原始训练集用掩码，LDPolypVideo 额外提供框监督 [p. 8]。IBoxCLA（Mix）总体 <strong>0.869/0.798</strong>，超过全监督 HSNet 的 0.849/0.773，mDice/mIoU 分别高 2.4%/3.2%（p=0.002, p=0.006）[p. 8–9]。IBoxCLA（Mask，即关闭三个损失、仅用 BCE+Dice 的全监督变体）总体 0.833/0.758 [p. 8–9]。</p>
+<h3>4.4 消融</h3>
+<p><strong>三个损失项</strong>（Table 4）[p. 9–10]：
+- 仅常规 box-dice 基线总体 0.774/0.828？——原文 Table 4 排版混乱，可辨认的是：加入 IBox 后总体 mDice/mIoU 提升 8.5%/16.4%（p&lt;0.001）；仅 IBox 时边界仍有错误；再加入 CLA 与 L_px 后，相比仅 IBox 再提升 5.8%/8.1%（p&lt;0.001）。作者称潜锚点与教师掩码各自有效且不互斥。
+- 需注意：Table 4 的数字在 PDF 文本中列对齐不可靠，上述百分比为正文明确陈述，具体逐行数值无法可靠辨认。</p>
+<p><strong>检测/描绘分解</strong>（Table 5）[p. 10–11]：从常规 box-dice 基线逐步加入形状解耦、混淆区域交换、CLA。作者报告：仅 box-dice 定位好但描绘最差（HD 高）；加入形状解耦后 HD 显著下降但检测性能退化；加入混淆区域交换后检测恢复；加入 CLA 后描绘显著提升并抑制假检测、召回更多息肉。Table 5 的具体数值在文本中严重错位，无法可靠转录，仅能确认作者给出的相邻行 p 值（如 1.44E-28、6.19E-60 等）[p. 10]。</p>
+<p><strong>特征空间定性</strong>（Fig. 8）[p. 10–11]：用融合特征计算与三个查询点（框外背景、框内背景、前景）的余弦相似度图；作者称使用 CLA 后同类区域响应更完整，框内背景查询不再越过边界。</p>
+<p><strong>学习效率</strong>（Fig. 9）[p. 11]：阶段 I 仅用原始训练集，掩码比例从 10% 逐步增至 100%；阶段 II 逐步加入 LDPolypVideo 框样本。作者报告：掩码少于 25% 时所有框监督方法均超过 HSNet，IBoxCLA 在掩码超过 50% 前仍超过 HSNet；阶段 II 中 IBoxCLA 从 0.833 提升到 0.856（p=0.002），并显著超过 HSNet（p=0.017）。</p>
+<h2>5. 评估</h2>
+<p><strong>支持的结论</strong>：在作者设定的数据划分与训练配置下，IBoxCLA 的框监督版本显著优于所比较的框监督方法；混合监督版本超过所引用的全监督结果；消融支持 IBox 改善定位、CLA 改善边界的互补性。</p>
+<p><strong>局限与缺失证据</strong>：
+- 作者在结论中承认未来需处理标注噪声，如多息肉对应一个大框、框过大/过小 [p. 12]。
+- 全监督基线结果直接引用原论文，未在同一训练管线下重训，比较存在协议差异 [p. 8]。
+- Table 4、Table 5 在提供的 PDF 文本中列错位严重，无法核对逐项数字；正文只给出部分百分比与 p 值。
+- 未报告推理速度、参数量、多次运行的方差；未报告 CLA 中阈值 0.8/0.5 的敏感性分析。
+- 检测/描绘指标定义中 HD 仅对真阳性计算，可能掩盖漏检影响 [p. 8]。</p>
+<h2>6. 复现</h2>
+<p>已报告：PVT 编码器 + RFB + 多尺度融合解码器；输入 352×352；AdamW，lr=1e-4，weight decay=1e-4；batch 16；100 epochs；EMA 系数 0.99/0.01；教师输入随机色度增强与多尺度；损失为式 2、5、6 之和；数据划分与框转换方式明确 [p. 4–8]。</p>
+<p>未报告或无法辨认：RFB 的具体实现细节、解码器反卷积核大小、CLA 中 top 响应的具体选取数量、ABP 的完整超参数、多尺度增强的具体尺度列表、随机种子与硬件以外环境、Table 4/5 的完整逐行数值。代码称“发表后释放”，当前不可用 [p. 1]。</p></div>
+</details>
+</div>
+<div class="card">
+<div class="title">Dual Agreement Consistency Learning for Semi-Supervised Fetal Ultrasound Segmentation</div>
+<div class="meta-line">Authors: Fangyijie Wang, Guénolé Silvestre, Ziyang Wang, Kathleen M. Curran</div>
+<div class="meta-line">Venue: MICCAI 2026</div>
+<div class="meta-line">First: 2026-06-24T00:26:00+00:00 · Latest: 2026-06-24T00:26:00+00:00</div>
+<div class="meta-line">Comments: Accepted to MICCAI 2026</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.25254v1">Abs</a> · <a href="https://arxiv.org/pdf/2606.25254v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Maternal-fetal US is the primary imaging modality for monitoring fetal development, yet accurate automated segmentation remains challenging due to the scarcity of pixel-level annotations. To address this issue, we propose DACL, a semi-supervised framework for robust fetal US image segmentation. DACL jointly trains a deployment-oriented lightweight convolutional network (1.47\thinsp\mathrm{M} parameters) and a Transformer-based network, leveraging labeled data for supervised learning and unlabeled data via CPS. To enhance prediction stability, we introduce a dual-agreement consistency loss that couples pixel-wise probabilistic divergence with entropy-guided confidence alignment. Unlike conventional CPS methods that enforce agreement only at the prediction level, DACL explicitly regularizes both distributional alignment and uncertainty, thereby suppressing unreliable pseudo-labels and enabling stable cross-architecture pseudo-label learning under extreme annotation scarcity. Furthermore, an interpolation-based consistency strategy using mixup is applied to unlabeled samples to enhance robustness. Under 5% labeled data, DACL improves Dice by up to 2.77% and reduces HD95 by up to 14.69 mm compared with the strongest recent semi-supervised methods, demonstrating significant improvements in boundary accuracy on both fetal head and abdomen datasets. These results demonstrate the effectiveness of agreement-based consistency learning for annotation-efficient fetal US segmentation. Our code is on GitHub.</div></details>
+<details class="detail"><summary>中文标题/摘要</summary>
+<div class="mono"><b>标题：</b>用于半监督胎儿超声分割的双重一致性学习</div>
+<div class="mono" style="margin-top:8px">母胎超声是监测胎儿发育的主要成像方式，但由于像素级标注稀缺，准确的自动分割仍具挑战性。为解决该问题，我们提出DACL，一种用于稳健胎儿超声图像分割的半监督框架。DACL联合训练一个面向部署的轻量级卷积网络（1.47M参数）和一个基于Transformer的网络，利用有标注数据进行监督学习，并通过CPS利用无标注数据。为增强预测稳定性，我们引入双重一致性损失，将逐像素概率散度与熵引导的置信度对齐相结合。与传统CPS方法仅在预测层面强制一致不同，DACL显式正则化分布对齐和不确定性，从而抑制不可靠伪标签，并在极端标注稀缺下实现稳定的跨架构伪标签学习。此外，对无标注样本应用基于mixup的插值一致性策略以增强鲁棒性。在5%标注数据下，与近期最强的半监督方法相比，DACL将Dice提升最多2.77%，并将HD95降低最多14.69 mm，在胎儿头部和腹部数据集上均显示出边界精度的显著提升。这些结果证明了基于一致性的学习在标注高效胎儿超声分割中的有效性。我们的代码已在GitHub上。</div>
+</details>
+<details class="detail"><summary>总结</summary>
+<div class="mono" style="margin-top:8px">DACL 是一个面向胎儿超声分割的半监督框架，联合训练轻量 CNN（UNeXt，1.47M 参数）与 Transformer（Swin-Unet，27.15M 参数），在 5%/10% 标注预算下利用 CPS、mixup 插值一致性与双一致性损失（KL 分布对齐 + 熵引导置信对齐）。在 HC18 与 F-Abd 上，5% 标注时相对最强基线 LMCT 提升 Dice 1.07%（HC18，p=0.016）并降低 HD95 4.47 mm；F-Abd 上边界指标显著改善，但 10% 标注时部分重叠指标略低于 LMCT。消融显示三项损失组合最优，但缺少对 DAC 各分量的独立消融与跨数据集外部验证。</div>
 </details>
 <details class="detail" open><summary>论文解读</summary>
 <div class="meta-line">来源：PDF 全文，共 11 页；11 页可提取文字</div>
 <p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
-<div class="reading-notes"><h2>1. 问题与动机</h2>
-<p>论文针对半监督多器官分割中“小器官被自训练逐步抹除”的失效模式。多器官数据极度不平衡：肝脏约占Synapse与AMOS标注前景体素的一半，而肾上腺、食管等不足1%[p. 1]。作者指出，现有EMA教师、协同训练、类别重加权、解耦头或专家路由等方法都默认“背景是确定的”；当教师完全漏检某小器官时，该器官体素被高置信度标为背景，学生被推向器官缺失，教师再继承弱学生，形成“伪标签灭绝”（pseudo-label extinction）[p. 1]。作者用式(2)说明：对真实器官体素v，若伪标签为背景0，则交叉熵对器官logit的梯度为pθ(k|v)≥0，梯度下降会压低该logit直至pθ(k|v)→0[p. 3]。该问题无法靠提高置信阈值γ或类别重加权解决，因为错误目标本身是高置信的，且这些体素上根本不存在器官目标[p. 2–3]。</p>
-<p>试点证据：在DHC协议下，把胆囊从伪标签中移除、但其体素仍保持高置信背景时，AMOS学生平均测试Dice从37.4降至29.7，胆囊Dice从36.5降至1.0[p. 1–2]。</p>
+<div class="reading-notes"><h1>DACL：面向半监督胎儿超声分割的双一致性学习</h1>
+<h2>1. 问题与动机</h2>
+<p>胎儿超声（US）是产前监测的主要成像方式，但像素级标注稀缺且依赖临床专家，导致自动化分割训练困难 [p. 1]。作者指出，现有轻量级 US 分割模型在标注有限时性能受限，而针对胎儿 US 的半监督学习（SSL）研究仍相对不足 [p. 2]。本文要解决的问题是：在极端标注稀缺（5%/10%）条件下，如何稳定地利用无标注数据，同时保持一个可部署的轻量模型。</p>
+<p>作者对现有方法的批评是：传统 CPS 类方法只在预测层面强制一致，未显式约束两个异构模型的分布对齐与不确定性，因而伪标签可能不可靠 [p. 1]。这一动机合理，但论文并未系统量化“预测级一致性”在胎儿 US 上的具体失效模式。</p>
 <h2>2. 方法</h2>
-<p><strong>总体流程（图2，[p. 4]）</strong>：所有扫描重定向到RAS、重采样到1×1×2 mm、强度归一化到[0,1]。五个阶段：(1) 仅用标注集D_L训练三个基础网络F0、F1、F2（种子0/1/2）并冻结；(2) 对每个学生索引s，用另外两个网络作为同伴，对每个未标注扫描生成留一法共识伪标签；(3) 在验证集D_V上做质量门，决定是否允许自训练及哪些器官不可靠；(4) 对被接受的背景做局部怀疑松弛（LDR）与缺失器官松弛（MOR），形成集合值目标；(5) 从零训练学生S_s，用D_L∪D_U，推理仅用S_s[p. 3]。</p>
-<p><strong>留一法共识伪标签</strong>：对同伴F_j，对恒等、前后翻转、上下翻转及其组合做平均（不用左右翻转，以免交换左右肾与肾上腺），得后验P_ji(c|v)。令c_j(v)=argmax_c P_ji(c|v)，q_j(v)为其置信度。共识标签与接受掩码为：ŷ_i(v)=c_j(v)，a_i(v)=1[c_j(v)=c_k(v)]·1[v∉∂ŷ_i]·1[min(q_j(v),q_k(v))≥γ]，γ=0.90；∂ŷ_i为共识图每个类别边界两侧的一体素带[p. 3]。被接受集合A_i，器官部分A_i^k，背景部分B_i；其余体素忽略。另保留同伴最大后验p̄_i(c|v)=max{P_ji(c|v),P_ki(c|v)}供LDR使用[p. 3]。</p>
-<p><strong>质量门</strong>：把4.1节的伪标签过程应用到D_V，计算器官k接受体素的精度prec_k=Σ_iΣ_{v∈A_i^k}1[y_i(v)=k]/Σ_i|A_i^k|，以及所有器官合并精度[p. 3]。另把“伪标签正确而留出网络F_s错误”的体素计为有用，反之为有害。门通过条件：CT合并精度≥0.85（MRI≥0.80）且有用/有害比≥1.5；CT失败则不启动自训练，仅MRI失败则从D_U移除MRI扫描。此外任何prec_k&lt;0.75的器官被“门忽略”，其接受体素移入忽略集，并在所有扫描中视为未解决[p. 3]。</p>
-<p><strong>存在感知目标</strong>：被接受器官体素保持单元素集S_i(v)={ŷ_i(v)}；被接受背景初始为{0}，经两种松弛扩大。
-- LDR（局部怀疑，式5）：令k<em><em>i(v)=argmax</em>{k∈K} p̄_i(k|v)，若v∈B_i且p̄_i(k</em>|v)≥τ（τ=0.02，远低于γ），则S_i(v)←{0,k*}；它只撤回“器官缺失”的断言，不宣称器官存在[p. 3–4]。
-- MOR（缺失器官，式6–7）：V_i,k=ν|A_i^k|为接受体积，m_k为D_L上器官k体积中位数；若k∈K_gate或V_i,k&lt;ρm_k（ρ=0.25），则u_i,k=1。对U_i={k:u_i,k=1}，该扫描所有被接受背景体素S_i(v)←S_i(v)∪U_i[p. 4]。MOR在扫描内是全局的，因为未找到的器官可能在任何位置。</p>
-<p><strong>学习目标（式8–10）</strong>：边际交叉熵L_mCE=−(1/|A_i|)Σ_{v∈A_i}logΣ_{c∈S_i(v)}pθ(c|v)；单元素时退化为普通交叉熵，{0,k}时接受任一答案[p. 4]。Dice项只在该器官成员关系确定的体素C_i,k={v∈A_i:k∉S_i(v)或S_i(v)={k}}上计算，参考r_i,k(v)=1[S_i(v)={k}]，即式(9)的软Dice；允许但不确定的体素被排除，否则会惩罚边际损失允许的候选器官质量[p. 4]。总损失L(θ)=L_sup(x_l,y_l)+λL_exist(x_u,Ỹ)，L_exist=L_mCE+L_~Dice，λ=1，两个解码器尺度均深监督；L_mCE在单元素体素上使用类别权重w_c[p. 4]。</p>
-<p><strong>理论分析（命题1，[p. 5]）</strong>：对候选集S，ℓ_S(z)=−logΣ_{c∈S}p_c。若c∈S，∂ℓ_S/∂z_c=−p_c(1−P_S)/P_S≤0；若c∉S，∂ℓ_S/∂z_c=p_c≥0。且ℓ_S只通过A=logΣ_{c∈S}e^{z_c}与B=logΣ_{c∉S}e^{z_c}依赖z，故集合内条件分布p(c|c∈S)不受ℓ_S约束。作者据此主张：梯度下降永不降低候选器官logit，损失也不在集合内偏向任一成员，选择留给标注证据[p. 5]。</p>
-<p><strong>训练与推理</strong>：基础网络与学生共享架构、优化器和器官平衡采样器（从K中均匀抽器官，在随机器官体素上取96³ patch；未标注扫描取随机接受体素）。学生从零训练，按验证Dice选epoch；推理用96³滑窗、50%重叠、高斯融合、四翻转平均，argmax重采样回原始网格[p. 5]。</p>
+<h3>2.1 双网络与跨伪监督</h3>
+<p>框架包含轻量 CNN $f_{1\theta}$（UNeXt，编码通道 {32,64,128,160,256}，1.47M 参数、7.03 GFLOPs）和高容量 Transformer $f_{2\phi}$（tiny Swin-Unet，窗口 7，编码维度 [96,192,384]，瓶颈 768，27.15M 参数、71.17 GFLOPs）[p. 3–4]。Swin-Unet 仅训练时使用，推理只用 UNeXt [p. 4]。</p>
+<p>对无标注数据 $X^{UL}$，两网络各自输出预测，经 one-hot 生成伪标签 $\tilde{Y}<em>1$、$\tilde{Y}<em>2$，且伪标签分支不回传梯度。CPS 损失为 $L</em>{cps}=L^1</em>{cps}+L^2_{cps}$，每项由交叉熵 $H$ 与 Dice 损失 $D$ 组成，即用对方伪标签监督自己 [p. 4, Eq. 1]。</p>
+<h3>2.2 插值一致性</h3>
+<p>对无标注样本做 mixup：$\hat{X}^{UL}=\mathrm{Mix}(X_i^{UL},X_j^{UL})$，混合比例 $\sigma=0.5$，$i+j$ 等于无标注批大小 $B_{UL}$。EMA 教师 $f^{\bar\phi}<em>{ema}$ 的参数 $\bar\phi$ 是学生参数 $\phi$ 的指数滑动平均。一致性损失为 $L</em>{ict}=\sum(f_{2\phi}(\hat{X}^{UL})-\mathrm{Mix}(f^{\bar\phi}<em>{ema}(X_i^{UL}),f^{\bar\phi}</em>{ema}(X_j^{UL})))^2$ [p. 4]。注意该式在原文中未显式写出对像素/批的求和范围，属于表述不完整。</p>
+<h3>2.3 双一致性损失（DAC）</h3>
+<p>$L_{dac}=L_{KL}+L_{ent}$。$L_{KL}$ 对每个像素 $u=(h,w)$ 计算 $p(u)$ 与 $q(u)$ 的 KL 散度并在 $H\times W$ 上平均，其中 $p,q$ 分别为 CNN 与 Transformer 的类别分布；$L_{ent}$ 为 $H(p(u))+H(q(u))-H((p(u)+q(u))/2)$ 的像素平均，$H$ 为 Shannon 熵 [p. 5]。直观上，KL 项对齐两模型分布，熵项鼓励各自低熵且二者一致；作者明确称其为经验正则项而非严格的互信息估计 [p. 5]。</p>
+<h3>2.4 总目标</h3>
+<p>$L_{total}=(L^1_{sup}+L^2_{sup})+\lambda(L^1_{cps}+L^2_{cps})+\tau L_{ict}+\beta L_{dac}$，其中 $\lambda=2.0$、$\tau=2.0$、$\beta=10.0$；监督损失为 Dice+CE [p. 5]。</p>
 <h2>3. 贡献</h2>
-<p>作者声称的贡献有三点[p. 2]：(1) 识别并形式化伪标签灭绝，说明置信过滤与类别重加权无法修复；(2) 提出存在感知目标：逐扫描逐器官的存在检验、集合值目标、边际交叉熵与跳过不确定体素的Dice，并证明其不在集合内决策、不把候选器官推向缺失；(3) 在Synapse与AMOS上取得新SOTA，尤其小器官与单网络推理。</p>
-<p>我的解读：核心新颖点不是边际损失本身（部分标签学习与部分监督分割已有[43,61]），而是把“隐藏器官集合”从数据集元数据改为由留一法共识伪标签逐扫描推断，并配合验证集质量门；与GA“改变所有体素损失”不同，ExiST只改变存在疑问处的目标[p. 2]。留一法排除自身种子网络在消融中影响小于一个标准差，作者也承认它是保障而非增益来源[p. 7]。</p>
+<p>作者声称的贡献有三点：(1) 提出 DACL 框架，用像素级双一致性稳定跨伪监督；(2) 通过抑制不可靠伪标签提升边界精度；(3) 在两个胎儿头/腹数据集上一致优于近期 SSL 方法 [p. 2]。</p>
+<p>我的解读：核心新颖点是把 KL 分布对齐与熵一致性组合进 CPS，而非新的网络结构或伪标签筛选机制；轻量模型与 Transformer 的异构组合本身在 CTCT 等工作已有类似思路。论文未与“预测级一致性 + 置信度阈值”这类简单替代方案对比，因此“双一致性优于单一致性”的因果归因证据有限。</p>
 <h2>4. 实验与结果</h2>
-<p><strong>数据与协议</strong>：遵循DHC[46]的类别不平衡协议，与A&amp;D、GA、SKCDF、DCA共享划分、标注预算与评估器[p. 5]。Synapse（BTCV）30例腹部CT、13器官，20训练/4验证/6测试，20%训练扫描（4例）有标注，使用SKCDF发布的划分。AMOS 360例CT与MRI、15器官，216训练/24验证/120测试，5%训练扫描有标注。指标为Dice(%)与ASD（评估网格体素），按器官与测试扫描平均；ExiST在1×1×2 mm训练与推理，预测重采样到评估网格（Synapse面内减半，AMOS 80×160×160）后评分；AMOS MRI中未标注的膀胱与前列腺/子宫按空参考评分[p. 5]。</p>
-<p><strong>基线</strong>：与DCA[32]报告的19种半监督方法（9种通用、10种类不平衡）及全监督V-Net比较，这些数字取自DCA，各方法使用自己的配方与输入分辨率[p. 5]。为隔离骨干与分辨率贡献，表3行(a)报告作者自己的仅标注网络。图3、图4中DHC、SKCDF、GA、MagicNet用发布代码运行，BCP通过作者的多器官3D移植运行[p. 5]。</p>
-<p><strong>实现</strong>：残差V-Net[37]，五级32–512通道，实例归一化，四个解码器尺度深监督；CT裁剪到[−75,275] HU，MRI取0.5–99.5百分位；基础网络与学生训练40k迭代，AdamW（学习率3×10⁻⁴，权重衰减10⁻⁴，warm-up后余弦衰减），批为2个标注与2个伪标注96³ patch；增强含两种翻转、强度扰动、轻度旋转缩放；类别权重w_c∝√(N_fg/N_c)，背景0.1；γ=0.90、τ=0.02、ρ=0.25、λ=1；结果取三个学生种子的均值与标准差；网络31.0M参数；单张A100上每学生流水线（含三个基础网络）Synapse 11.2 GPU小时、AMOS 31.1，仅标注网络为2.3与5.4；推理每扫描15.1与18.7秒[p. 6]。</p>
-<p><strong>主要结果</strong>：Synapse 20%标注（表1）ExiST达77.13±0.4平均Dice，DCA 73.20±0.3、GA 68.43±0.5、SKCDF 64.27±1.4；13个器官中11个最佳（左肾上腺与DCA并列）；相对DCA最大增益为胆囊+19.6（83.6 vs 64.0）、右肾上腺+18.6（70.4 vs 51.8）、食管+12.7（74.1 vs 61.4）；但两肾明显低于DCA（76.7/75.7 vs 92.8/91.4）[p. 6]。AMOS 5%标注（表2）ExiST达75.91平均Dice（三种子std 0.07 Dice、0.35 ASD），DCA 69.90、GA 63.51，距全监督V-Net 76.50仅0.6；15个器官中13个最佳，相对DCA增益为左肾上腺+17.5、十二指肠+17.2、胰腺+14.0、右肾上腺+12.1、食管+12.0；ASD 3.40仅次于DCA 2.66；膀胱（54.3 vs 72.7）与前列腺/子宫（40.4 vs 51.1）更差，膀胱是AMOS上唯一被质量门忽略的器官[p. 7]。DCA未发布代码与逐例结果，无法做配对检验；对DHC用发布代码重跑，ExiST在全部120测试扫描上更高（平均差24.0 Dice，Wilcoxon符号秩p=2.0×10⁻²¹）[p. 7]。</p>
-<p><strong>器官大小分析（图1）</strong>：按标注前景体素占比排序，占比低于1%的右侧区域ExiST曲线位于DCA、GA、SKCDF、DHC之上，唯一例外是AMOS前列腺/子宫；ExiST在Synapse保持63–84 Dice，在AMOS食管与肾上腺高于65 Dice；作者承认部分领先来自骨干与分辨率[p. 7]。</p>
-<p><strong>定性（图3）</strong>：选取ExiST Dice中位数的Synapse测试扫描（检查前固定）；轴位ExiST胆囊形状接近参考，BCP漏检，GA与MagicNet仅恢复碎片，DHC产生多器官散在假阳性；冠状位门静脉/脾静脉与可见胰腺部分跟随参考，BCP与GA仅部分分割胰腺，SKCDF过度延伸；ExiST残余错误包括胃欠分割与仅找到胰尾碎片[p. 7]。</p>
-<p><strong>特征空间（图4）</strong>：倒数第二层逐体素特征t-SNE（每器官每扫描40体素）；ExiST多数器官形成紧凑分离簇，胰腺、胃与部分右肾上腺在中心重叠，与其较低Dice一致；留一法5近邻器官准确率ExiST 91.0%，GA 89.2%、MagicNet 88.5%、SKCDF 80.7%、DHC 71.2%、BCP 68.3%；作者指出部分差异可能来自各方法输入分辨率[p. 7]。</p>
-<p><strong>消融（表3，Synapse 20%）</strong>：行(a)仅基础网络74.23±0.7 Dice、ASD 2.70、尾部（Es/Pa/RAG/LAG均值）63.1，已高于表1已发表方法，故后续须对照此强基线；行(b)共识伪标签无松弛75.20±0.6、尾部63.9；完整方法77.13±0.4、ASD 2.60、尾部65.9，相对(a)共+2.9 Dice、+2.8尾部Dice[p. 7]。行(c)–(h)使用早期门配置（胆囊被门忽略），与行(f)完整方法在该配置下比较：仅LDR(c)平均Dice最高75.77、ASD最低2.68；仅MOR(d)尾部更高66.2但平均72.83、ASD 6.71，说明该配置下以小器官换假阳性；用标准Dice替代跳过不确定体素的Dice(e)使ASD降至3.05但尾部增益消失（63.8 vs f的66.3），支持标准Dice会惩罚边际损失允许的质量；单同伴(h)相对(f)损失1.7 Dice与1.9尾部Dice，说明两同伴一致性重要；把自身种子网络F_s纳入同伴(g)变化小于一个标准差，留一法排除是保障而非增益来源[p. 7]。门配置本身使平均Dice从73.67升至77.13、ASD从5.79降至2.60：胆囊被门忽略时其正伪标签全部丢失而每个背景体素都可能成为胆囊，说明松弛对同伴确实漏检的器官有益，对多数能找到的器官（如AMOS膀胱）做全局松弛有害[p. 8]。</p>
-<p><strong>伪标签器设计（表4，AMOS）</strong>：与按作者配方训练、使用硬伪标签的单一EMA教师比较；EMA教师仅比学生高0.07 Dice，有用/有害比3.76高于共识的2.21，但胆囊自训练仅+0.3 Dice，而ExiST为+5.5（65.8→71.3）；作者指出在该配方下EMA教师未灭绝胆囊，因为仅标注网络已在多数扫描中找到它[p. 8]。</p>
-<p><strong>阈值敏感性</strong>：在表3行(f)配置（默认73.67 Dice）上逐一变动：γ=0.80/0.95得72.44/73.57；τ=0.01/0.05/0.10得73.24/73.83/72.83；ρ=0/0.10/0.50得73.34/72.44/73.41；所有设置落在1.4 Dice内，约为种子标准差的兩倍，作者据此称方法对阈值不敏感[p. 8]。</p>
+<h3>4.1 数据与设置</h3>
+<p>HC18：800×540，500 训练（450 受试者）、50 验证、449 测试（410 受试者）；F-Abd：744×562，1084 训练（94 受试者）、139 验证、922 测试（74 受试者）[p. 6]。图像转为 RGB 以适配预训练 Transformer，训练/测试缩放到 448×448 [p. 6]。</p>
+<p>训练 400 epoch，标注批 1、无标注批 4，SGD，初始学习率 0.01，动量 0.9，权重衰减 0.0001，单卡 NVIDIA 4090，Python 3.11.5/PyTorch 2.1.2/CUDA 12.2；每 epoch 在验证集评估并保存最佳 UNeXt 权重 [p. 6]。所有基线使用相同设置；SSL 框架统一用 UNeXt+Swin-Unet 或两个 UNeXt 以公平比较 [p. 6]。指标为 DSC、Jaccard、ASD、HD95 [p. 6]。</p>
+<h3>4.2 主要结果</h3>
+<p>HC18 5% 标注：DACL 相对 LMCT 提升 DSC 1.07%（p=0.016），HD95 降低 4.47 mm [p. 6–7]。HC18 10% 标注：DACL 与 LMCT 性能相当（p=0.974）[p. 8]。F-Abd 5% 标注：DACL 在边界敏感指标上达到 SOTA（p&lt;0.05），相对 LMCT 在所有指标上显著提升 [p. 8]。F-Abd 10% 标注：DACL 在 DSC 与 Jaccard 上略低于最佳对比方法 [p. 8]。作者还称 DACL 在所有指标上优于全监督 UNeXt（p&lt;0.05）[p. 8]。</p>
+<p>需要说明：表 1、表 2 在提供的文本中排版错乱，数字与行列对应关系无法可靠辨认；上述数字取自正文叙述，而非表格逐项核对。摘要中“Dice 最高提升 2.77%、HD95 降低 14.69 mm”未在正文结果段落中明确对应到具体数据集与基线，属于无法从正文核实的表述 [p. 1]。</p>
+<h3>4.3 消融</h3>
+<p>表 3 在 10% 标注下进行 [p. 9]。基线 HC18 DSC 92.36、HD95 36.82；加 $L_{cps}$ 后 93.64/30.48；再加 $L_{ict}$ 为 93.84/30.35；以 $L_{dac}$ 替代 $L_{ict}$ 为 94.95/23.44；三者全用为 95.77/19.42。F-Abd 对应为 70.88/75.02 → 72.24/72.26 → 74.05/61.83 → 70.47/52.34 → 75.15/49.49 [p. 9]。作者指出 $L_{dac}$ 带来最大边界增益但可能牺牲部分 DSC，组合三项损失最优 [p. 9]。该消融支持各损失有互补作用，但未单独拆分 $L_{KL}$ 与 $L_{ent}$，也未报告不同 $\beta$ 的敏感性。</p>
+<h3>4.4 定性结果</h3>
+<p>图 2 比较 10% 标注下四种 HC18 与四种 F-Abd 样本；作者称 HC18 上差异不大，F-Abd 上 DACL 的腹部 ROI 更完整、边界更平滑 [p. 8]。由于图像本身不可读取，此处仅转述作者描述。</p>
 <h2>5. 评估</h2>
-<p><strong>有支持的结论</strong>：伪标签灭绝的机制论证（式2）与试点数字直接支持“漏检器官被当背景会摧毁该器官”；消融(b)相对(a)与完整方法相对(b)分别提供共识伪标签与松弛的增量证据；LDR/MOR/跳过不确定Dice/双同伴各有对应消融；AMOS上ExiST与全监督V-Net仅差0.6 Dice，且小器官增益一致。</p>
-<p><strong>作者报告的局限</strong>：对同伴多数能找到的器官做全局松弛有害（AMOS膀胱）；未来存在检验应结合解剖与模态[p. 9]。DCA无代码与逐例结果，无法配对检验[p. 7]。</p>
-<p><strong>缺失或需谨慎的证据</strong>：(1) 表1、表2多数基线数字取自DCA而非统一复现，且各方法输入分辨率不同，作者自己承认部分领先来自骨干与分辨率[p. 5,7]；(2) 表3行(c)–(h)使用胆囊被门忽略的早期配置，与完整方法不可直接逐行比较，作者也只与行(f)比较[p. 7]；(3) 质量门在Synapse三个同伴对上的有用/有害比为0.77、7.09、10.04，第一个低于1.5阈值，说明门行为跨种子不稳定，但论文未说明该种子对是否被排除或如何处理[p. 8]；(4) 两肾在Synapse大幅低于DCA（约−16 Dice），论文未给出解释或针对性分析；(5) 未报告推理时间以外的部署成本细节、跨中心泛化或MRI单独结果；(6) 命题1只保证集合内不决策，不保证集合外器官不被误压，实际收益仍依赖门与松弛阈值。</p>
+<p>支持的结论：在 5% 标注下，DACL 在 HC18 与 F-Abd 上相对 LMCT 有统计显著的边界指标改善；三项损失组合在消融中一致最优。</p>
+<p>局限与缺失证据：(1) 10% 标注下优势消失甚至部分指标落后，说明方法对标注预算敏感；(2) 表 1/2 排版错乱，无法独立核验全部数字与标准差；(3) 缺少 $L_{KL}$、$L_{ent}$ 的单独消融、$\beta$ 敏感性分析、伪标签质量（如精度/召回）的直接度量；(4) 未与简单置信度阈值或不确定性筛选基线比较，难以证明双一致性的必要性；(5) 仅在两个数据集上验证，且 F-Abd 使用低成本便携探头，泛化性证据有限；(6) 推理仅用 UNeXt，但未报告其单独推理速度或部署实测。</p>
 <h2>6. 复现</h2>
-<p>已报告：数据划分与标注预算（Synapse 20训练/4验证/6测试、4例标注，SKCDF划分；AMOS 216/24/120、5%标注）[p. 5]；预处理（RAS、1×1×2 mm、[0,1]归一化、CT [−75,275] HU、MRI 0.5–99.5百分位）[p. 3,5]；架构（残差V-Net、32–512通道五级、实例归一化、四尺度深监督、31.0M参数）[p. 5–6]；优化（40k迭代、AdamW 3×10⁻⁴、权重衰减10⁻⁴、warm-up+余弦、批2+2个96³ patch）[p. 6]；增强、类别权重、γ=0.90、τ=0.02、ρ=0.25、λ=1、门阈值0.85/0.80与1.5、prec_k&lt;0.75忽略[p. 3,6]；推理（96³滑窗、50%重叠、高斯融合、四翻转平均）[p. 5]；三种子结果与计算时间[p. 6]。</p>
-<p>未报告或无法从正文确定：基础网络与学生的具体训练轮数/早停准则细节（仅称按验证Dice选epoch）；质量门失败时CT与MRI联合情形的完整处理顺序；表3行(c)–(h)早期门配置的具体阈值；DCA等基线复现的具体超参；AMOS MRI与CT的分开结果；代码与模型是否公开。</p></div>
+<p>已报告：网络结构与通道/维度、Swin-Unet 预训练初始化、400 epoch、批大小 1/4、SGD（lr 0.01、动量 0.9、权重衰减 0.0001）、损失权重 {2.0,2.0,10.0}、mixup $\sigma=0.5$、输入 448×448、评估指标与数据划分 [p. 3–6]。</p>
+<p>未报告或需查代码仓库：数据增强的具体参数（作者称在 GitHub 代码库中）[p. 6]；EMA 衰减率；学习率调度策略；$L_{ict}$ 的精确求和/归一化方式；随机种子与重复实验次数；显著性检验的具体方法（仅给出 p 值）；预训练权重的具体来源版本。复现时应先核对表格数字与正文叙述的一致性，并对 5%/10% 划分的随机性做多次重复。</p></div>
 </details>
 </div>
 <div class="card">
-<div class="title">ISLA: Ensemble learning and domain adaptation for generalizable acute ischemic stroke lesion segmentation in diffusion MRI with clinical validation</div>
-<div class="meta-line">Authors: Vincent Roca, Hakim Daouairi, Sevak Yepremian, Hilde Henon, Nicolas Martinage, Laurent Puy, Grégory Kuchcinski, Martin Bretzner, Renaud Lopes</div>
-<div class="meta-line">First: 2026-01-13T17:05:40+00:00 · Latest: 2026-11-13T18:29:11+00:00</div>
-<div class="meta-line">Comments: Substantially revised manuscript, including improvements to the methodology, additional experiments, and an expanded discussion</div>
-<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2601.08732v2">Abs</a> · <a href="https://arxiv.org/pdf/2601.08732v2">PDF</a> · <a href="https://github.com/RocaVincent/isla_segmentation">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<div class="title">ARTEMIS: Agent-guided Reliability-aware Temporal Mask Evolution for Imperfectly Supervised Video Polyp Segmentation</div>
+<div class="meta-line">Authors: Tong Wang, Siwen Wang, Yaolei Qi, Jinxing Zhou, Yuting He, Guanyu Yang, Yutong Xie</div>
+<div class="meta-line">First: 2026-06-18T12:27:39+00:00 · Latest: 2026-06-18T12:27:39+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.20161v1">Abs</a> · <a href="https://arxiv.org/pdf/2606.20161v1">PDF</a> · <a href="https://github.com/wangtong627/ARTEMIS">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
 <details class="detail"><summary>Abstract</summary>
-<div class="mono">Accurate segmentation of acute ischemic stroke (AIS) lesions on MRI is essential for clinical decision-making. Deep learning methods offer a promising approach to automating this task. However, they often generalize poorly to unseen clinical sites, and few AIS lesion segmentation methods have been externally validated. In this study, we propose $\mathit{ISLA}$ (Ischemic Stroke Lesion Analyzer), a framework for AIS lesion segmentation built on the design principles of $\mathit{nnU\text{-}Net}$. $\mathit{ISLA}$ combines attention modules, deep supervision, and ensemble learning across different input resolutions, convolutional block types, and loss functions. We also introduce $\mathit{ISLA\text{-}MT}$, a variant that leverages unlabeled target-domain images through semi-supervised learning. We trained both approaches on the SOOP and ISLES 2022 datasets and evaluated on a held-out internal validation set of 253 cases, as well as on 590 cases from an independent multicenter clinical cohort. We compared them with three state-of-the-art pre-trained models and with $\mathit{nnU\text{-}Net}$ trained on the same data. $\mathit{ISLA}$ outperformed the pre-trained models on the internal validation set, while both $\mathit{ISLA}$ and $\mathit{ISLA\text{-}MT}$ outperformed them on the external cohort. Although $\mathit{nnU\text{-}Net}$ performed slightly better than $\mathit{ISLA}$ internally, both $\mathit{ISLA}$ variants demonstrated better generalization to the external cohort. Furthermore, $\mathit{ISLA\text{-}MT}$ significantly improved performance over $\mathit{ISLA}$ on the external cohort. The proposed models performed particularly well on low-contrast lesions, and qualitative error analyses suggested greater robustness to acquisition artifacts. Both models are fast ($\sim$ 5 s per case), and their code and weights are publicly available at https://github.com/RocaVincent/isla_segmentation.</div></details>
+<div class="mono">Imperfectly supervised video polyp segmentation (VPS) aims to learn dense, temporally consistent masks from inexpensive supervision, including weak annotations (points, scribbles) and semi-supervision with few densely labeled frames. This setting is clinically valuable but challenging due to weak contrast, ambiguous boundaries, motion blur, and specular highlights, compounded by sparse pixel-level guidance. While SAM2 can generate dense masks from sparse inputs, direct pseudo-labeling often yields geometry-degraded masks with boundary leakage, underutilizes temporal consistency, and ignores reliability. To address these issues, we propose ARTEMIS, a unified framework for imperfectly supervised VPS driven by agent-guided reliability-aware temporal mask evolution. ARTEMIS initializes coarse masks from available supervision: SAM2 converts points/scribbles, while dense labels serve as reliable anchors. A debate-and-judge vision-language agent selects reliable temporal anchors under weak supervision, which are propagated bidirectionally with SAM2 to refine unreliable or unlabeled frames. Finally, ARTEMIS trains the segmenter using temporal reliability-aware robust learning, incorporating reliability-guided reference selection, a Reference Prototype Transport Module, and reliability-aware robust loss. These components assess mask reliability, evolve anchors over time, transport target identity across frames, and down-weight noisy supervision instead of discarding difficult samples. Experiments on SUN-SEG and CVC-ClinicDB-612 under scribble, point, and limited-label settings demonstrate that ARTEMIS achieves state-of-the-art performance. Code will be released at https://github.com/wangtong627/ARTEMIS.</div></details>
 <details class="detail"><summary>中文标题/摘要</summary>
-<div class="mono"><b>标题：</b>ISLA：用于扩散MRI中可泛化急性缺血性卒中病灶分割的集成学习与域适应及临床验证</div>
-<div class="mono" style="margin-top:8px">在MRI上准确分割急性缺血性卒中（AIS）病灶对临床决策至关重要。深度学习方法为自动化该任务提供了有前景的途径。然而，它们通常难以泛化到未见过的临床站点，且很少有AIS病灶分割方法经过外部验证。在本研究中，我们提出$\mathit{ISLA}$（缺血性卒中病灶分析器），这是一个基于$\mathit{nnU\text{-}Net}$设计原则构建的AIS病灶分割框架。$\mathit{ISLA}$结合了注意力模块、深度监督，以及跨不同输入分辨率、卷积块类型和损失函数的集成学习。我们还引入了$\mathit{ISLA\text{-}MT}$，这是一种通过半监督学习利用未标注目标域图像的变体。我们在SOOP和ISLES 2022数据集上训练了这两种方法，并在包含253例的留出内部验证集以及来自独立多中心临床队列的590例上进行了评估。我们将它们与三个最先进的预训练模型以及在同一数据上训练的$\mathit{nnU\text{-}Net}$进行了比较。$\mathit{ISLA}$在内部验证集上优于预训练模型，而$\mathit{ISLA}$和$\mathit{ISLA\text{-}MT}$在外部队列上均优于预训练模型。尽管$\mathit{nnU\text{-}Net}$在内部表现略优于$\mathit{ISLA}$，但两种$\mathit{ISLA}$变体均表现出更好的外部队列泛化能力。此外，$\mathit{ISLA\text{-}MT}$在外部队列上显著优于$\mathit{ISLA}$。所提出的模型在低对比度病灶上表现尤为出色，定性误差分析表明其对采集伪影具有更强的鲁棒性。两种模型均速度快（每例约5秒），其代码和权重已在https://github.com/RocaVincent/isla_segmentation公开可用。</div>
+<div class="mono"><b>标题：</b>ARTEMIS：面向不完美监督视频息肉分割的智能体引导可靠性感知时序掩码演化</div>
+<div class="mono" style="margin-top:8px">不完美监督视频息肉分割（VPS）旨在从低成本监督中学习稠密且时序一致的掩码，包括弱标注（点、涂鸦）和仅有少量稠密标注帧的半监督。该设定具有临床价值，但由于对比度弱、边界模糊、运动模糊和镜面高光，加之像素级指导稀疏，因而颇具挑战。虽然SAM2能够从稀疏输入生成稠密掩码，但直接伪标注往往产生几何退化、边界泄漏的掩码，未充分利用时序一致性，且忽略可靠性。为解决这些问题，我们提出ARTEMIS，一个由智能体引导的可靠性感知时序掩码演化驱动的统一不完美监督VPS框架。ARTEMIS从可用监督初始化粗掩码：SAM2转换点/涂鸦，而稠密标签作为可靠锚点。一个辩论-评判视觉语言智能体在弱监督下选择可靠时序锚点，这些锚点通过SAM2双向传播以细化不可靠或未标注帧。最后，ARTEMIS使用时序可靠性感知鲁棒学习训练分割器，结合可靠性引导的参考选择、参考原型传输模块和可靠性感知鲁棒损失。这些组件评估掩码可靠性、随时间演化锚点、跨帧传输目标身份，并对噪声监督降权而非丢弃困难样本。在SUN-SEG和CVC-ClinicDB-612上于涂鸦、点和有限标签设定下的实验表明，ARTEMIS达到最先进性能。代码将发布于https://github.com/wangtong627/ARTEMIS。</div>
 </details>
 <details class="detail"><summary>总结</summary>
-<div class="mono" style="margin-top:8px">该文提出ISLA：以nnU-Net设计原则为基础，用8个在输入分辨率（1.0×1.0×2.0 mm³与0.8×0.8×3.0 mm³）、卷积块（StdUNet/ResUNet）和损失函数（DiceBCE/UFL）上不同的子模型做集成，并加入SE通道注意力、Attention Gate空间注意力和深监督；ISLA-MT进一步用Mean Teacher在无标注目标域上做无监督域适应。训练用SOOP+ISLES 2022（内部验证留出SOOP 20%，n=253；训练n=1262），外部评估为590例多中心临床队列，另有1505例无标注外部适应队列。内部验证中nnU-Net的DSC与AVD略优于ISLA；外部队列上ISLA与ISLA-MT在多数指标上优于三个预训练模型，ISLA-MT较ISLA在除ALD外所有指标显著提升。消融显示损失函数差异影响最大，UFL子集在外部队列反而优于全集；推理约5 s/例，但峰值CPU内存约22.5 GiB。</div>
+<div class="mono" style="margin-top:8px">ARTEMIS 提出“先补全、再学习”的两阶段统一框架，用于弱监督（点/涂鸦）与半监督（1/8、1/16 稠密标签）视频息肉分割。第一阶段用 SAM2 将稀疏提示转为粗掩码，并以 Qwen2.5-VL-7B 的“辩论—裁判”智能体筛选可靠时序锚点，再经 T-NMS 去冗余后双向传播，生成演化伪掩码；第二阶段用可靠性引导参考帧选择、参考原型传输模块（RPTM）与可靠性感知鲁棒损失训练 PVT-v2-B2 分割器。作者在 SUN-SEG 四个划分与 CVC-ClinicDB-612 上报告了相对弱监督与半监督基线的最佳结果，例如涂鸦监督下 SUN-SEG-Easy-Seen Dice 85.2%、CVC-ClinicDB-612 Dice 88.7%；1/8 标签下 Easy-Seen Dice 86.5%。消融显示双向演化、智能体锚点选择、RPTM 与鲁棒损失均有增益，但部分表格排版错乱、若干实现细节（如智能体调用成本、伪标签质量与最终性能的定量关系）未报告。</div>
 </details>
 <details class="detail" open><summary>论文解读</summary>
-<div class="meta-line">来源：PDF 全文，共 32 页；32 页可提取文字</div>
-<div style="margin:12px 0"><p><b>原论文流程图 · Figure 1 · PDF 第 4 页</b></p><img src="assets/figures/e8c5a1a49bf3ebb363db81ea.png" alt="原论文流程图 · Figure 1 · PDF 第 4 页" style="display:block;max-width:100%;height:auto" width="700"><p style="font-size:12px;color:#667085">Figure 1: Overview of the ISLA framework. 8 sub-models are trained independently on the preprocessed images. The sub-models differ in input resolution, convolutional block design, and loss function. Final ISLA predictions are obtained by averaging the predictions of all sub-models. <a href="https://arxiv.org/pdf/2601.08732v2#page=4">原文来源</a></p></div>
-<div class="reading-notes"><h2>1. 问题与动机</h2>
-<p>论文针对急性缺血性卒中（AIS）在扩散MRI上的病灶分割。作者指出，深度学习分割方法在内部测试集上表现良好，但跨中心、跨扫描仪和跨采集协议时泛化性差，且AIS分割方法普遍缺乏外部验证[p. 1][p. 2]。现有U-Net变体虽多，但多数实现不公开，难以比较；nnU-Net在多项医学分割任务中表现强，但在AIS分割上研究较少[p. 1][p. 2]。此外，已有域适应工作要么需要目标域标注（监督域适应），要么面向域泛化而无法利用目标域无标注数据；作者称此前没有将Mean Teacher（MT）用于卒中病灶分割的无监督域适应（UDA）[p. 3]。因此，论文的目标是构建一个可公开复现、在外部临床队列上验证、并能利用无标注目标域数据提升泛化的AIS分割框架。</p>
-<h2>2. 方法</h2>
-<h3>2.1 输入与预处理</h3>
-<p>ISLA以trace DWI和ADC为输入[p. 3]。预处理包括：用SynthStrip从DWI估计脑掩膜并对DWI/ADC做颅骨剥离；用N4ITK对DWI做偏置场校正；按各向异性体素间距重采样，面内用三阶样条，离面上采样因子≥1.5时用最近邻以避免插值伪影，否则用三阶样条；随后填充/裁剪使脑居中；DWI与ADC分别做z-score归一化并截断到[−5,5][p. 3]。集成使用两个目标分辨率：1.0×1.0×2.0 mm³和0.8×0.8×3.0 mm³[p. 3]。</p>
-<h3>2.2 基线U-Net与深监督</h3>
-<p>基线为3D U-Net，输入全脑DWI+ADC[p. 3]。特征图初始32，每下采样翻倍、上采样减半，最多320；对高度各向异性的0.8×0.8×3.0 mm³输入，首个编码块和最后一个解码块用2D卷积，初始池化仅限面内；下采样用步长卷积，上采样用转置卷积[p. 5]。深监督在除最深两层外的每个U-Net层级用1×1×1卷积加sigmoid产生辅助输出，真值用最近邻下采样匹配分辨率；总损失为L=Σ_{i=1}^{4} α_i L_i，i=1为全分辨率输出、i=4为最低分辨率输出，权重α=(0.53,0.27,0.13,0.07)[p. 5]。</p>
-<h3>2.3 注意力</h3>
-<p>通道注意力采用Squeeze-and-Excitation（SE）块，放在每个编码块之后以调制跳跃连接，缩减比8，灵感来自USE-Net的Enc USE-Net配置[p. 5]。空间注意力采用Attention Gate，用粗尺度特征图的门控信号调制编码器传向解码器的特征[p. 5]；其结构见附录图A.1[p. 18]，但正文未给出该模块的完整公式。</p>
-<h3>2.4 集成设计</h3>
-<p>ISLA由8个子模型组成，对应两个输入分辨率×两种卷积块×两种损失函数的全组合[p. 5]，框架总览见图1[p. 4]。卷积块有两种：StdUNet沿用nnU-Net的“卷积-InstanceNorm-leaky ReLU（负斜率0.01）”两次序列；ResUNet把Zhang等（2018）的残差块改为3D，采用InstanceNorm-ReLU-Conv序列（首块为Conv-InstNorm-ReLU-Conv），恒等映射用1×1×1卷积，并用InstanceNorm替代BatchNorm以改善跨域泛化[p. 5]。两种编码器都在各块首个卷积层用步长下采样，并在最深三个编码块加入3D Spatial Dropout（率0.2，置于归一化层后）[p. 5]。损失函数为Dice+BCE（Dice平滑因子1）或Unified Focal Loss（UFL），UFL采用非对称形式及Yeung等3D实验的超参数λ=0.5、δ=0.6、γ=0.5[p. 5]。</p>
-<p>推理时对每个子模型做左右翻转测试时增强；同一分辨率下4个子模型的概率图平均，再反变换回原始空间（重采样用线性插值），两个分辨率的概率图再平均，阈值0.5得到二值分割[p. 5][p. 6]。</p>
-<h3>2.5 ISLA-MT</h3>
-<p>ISLA-MT在ISLA上加入Mean Teacher UDA[p. 6]，训练示意见图3[p. 7]。学生网络用L=L_sup+γL_cons更新；L_sup为有标注源域上的监督损失，L_cons为学生与教师对同一输入预测概率图的均方差异，且按French等（2017）的建议只在目标域数据上计算[p. 6]。教师权重用指数滑动平均更新：θ′<em>t=αθ′</em>{t−1}+(1−α)θ_t[p. 6]。训练前40个epoch为ramp-up：EMA衰减α先为0.99，之后升到0.999；γ按sigmoid ramp-up逐步增大，ramp-up结束时DiceBCE监督下γ=5、UFL下γ=1，作者解释其低于Perone等是因为本文有标注训练样本多得多[p. 6]。目标域增强时，学生与教师输入施加相同空间变换、学生分支施加不同强度增强[p. 6]。教师网络去掉dropout和中间深监督输出，推理用教师模型[p. 6]。</p>
-<h3>2.6 训练配置</h3>
-<p>数据增强沿用nnU-Net的3D各向异性流程，并加入随机平移和弹性形变[p. 6]；附录B列出翻转（p=0.5）、绕上下轴旋转（p=0.2，U(−30,30)）、面内缩放（p=0.2，U(0.7,1.4)）、面内弹性形变（p=0.2，两种分辨率分别用3×3与4×4控制点、位移N(0,4²)与N(0,5²)）、平移（p=0.5，左右/前后U(−20,20)体素、上下U(−10,10)）、高斯噪声（p=0.15，σ~U(0,0.3)）、面内高斯模糊（p=0.2）、亮度（p=0.15，U(0.7,1.3)）、对比度（p=0.15，U(0.7,1.3)）、低分辨率模拟（p=0.25，下采样因子U(1,2)）和gamma增强（p=0.15，U(0.7,1.5)）[p. 17][p. 18]。训练200 epoch，batch size 4，SGD+Nesterov动量0.99，初始学习率DiceBCE为0.001、UFL为0.005，线性衰减到10⁻⁶，混合精度训练；ISLA-MT的监督损失与一致性损失batch size均为4，ramp-up 40 epoch[p. 6]。</p>
-<h2>3. 贡献</h2>
-<p>作者主张的新颖性有三点：一是ISLA这一基于nnU-Net设计原则、结合注意力、深监督和跨分辨率/卷积块/损失函数集成的AIS分割框架；二是ISLA-MT将MT式UDA用于AIS病灶分割，作者称此前无此类工作；三是在独立多中心临床队列上做外部验证并提供公开代码与权重[p. 1][p. 3][p. 17]。</p>
-<p>我的解读：方法层面的组件（SE、Attention Gate、深监督、Dice/UFL、MT）大多来自既有文献，论文的实质贡献更偏向“系统性组合+严格外部验证+可复现发布”，而非单一算法创新。作者也承认集成只选了三类设计因素，未纳入Transformer或深监督/注意力的有无作为集成维度[p. 16][p. 17]。</p>
-<h2>4. 实验与结果</h2>
-<h3>4.1 数据与划分</h3>
-<p>训练与内部验证使用SOOP和ISLES 2022[p. 6]。内部验证留出SOOP的20%（n=253），其余SOOP加ISLES共n=1262用于训练；作者明确不把ISLES放入验证集，以便与用ISLES训练过的PAT和DeepISLES比较[p. 9]。外部评估队列为590例，来自法国Hauts-de-France地区20个中心，均为2015–2022年在Lille大学医院因大血管闭塞AIS接受机械取栓、术前MRI含DWI和FLAIR的患者[p. 6]；外部适应队列为1505例无标注MRI，来自相同中心但不同患者，仅用于ISLA-MT的无监督学习[p. 6][p. 7]。外部评估的标注由三名放射科医生在DWI上用ITK-SNAP完成，每例由一名医生标注，其中28例由两名医生独立标注以评估一致性；除一致性分析外只用更有经验医生的标注[p. 7]。</p>
-<p>表1给出数据集特征：SOOP 1265例，1.5 T占80.1%，Philips占98.3%，面内像素间距0.95±0.16 mm，层厚6.00±0.04 mm，病灶大小中位数7.98 mL（IQR 31.91）；ISLES 250例，3.0 T占57.6%、未知42.4%，面内1.88±0.28 mm，层厚2.60±1.15 mm，病灶6.66（19.59）mL；外部评估590例，1.5 T占88.1%，Philips 46.6%、Siemens 29.8%、GE 23.6%，面内1.01±0.26 mm，层厚4.98±0.85 mm，病灶15.28（35.16）mL；外部适应1505例，1.5 T占91.5%[p. 8]。外部评估病灶大于SOOP和ISLES，且约一半扫描来自Siemens或GE[p. 7]。</p>
-<h3>4.2 对比方法与指标</h3>
-<p>对比方法包括三个预训练AIS分割模型DAGMNet、PAT、DeepISLES（不在本文数据上再训练），以及用相同训练数据训练的nnU-Net[p. 7]。PAT输入使用SynthStrip颅骨剥离图像；DeepISLES在FLAIR可用时组合三个子模型，否则只用DWI+ADC的top-ranked模型，外部队列有2例无FLAIR采用后者[p. 7]。nnU-Net仅做SynthStrip颅骨剥离，其余用完整nnU-Net流程（自动预处理、交叉验证选配置、集成推理）[p. 7]。指标为ISLES 2022的DSC、绝对体积差AVD（mL）、绝对病灶数差ALD、病灶检测F1（LF1），另加HD95（mm）[p. 9]。统计用双尾Wilcoxon符号秩检验，BH校正[p. 9]。</p>
-<h3>4.3 内部验证</h3>
-<p>ISLA在内部验证集上优于其8个子模型的所有指标（附录C）[p. 10]。表C.1中ISLA的DSC中位数0.852（IQR 0.150）、HD95 2.950（5.950）、AVD 1.521（4.145）、ALD 1（2）、LF1 0.833（0.333）；最好的子模型ResUNet-DiceBCE-0.8的DSC为0.850（0.144）[p. 19]。与对比方法相比，三个预训练模型在所有指标上低于nnU-Net和ISLA；nnU-Net的DSC显著高于ISLA、AVD显著低于ISLA[p. 10]，图5给出各指标箱线图[p. 11]。</p>
-<h3>4.4 外部队列总体表现</h3>
-<p>图6显示外部评估队列结果[p. 11]。没有任何对比方法在任一指标上优于ISLA或ISLA-MT；两个ISLA方法在所有指标上显著优于DeepISLES；对DAGMNet除AVD外也呈相同趋势；两者在DSC、HD95、LF1上显著优于PAT；两者在AVD上显著优于nnU-Net，ISLA-MT还在DSC和HD95上显著优于nnU-Net；ISLA-MT较ISLA除ALD外所有指标显著更优[p. 10]。表F.1给出中位数（IQR）：DSC为DeepISLES 0.644（0.743）、PAT 0.762（0.233）、DAGMNet 0.735（0.233）、nnU-Net 0.765（0.185）、ISLA 0.772（0.186）、ISLA-MT 0.781（0.176）；召回率为0.606、0.820、0.804、0.880、0.860、0.891[p. 19]。在28例双标注子集上，标注者间一致性指标显著优于所有模型[p. 10]，图D.1给出该子集结果[p. 19]。</p>
-<h3>4.5 病灶特征相关分析</h3>
-<p>图7按病灶体积和CNR分析ΔDSC（ISLA(-MT)减对比方法）[p. 12]。病灶体积与ΔDSC的相关仅在DeepISLES对ISLA和ISLA-MT比较中显著为正，其他对比不显著；CNR与ΔDSC的相关除nnU-Net对ISLA外均显著为负，即病灶对比度越低，ISLA方法的优势越大[p. 10]。CNR定义为|μ_L−μ_R|/√(σ²_L+σ²_R)，参考区为距病灶边界2–10 mm的非病灶脑体素，并有意把σ²_L作为噪声项以计入病灶异质性[p. 9]。</p>
-<h3>4.6 空间误差分析</h3>
-<p>图8为外部队列FP/FN体素比例图[p. 13]，图9及附录E给出典型病例[p. 14][p. 20–27]。作者报告：DeepISLES整体FN更多、倾向漏检；DAGMNet在颞极和前额区产生大量FP，并在颞极前方（脑外）产生FP；PAT、DAGMNet、nnU-Net在后上部产生FP；PAT和DAGMNet在深侧裂区FN较多；nnU-Net和ISLA在该区FN多于ISLA-MT；PAT、DAGMNet、nnU-Net在左上部FN更多；ISLA-MT在深侧裂区FP略多[p. 10]。作者把这些误差与磁敏感伪影、磁场不均匀导致的畸变、低空间频率强度不均、低对比异质性病灶等联系起来，并称ISLA/ISLA-MT对运动与磁场不均匀伪影相对不敏感，但对皮质脊髓束附近的运动相关各向异性伪影略更敏感[p. 10]。这些是定性观察，论文未给出对应定量统计。</p>
-<h3>4.7 消融</h3>
-<p>表2在外部队列比较完整集成与只保留某一组件的缩减集成，报告rank-biserial相关系数r_rb[p. 15]。对ISLA：仅保留1.0×1.0×2.0 mm³分辨率使DSC降0.246（p&lt;0.001）、HD95升0.131（p&lt;0.05）；仅保留0.8×0.8×3.0 mm³无显著差异；StdUNet或ResUNet缩减均无显著差异；仅DiceBCE使DSC降0.415（p&lt;0.001）、AVD升0.395（p&lt;0.001）；仅UFL反而使DSC升0.311（p&lt;0.001）、AVD降0.357（p&lt;0.001）、LF1降0.139（p&lt;0.05）[p. 15]。对ISLA-MT：两个分辨率缩减均显著降低DSC并升高HD95；仅ResUNet使DSC降0.540（p&lt;0.001）、HD95升0.190、AVD升0.584；仅DiceBCE使DSC降0.631（p&lt;0.001）、HD95升0.213、AVD升0.615；仅UFL使DSC升0.397（p&lt;0.001）、AVD降0.494[p. 15]。附录H用precision/recall重复消融，显示多数缩减以召回换精确或反之，例如ISLA的DiceBCE缩减precision降0.867、recall升0.748，UFL缩减precision升0.837、recall降0.710（均p&lt;0.001）[p. 28]。作者据此认为损失函数是影响最大的因素，且若目标是跨数据集稳健泛化，保留全部子模型仍可能是最佳选择，但可按FN/FP孰重来裁剪集成[p. 17]。</p>
-<h3>4.8 计算效率</h3>
-<p>表3在外部评估队列测完整推理流程[p. 15]：ISLA总51 min 58 s、平均5 s/例、峰值GPU 8.48 GiB、峰值CPU RAM 22.62 GiB；ISLA-MT为51 min 47 s、5 s/例、8.48 GiB、22.48 GiB；nnU-Net 52 min 11 s、5 s/例、3.77 GiB、8.87 GiB；PAT 57 min 24 s、6 s/例、8.87 GiB、3.55 GiB；DeepISLES 18 h 11 min 39 s、1 min 51 s/例、19.80 GiB、9.54 GiB；DAGMNet 27 h 9 min 31 s、2 min 46 s/例、8.62 GiB、4.62 GiB[p. 15]。DAGMNet因依赖TensorFlow 2.0.0在另一台机器上评测[p. 10]。</p>
-<h2>5. 评估</h2>
-<p>支持的结论：在作者设定的数据与统计流程下，外部590例队列上ISLA和ISLA-MT在多数指标上优于三个预训练模型，ISLA-MT较ISLA有统计显著提升；内部验证中nnU-Net在DSC和AVD上略优于ISLA，但外部队列上ISLA系列在AVD（及ISLA-MT在DSC、HD95）上优于nnU-Net，这一“内部略逊、外部更好”的模式与作者关于泛化的主张一致[p. 10]。消融支持损失函数多样性影响最大，但不支持“每个组件都必要”：ISLA上UFL单独子集反而优于全集，作者对此的解释是全集在precision/recall间取平衡，而非DSC意义上的最优[p. 15][p. 17][p. 28]。</p>
-<p>作者报告的局限：外部评估每例仅一名放射科医生标注，虽双标注子集的一致性高于所有模型，但真值仍可通过多专家复核改进；ISLA限于U-Net架构，未纳入Transformer；UDA使用了1505例无标注目标域数据，样本量较大，更少目标数据下的稳健性未知[p. 17]。</p>
-<p>缺失或需谨慎的证据：正文未报告外部队列上各指标的完整数值表（仅图6箱线图与附录F的DSC/precision/recall中位数），HD95、AVD、ALD、LF1的逐方法数值在正文中不可得；空间误差分析为定性描述，无定量伪影分层统计；外部评估与适应队列来自同一地区20个中心，属于“同区域跨中心”而非跨国家/跨大洲验证；预训练模型未在本文数据上微调，比较反映的是“零样本使用”而非同等训练预算下的上限；ISLA-MT的增益虽显著但幅度被作者自己称为modest[p. 16]。此外，表2中部分单元格的显著性标记与数值在PDF文本中可读，但个别符号（如StdUNet行ISLA-MT的HD95“+0.143 **”）排版较密，解读时以正文陈述为准。</p>
-<h2>6. 复现</h2>
-<p>已报告的可复现信息：代码与权重公开于https://github.com/RocaVincent/isla_segmentation[p. 1]；训练数据为公开的SOOP与ISLES 2022；预处理工具为SynthStrip、N4ITK；两个目标分辨率1.0×1.0×2.0 mm³与0.8×0.8×3.0 mm³；8个子模型的组合规则；深监督权重(0.53,0.27,0.13,0.07)；SE缩减比8；Spatial Dropout率0.2；UFL超参数λ=0.5、δ=0.6、γ=0.5；Dice平滑因子1；200 epoch、batch 4、SGD+Nesterov 0.99、学习率0.001（DiceBCE）/0.005（UFL）线性衰减至10⁻⁶、混合精度；ISLA-MT的γ终值5（DiceBCE）/1（UFL）、ramp-up 40 epoch、EMA 0.99→0.999；推理阈值0.5、左右翻转TTA、线性插值反变换；增强参数见附录B[p. 5][p. 6][p. 17][p. 18]。</p>
-<p>未报告或无法从正文确定的细节：网络各层具体的通道数表（图2表格在文本中不可读）、训练总时长/硬件、优化器weight decay、随机种子与重复次数、交叉验证折数（nnU-Net侧由其流程自动决定但本文未列）、外部评估队列的逐例划分清单、ISLA-MT中目标域增强的具体强度参数（正文只说“不同强度增强”并指向3.6节，而3.6节只给总体配置）、统计检验中多重比较的具体家族定义（内部与外部各自45个p值的构成未逐项列出）。复现时应以公开仓库为准，并对上述未报告项做敏感性实验。</p></div>
-</details>
-</div>
-<div class="card">
-<div class="title">CADS: A Comprehensive Anatomical Dataset and Segmentation for Whole-Body Anatomy in Computed Tomography</div>
-<div class="meta-line">Authors: Murong Xu, Fernando Navarro, Maksym Fritsak, Ibrahim Ethem Hamamci, Suprosanna Shit, Bastian Wittmann, Sezgin Er, Sebastian M. Christ, Ezequiel de la Rosa, Julian Deseoe, Robert Graf, Hendrik Möller, Anjany Sekuboyina, Jan C. Peeken, Sven Becker, Giulia Baldini, Johannes Haubold, Felix Nensa, René Hosch, Nikhil Mirajkar, Saad Khalid, Stefan Zachow, Marc-André Weber, Georg Langs, Jakob Wasserthal, Mehmet Kemal Ozdemir, Andrey Fedorov, Ron Kikinis, Stephanie Tanadini-Lang, Jan S. Kirschke, Stephanie E. Combs, Tamaz Amiranashvili, Bjoern Menze</div>
-<div class="meta-line">Venue: Nature Communications (2026)</div>
-<div class="meta-line">First: 2025-07-29T19:58:32+00:00 · Latest: 2026-11-10T14:03:18+00:00</div>
-<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2507.22953v2">Abs</a> · <a href="https://arxiv.org/pdf/2507.22953v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://huggingface.co/datasets/mrmrx/CADS-dataset">Code3</a></div>
-<details class="detail"><summary>Abstract</summary>
-<div class="mono">Volumetric computed tomography (CT) segmentation supports quantitative image analysis, but most AI-based methods remain organ-specific, with fragmented models, inconsistent label definitions, and heterogeneous training and evaluation protocols. Here we present CADS, a unified data-model framework for scalable and generalizable whole-body CT segmentation. We construct a SNOMED-CT-referenced anatomical label space harmonizing heterogeneous cohorts from over 100 imaging centers, yielding complete annotations of 167 structures across 22,022 CT volumes and markedly expanding anatomical coverage and scale beyond existing resources. To complete labels on sparsely annotated CTs, we combine self-training with shape-informed quality control based on neural implicit functions, curating high-quality pseudo-labels. Trained on this resource, CADS shows robust whole-body segmentation across distribution shifts and improved performance relative to state-of-the-art approaches across 18 public datasets. We further validate it in an independent, expert-reviewed real-world oncology cohort of 2,864 CTs. The curated dataset, pretrained models, and user-friendly software together provide an accessible, reproducible foundation for large-scale anatomical segmentation and computational anatomy research.</div></details>
-<details class="detail"><summary>中文标题/摘要</summary>
-<div class="mono"><b>标题：</b>CADS：计算机断层扫描全身解剖的综合解剖数据集与分割</div>
-<div class="mono" style="margin-top:8px">体积计算机断层扫描（CT）分割支持定量图像分析，但大多数基于AI的方法仍局限于特定器官，模型碎片化、标签定义不一致、训练与评估方案异质。在此我们提出CADS，一个用于可扩展且可泛化全身CT分割的统一数据-模型框架。我们构建了以SNOMED-CT为参照的解剖标签空间，协调来自100多个影像中心的异质队列，在22,022个CT体积上获得167个结构的完整标注，显著扩展了现有资源之外的解剖覆盖范围和规模。为在稀疏标注的CT上补全标签，我们将自训练与基于神经隐式函数的形状感知质量控制相结合，整理出高质量伪标签。基于该资源训练，CADS在分布偏移下展现出稳健的全身分割，并在18个公开数据集上相较最先进方法取得更优性能。我们进一步在一个独立的、经专家审阅的真实世界肿瘤队列（2,864个CT）中验证了它。整理后的数据集、预训练模型和易用软件共同为大规模解剖分割和计算解剖学研究提供了可访问、可复现的基础。</div>
-</details>
-<details class="detail"><summary>总结</summary>
-<div class="mono" style="margin-top:8px">CADS 是一个以数据为中心的全身体 CT 分割框架：整合 40 个来源、22,022 例 CT，建立与 SNOMED-CT 对齐的 167 个结构标签空间；仅 4,695 例（21%）原有部分标注，作者用九组专用 nnU-Net 生成伪标签，并以神经隐式形状先验做质量控制，再通过 GT/Pseudo/Shape 三种“风味”模型按结构选择与可靠性排序组装标签。CADS-model 采用 nnU-Net ResEnc-L、按区域分组训练并做类别平衡采样。在 18 个公共测试集上，117 个共有目标（不含 face）宏平均 Dice 为 90.52%，TotalSegmentator 为 88.12%；18 个数据集平均 Dice 提高 2.40 个百分点、HD95 降低 3.96 mm；苏黎世大学医院 2,864 例肿瘤队列中多数结构改善，但专家评审为单人非盲、非正式临床效用验证。</div>
-</details>
-<details class="detail" open><summary>论文解读</summary>
-<div class="meta-line">来源：PDF 全文，共 25 页；25 页可提取文字</div>
-<div style="margin:12px 0"><p><b>原论文流程图 · Figure 2 · PDF 第 21 页</b></p><img src="assets/figures/ee7a38d0c29bb7eb7c72ed0f.png" alt="原论文流程图 · Figure 2 · PDF 第 21 页" style="display:block;max-width:100%;height:auto" width="700"><p style="font-size:12px;color:#667085">Fig.2: Development pipeline of the CADS-dataset and CADS-model. Top, overview of the two-iteration workflow,wheremodelstrainedonfullyannotateddatageneratepseudo-labelsthatareusedforsubsequent model training. Bottom, the four-step pipeline. Step 1: specialized models for nine model groups, together covering all 167 structures, generate whole-body pseudo-labels for the 22,022 CT volumes. Step 2: a shape <a href="https://arxiv.org/pdf/2507.22953v2#page=21">原文来源</a></p></div>
-<div class="reading-notes"><h2>1. 问题与动机</h2>
-<p>论文针对全身体 CT 分割中的碎片化问题：多数 AI 方法仍是器官特异性的，标签定义、训练与评测协议不一致；公共 CT 数据虽多，但标注稀疏。作者统计其纳入的 40 个公共 CT 来源中，仅 21% 的扫描带有解剖标注，且多数只覆盖一两个结构 [p. 2]。现有大规模资源（如 TotalSegmentator）仍受限于解剖覆盖不足、数据多样性有限、标注质量不一致、依赖人工流程、外部验证不足、模型/数据开放受限以及缺少易用工具 [p. 2]。因此作者提出 CADS，包括 CADS-dataset 与 CADS-model，目标是以统一标签空间和可扩展的伪标签质控，支撑从头部到膝部的 167 个结构分割 [p. 2][p. 3]。</p>
-<h2>2. 方法</h2>
-<h3>2.1 数据整合与标签空间</h3>
-<p>CADS-dataset 汇总 22,022 例 CT，来自 40 个来源，包括 TCIA、Grand Challenge/MICCAI 挑战数据、TotalSegmentator（1,203 例、104 结构）、NLST（7,172 例）、CT-RATE（3,134 例）、AbdomenCT-1K（1,062 例）等，并新增 484 例头 CT 与 586 例三相增强腹 CT；覆盖 16 个国家、100 多家机构、2007–2024 年数据 [p. 3][p. 19]。所有扫描重定向到 RAS、重采样到 1.5 mm 各向同性，并简化仿射矩阵以保留缩放和剪切；新头 CT 的面部用高斯滤波（σ=5 voxels）模糊 [p. 8]。</p>
-<p>标签空间不是各来源标签的简单并集，而是与 SNOMED-CT 对齐、显式区分互斥/层级/重叠关系的 167 个目标；每个目标记录 SNOMED-CT 标识、解剖元数据和轮廓定义来源 [p. 3][p. 10]。</p>
-<h3>2.2 从稀疏标注到全身伪标签</h3>
-<p>22,022 例中仅 4,695 例（21%）有部分标注 [p. 3]。作者将 167 个目标分为九个解剖系统/模型组，用五类初始监督训练专用 nnU-Net：TotalSegmentator 标签（覆盖五组）、VISCERAL Gold Corpus 上由三名医学研究助理和一名放射肿瘤学家标注的 10 个放疗危及器官、HaN-Seg 头颈结构、通过 ANTs 将 HaN-Seg CT 配准到 SimNIBS MRI 图谱得到的脑结构标签，以及 SAROS 的稀疏 2D 标注（切片间插值成 3D）[p. 8]。这些模型为全部 22,022 例生成伪标签（Fig. 2，p. 21）[p. 8]。</p>
-<h3>2.3 形状先验质量控制</h3>
-<p>作者在完全标注的真实分割掩膜上训练基于神经隐式表示的 auto-decoder：训练时联合优化解码器权重与每个形状的隐编码；推理时固定解码器，为新伪标签优化隐编码，使解码结果逼近该伪标签 [p. 9]。由于形状先验只见过干净真实掩膜，错误掩膜更难被重建；以伪标签与其重建之间的 90 百分位 Hausdorff 距离作为质量分数，距离大表示低质量 [p. 9]。该过程推理时不需要真实标签，作者称其为无偏、零样本/无监督的异常检测 [p. 9]。</p>
-<h3>2.4 三种模型“风味”与逐结构选择</h3>
-<ul>
-<li><strong>GT-flavor</strong>：仅在原始真实标注上训练，保真度高但多样性和样本量有限 [p. 9]。</li>
-<li><strong>Pseudo-flavor</strong>：在全部训练划分的初始伪标签上训练，规模大但受伪标签噪声影响 [p. 9]。</li>
-<li><strong>Shape-flavor</strong>：剔除形状质量分数最低的 10% 图像后训练；这 10% 仍保留在 Pseudo-flavor 和最终数据集中 [p. 9]。</li>
-</ul>
-<p>对每个结构，优先在分布外（OOD）验证集上按 Dice 排名，无 OOD 时用分布内（ID）验证；p&lt;0.05 下无显著差异者并列，再用 HD95 打破平局，选最高者作为该结构的伪标签来源 [p. 10]。最终标签组装时原始真实标注优先；组内重叠按平均 Dice 升序合并，越可靠的结构越晚写入、覆盖越不可靠者；真实标注最后合并并覆盖伪标签 [p. 10]。</p>
-<h3>2.5 CADS-model 训练</h3>
-<p>CADS-model 不是新架构，而是 nnU-Net v2.5.1 的 ResEnc-L 配置，按解剖区域分组、每组一个 U-Net，所有组件使用同一训练划分、预处理、标签定义和优化设置 [p. 4][p. 10]。针对结构出现频率不均（如 C1–C5 仅出现在 905–3,255/22,022 例，而肝、脾、主动脉均超过 21,000 例），作者按类别出现概率的倒数给图像赋采样权重，提高含稀有结构图像的选中概率 [p. 10–11]。</p>
-<h2>3. 贡献</h2>
-<p>作者主张的贡献是： (1) 构建 22,022 例、167 结构的全身体 CT 数据集，规模约为 TotalSegmentator 的 18 倍、目标数多 60% [p. 2]； (2) 提出结合自训练与神经隐式形状质控的标注流水线，以及多专家风味选择和可靠性排序组装 [p. 2–3]； (3) 在 18 个公共数据集和独立医院队列上验证，并发布模型、数据和 3D Slicer 插件 [p. 2][p. 6]。</p>
-<p>我的解读：方法学新颖性主要在数据策展流程而非网络结构；作者也明确表示贡献不是新架构，而是展示大规模一致标注在既有框架内的价值 [p. 4]。形状质控的作用是降低伪标签随机方差并过滤不合理形状，但作者承认系统性误差需靠针对性解剖修正（如肋椎关节保留）处理 [p. 6]。</p>
-<h2>4. 实验与结果</h2>
-<h3>4.1 评测设置</h3>
-<p>主要基线为 TotalSegmentator v2.4.0，使用其最强推理配置（含 ROI 细化和可用子任务模型），因其同为 nnU-Net 框架，可隔离数据贡献 [p. 4]。评测覆盖 18 个公共数据集，使用各自原始标注；另对 TotalSegmentator 测试集做病例-结构级人工审查：4,597 对中 3,002 对判为可靠并保留，不可靠/不确定对排除但不删除同病例其他结构；放射科医师另手动修正 72 对、9 个结构，构成修正迷你基准 [p. 11]。指标以 Dice 为主、HD95 为边界指标；真实标注非空而预测为空按假阴性处理（Dice/TPR=0，距离指标给最大惩罚）；真实体积小于对应中位器官体积 10% 的结构排除 [p. 11]。统计用配对 t 检验或 Wilcoxon 符号秩检验（依 Shapiro–Wilk 结果），p&lt;0.05，未做多重比较校正；95% CI 用 10,000 次 bootstrap [p. 12]。</p>
-<h3>4.2 结构级结果</h3>
-<p>117 个共有目标（不含 face）上，CADS-model 宏平均 Dice 为 90.52%（95% CI 88.12%–92.41%；中位数 92.33%），TotalSegmentator 为 88.12%（95% CI 85.18%–90.48%；中位数 90.13%）；CADS 在 71 个结构上更高，其中 44 个在结构级配对比较中 p&lt;0.05 [p. 4]。全部 167 个目标上总体 Dice 为 85.87%，低于共有目标比较，作者归因于新增结构中部分训练数据少（如颊黏膜少于 1,000 例、仅 30 个真实标注）、体积极小（&lt;0.5 mL，如杓状软骨）或解剖复杂（小腺体）[p. 4–5]。CADS 还分割 49 个 TotalSegmentator 不具备的结构 [p. 4]。</p>
-<h3>4.3 数据集级泛化</h3>
-<p>18 个测试数据集中，CADS 在 15 个上 Dice 更高、16 个上 HD95 更低；平均 Dice 高 2.40 个百分点、HD95 低 3.96 mm [p. 5]。分层结果：完整标注主队列 Dice +2.29%、HD95 −2.42 mm；部分标注次队列 +2.11%、−3.10 mm；全数据集 +2.40%、−3.02 mm [p. 5]。边界精度改善在复杂区域明显，BTCV-Cervix 的 HD95 降低 42.21 mm、HaN-Seg 降低 14.18 mm [p. 5]。在专家修正的 TotalSegmentator 子集上，CADS 达到 Dice 93.15% [p. 5]。</p>
-<h3>4.4 真实世界肿瘤队列</h3>
-<p>苏黎世大学医院放疗科 2,864 例独立 CT、38 个结构，含肾/肝肿瘤、肺癌等；参考掩膜由 MIM 软件生成并经医师验证，或由放疗肿瘤学家按临床协议直接勾画 [p. 5][p. 11–12]。CADS 在多数结构上改善，最大增益为脑干 +23.08 个百分点、左腮腺 +19.40、右腮腺 +21.02 [p. 5]。作者指出这些增益可能部分反映 CADS 中放疗相关结构代表性更强 [p. 5]。专家评审由一名 5.5 年经验放疗肿瘤学家对每个结构中位数 Dice 附近的三例做逐层非盲审查，认为多数结构可接受，腮腺深叶、下颌骨和复杂肺区表现较好；脑与气管存在标签定义差异，视交叉和下腔静脉勾画不精确 [p. 5–6]。作者明确这不等同于正式临床效用证明，需多读者、盲法研究 [p. 6]。</p>
-<h3>4.5 消融与补充证据</h3>
-<p>正文未给出完整的逐阶段消融表；作者将各开发阶段的内部消融、10% 过滤阈值敏感性、风味选择统计检验、架构基准（ResEnc-L 对比 MedNeXt-M、SegResNet、SwinUNETR、U-Mamba Bot）以及六个外部队列（1,160 例）放在补充材料 [p. 9–12]。因此正文可核验的因果证据主要是：同架构下 CADS 数据对比 TotalSegmentator 数据的结构级/数据集级差异，以及形状质控和风味选择的设计描述；各组件独立贡献的定量大小在正文中不可读。</p>
-<h2>5. 评估</h2>
-<p>支持的结论：在相同 nnU-Net 框架下，CADS 数据在多数公共测试集和医院队列上带来一致的 Dice/HD95 改善；修正标注子集上的高 Dice 说明原基准标注错误会影响比较 [p. 5]。作者也承认改善不能单独归因于训练集规模，还混合了覆盖、来源多样性和标签策展 [p. 5]。</p>
-<p>局限（作者报告）：形状质控会滤掉病理或非典型解剖的有价值标签，人工修正在大规模下不可行 [p. 7]；临床评审为单名非盲专家，非正式临床效用验证 [p. 7]；标签空间未覆盖手足，脑掩膜过宽、气管不含软骨、视交叉欠分割、直肠偏短，面部匿名化限制面部分析 [p. 7]；模块化分组而非统一架构 [p. 7]。</p>
-<p>缺失证据/需谨慎处：正文没有给出三种风味各自对最终性能的消融数字；没有多读者盲法临床终点；TotalSegmentator 基线虽用最强配置，但比较仍可能受推理配置和标签定义差异影响；统计未做多重比较校正 [p. 12]；医院队列数据不公开，仅补充材料给聚合结果 [p. 12]。</p>
-<h2>6. 复现</h2>
-<p>已报告：数据预处理为 RAS、1.5 mm 各向同性、简化仿射、面部高斯模糊 σ=5 voxels [p. 8]；伪标签由九组专用 nnU-Net 生成 [p. 8]；形状先验为神经隐式 auto-decoder，以 90 百分位 Hausdorff 距离评分，剔除最低 10% 训练 Shape-flavor [p. 9]；风味选择优先 OOD Dice、p&lt;0.05、HD95 破平局 [p. 10]；CADS-model 为 nnU-Net v2.5.1 ResEnc-L，按区域分组，类别逆概率采样 [p. 10–11]；代码 release v1.0.3、权重 v1.0.0、数据于 Hugging Face、3D Slicer 插件均有链接 [p. 12]。</p>
-<p>未报告或正文不可读：各模型组的具体训练图像数、patch 大小、batch size、学习率、训练轮数、GPU 型号与训练时长、五折交叉验证细节、10% 阈值的正文敏感性数字、各风味逐结构选择表，均指向补充材料而未在正文给出 [p. 10–11]。因此仅凭正文无法完整复现训练超参数。</p></div>
-</details>
-</div>
-<div class="card">
-<div class="title">Segment Anything Pancreas: A Unified MRI Segmentation Model for Pancreatic Cancer Radiotherapy</div>
-<div class="meta-line">Authors: Zach Eidex, Mojtaba Safari, Kundan Thind, Parag J. Parikh, Zhen Tian, Xiaofeng Yang</div>
-<div class="meta-line">First: 2026-10-29T23:18:16+00:00 · Latest: 2026-10-29T23:18:16+00:00</div>
-<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2610.41063v1">Abs</a> · <a href="https://arxiv.org/pdf/2610.41063v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://github.com/zacheidex/Segment-Anything-Pancreas">Code3</a></div>
-<details class="detail"><summary>Abstract</summary>
-<div class="mono">Background: Limited tumor annotations and incomplete labels across MRI datasets hinder unified segmentation of pancreatic tumors and organs at risk (OARs) for MRI-guided radiotherapy. Purpose: We propose Pancreas-MedNeXt, a unified model that segments the whole pancreas, its subregions, tumors, and surrounding OARs from one MRI volume. Methods: The model uses a shared MedNeXt encoder-decoder with supervised whole-pancreas and subregion pretraining, followed by multitask fine-tuning. Three output heads predict the pancreatic subregions, tumor, and OARs (stomach, duodenum, kidneys). An annotation-aware loss allows training on partially labeled data without treating unannotated structures as background. Pancreas and tumor were evaluated by three-fold cross-validation on 142 PANTHER patients (92 diagnostic, 50 MR-Linac), subregions and OARs on Cyst-X and AMOS test sets, and pancreas and OARs on 33 external T1-weighted TotalSegmentator scans. Comparisons with nnU-Net, MedNeXt, VISTA3D, and Swin UNETR used the Dice similarity coefficient (DSC) with paired bootstrap 95% CIs. Results: Pancreas-MedNeXt achieved the highest mean pancreas and tumor DSC on diagnostic and MR-Linac MRI. Tumor DSC was 58.41% and 42.55%, exceeding task-specific MedNeXt by 4.94 (95% CI: 0.28-9.45) and 5.89 (95% CI: 2.37-9.72) percentage points, respectively. Whole-pancreas DSC was 85.73% and 70.66%. Pretraining improved head, body, and tail DSC by 2.01, 3.00, and 3.78 percentage points over training from scratch. It also achieved the highest DSC for the pancreas, duodenum, and right kidney on AMOS, and for all five organs on external MRI, exceeding the next-best method by 4.92-8.85 percentage points.Conclusion: A single Pancreas-MedNeXt model segments tumors, pancreatic subregions, and OARs on diagnostic and MR-Linac MRI, which could streamline contouring for pancreatic cancer radiotherapy.</div></details>
-<details class="detail"><summary>中文标题/摘要</summary>
-<div class="mono"><b>标题：</b>Segment Anything Pancreas：用于胰腺癌放疗的统一MRI分割模型</div>
-<div class="mono" style="margin-top:8px">背景：MRI数据集中肿瘤标注有限且标签不完整，阻碍了MRI引导放疗中胰腺肿瘤和危及器官（OARs）的统一分割。目的：我们提出Pancreas-MedNeXt，一种从单个MRI体积中分割整个胰腺、其亚区、肿瘤及周围OARs的统一模型。方法：该模型采用共享的MedNeXt编码器-解码器，先进行全胰腺和亚区的监督预训练，随后进行多任务微调。三个输出头分别预测胰腺亚区、肿瘤和OARs（胃、十二指肠、肾脏）。一种标注感知损失允许在部分标注数据上训练，而不会将未标注结构视为背景。胰腺和肿瘤在142例PANTHER患者（92例诊断性、50例MR-Linac）上通过三折交叉验证评估，亚区和OARs在Cyst-X和AMOS测试集上评估，胰腺和OARs在33例外部队列T1加权TotalSegmentator扫描上评估。与nnU-Net、MedNeXt、VISTA3D和Swin UNETR的比较采用Dice相似系数（DSC）及配对bootstrap 95% CI。结果：Pancreas-MedNeXt在诊断性和MR-Linac MRI上取得了最高的平均胰腺和肿瘤DSC。肿瘤DSC分别为58.41%和42.55%，分别超过任务特定MedNeXt 4.94（95% CI：0.28-9.45）和5.89（95% CI：2.37-9.72）个百分点。全胰腺DSC分别为85.73%和70.66%。预训练使头、体、尾DSC较从头训练分别提高2.01、3.00和3.78个百分点。在AMOS上，该模型对胰腺、十二指肠和右肾取得了最高DSC；在外部MRI上，对全部五个器官取得了最高DSC，超过次优方法4.92-8.85个百分点。结论：单一Pancreas-MedNeXt模型可在诊断性和MR-Linac MRI上分割肿瘤、胰腺亚区和OARs，有望简化胰腺癌放疗的勾画流程。</div>
-</details>
-<details class="detail"><summary>总结</summary>
-<div class="mono" style="margin-top:8px">该论文提出 Pancreas-MedNeXt，用共享 MedNeXt 编码器-解码器、三输出头与标注感知损失，在部分标注 MRI 数据上统一分割全胰、头/体/尾、肿瘤及胃、十二指肠、双肾。PANTHER 三折交叉验证中，诊断 MRI 肿瘤 DSC 58.41%、MR-Linac 42.55%，分别比任务专用 MedNeXt 高 4.94 与 5.89 个百分点；全胰 DSC 为 85.73% 与 70.66%。监督预训练使头/体/尾 DSC 分别提高 2.01、3.00、3.78 个百分点。外部 T1 队列五个器官均取得最高 DSC，但绝对性能较低。</div>
-</details>
-<details class="detail" open><summary>论文解读</summary>
-<div class="meta-line">来源：PDF 全文，共 22 页；22 页可提取文字</div>
+<div class="meta-line">来源：PDF 全文，共 14 页；14 页可提取文字</div>
 <p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
 <div class="reading-notes"><h2>1. 问题与动机</h2>
-<p>论文针对 MRI 引导胰腺癌放疗中的多结构轮廓问题：需要在同一 MRI 体积上同时获得全胰、胰头/体/尾、肿瘤以及胃、十二指肠和双肾等危及器官（OAR）[p. 2]。作者指出，现有胰腺分割研究通常把腺体、肿瘤、亚区或 OAR 放在彼此分离的任务配置中评估；而临床勾画既需要肿瘤与腺体的空间关系，也需要邻近 OAR 作为剂量限制结构[p. 2]。</p>
-<p>核心障碍是标注不完整：PanSegData 与 Cyst-X 提供全胰标签，Cyst-X 亚区版本提供头/体/尾，PANTHER 提供胰腺与肿瘤，AMOS 提供腹部器官；没有任何单一数据源覆盖全部结构[p. 3]。若直接合并标签图，未标注结构会被误当作背景，造成监督矛盾。因此作者要解决的是：如何在一个共享模型中利用部分标注数据，同时保留全胰与亚区的解剖层级，并允许肿瘤与腺体空间重叠[p. 3, p. 6]。</p>
+<p>论文针对<strong>不完美监督的视频息肉分割（VPS）</strong>：监督可以是点、涂鸦等弱标注，也可以只有少量帧具备稠密掩码的半监督。作者指出该场景的困难来自两方面：息肉与周围黏膜颜色/纹理/边界相似，且存在运动模糊、尺度变化、遮挡与高光等伪影 [p. 1]；同时稠密逐帧标注成本极高（30 fps 下 30 秒视频约 900 帧，按 5 分钟/帧约需 75 小时）[p. 1]。</p>
+<p>作者认为现有方法不足有三点 [p. 2]：(1) 由点/涂鸦或初始模型得到的伪掩码几何退化，出现结构扭曲、内部碎裂和向背景黏膜的边界泄漏；(2) 现有 SAM 类不完美监督方法多为图像级或单次伪标签生成/筛选，未充分利用 SAM2 的时序记忆与跨帧传播；(3) 基于面积、置信度或固定阈值的启发式过滤要么丢弃困难但有信息的帧，要么把噪声掩码当作同等监督。因此作者主张伪掩码不应被静态接受或拒绝，而应评估可靠性、经时序传播演化，并以噪声感知方式使用 [p. 2]。</p>
 <h2>2. 方法</h2>
-<h3>2.1 架构与输出层级</h3>
-<p>模型采用 MedNeXt-M 卷积编码器-解码器，核大小 3、基础特征宽度 32、残差块与多分辨率跳跃连接；九个分辨率阶段的扩张率为 [2,3,4,4,4,4,4,3,2]，块数为 [3,4,4,4,4,4,4,4,3][p. 5]。共享编码器与解码器上接三个 1×1×1 卷积输出头：亚区头四类（背景、体、头、尾）、OAR 头五类（背景加四个器官）、肿瘤头二类；每个头内部独立 softmax，共 11 通道，再转换为九个区域概率[p. 5]。模型约 1756 万参数，新增输出头相对四类 MedNeXt 增加不到 0.1% 参数[p. 5]。</p>
-<p>全胰概率定义为三个亚区概率之和：p_pan(x)=p1(x)+p2(x)+p3(x)[p. 6, 式(1)]。因此全胰标签只监督三者之和，不强制指定亚区身份；有亚区标签时再额外监督对应成分。OAR 概率为背景概率乘以 OAR 头内条件概率 p0(x)q_j(x)，即 OAR 头在“解剖胰腺背景”内细分器官[p. 6]。肿瘤由独立二分类头预测，不与头/体/尾在同一互斥分类器中竞争，从而允许肿瘤与腺体亚区占据同一体素[p. 6]。</p>
-<p>推理时，全胰掩膜为 p_pan&gt;0.5 与肿瘤概率&gt;0.5 的并集，符合 PANTHER 全胰参考定义；并集中每个体素分配给最可能的亚区，故头/体/尾划分全胰，肿瘤保持独立重叠掩膜；OAR 以 0.5 阈值获得[p. 6]。图 1（p. 6）展示预训练到多任务微调的流程及共享预测路径。</p>
-<h3>2.2 训练课程与损失</h3>
-<p>训练分三阶段：先在 AMOS 与 PanSegData 上从随机初始化训练全胰模型 200 轮、学习率 10^-3，再加入 Cyst-X 训练 50 轮、学习率 10^-4；两阶段均用 AdamW 与 Dice+交叉熵[p. 6-7]。随后用选定检查点初始化 Cyst-X 亚区模型，训练 200 轮、学习率 10^-3，把二分类头替换为四类头[p. 7]。最后以亚区模型初始化共享编码器-解码器与解剖输出头；肿瘤和 OAR 头零初始化权重、零前景偏置、背景偏置为 2；全部参数在多任务微调 200 轮中更新，AdamW 学习率 10^-3、权重衰减 3×10^-5、epsilon 10^-4、多项式衰减幂 0.9，每轮 250 次优化更新与 50 次验证 patch 迭代，共 50,000 次更新；BF16 激活、FP32 损失；未使用外部预训练权重，也未冻结层[p. 7]。</p>
-<p>损失对每个样本 i 的可用结构集合 A_i 取平均：L=Σ_s w_s (1/B)Σ_i (1/|A_i|)Σ_{r∈A_i}[L_BCE(ŷ_irs,y_irs)+L_Dice(ŷ_irs,y_irs)][p. 7, 式(2)]。其中 s 为解码器监督尺度，B 为批大小，r 为区域；缺失参考掩膜的结构不进入损失，已标注区域内正负体素都参与，从而区分“未标注”与“标注为缺失”[p. 7]。深监督权重按 [1,1/2,1/4,1/8,0] 归一化；Dice 平滑常数 10^-5；按 |A_i| 归一化使每幅图等权[p. 7]。</p>
-<p>批采样给 Cyst-X 亚区、AMOS OAR 各三分之一曝光，两个 PANTHER 队列各六分之一，以防较大 Cyst-X 主导优化[p. 7]。检查点选择最大化胰腺 DSC、肿瘤 DSC、平均亚区 DSC 与平均四 OAR DSC 等权组合的指数滑动平均；预训练检查点分别按验证 patch 前景 DSC 选择[p. 7]。</p>
-<h3>2.3 数据与评估设置</h3>
-<p>PANTHER 含 142 例（92 例诊断 MRI、50 例 MR-Linac），三折患者级交叉验证，测试集分别为 48、47、47 例，每折 15 例内部验证，训练集 79、80、80 例；诊断图像为动脉期增强 T1，治疗组为 T2 加权 MR-Linac 计划 MRI[p. 4]。Cyst-X 保留 1,307 例扫描（1,064 训练、142 验证、101 测试；419/59/43 例患者），测试含 44 例 T1 与 57 例 T2[p. 4]。AMOS 提供 60 例 MRI 患者（42/9/9），标注胰腺、胃、十二指肠与双肾[p. 4]。外部评估用 TotalSegmentator MRI 测试集中 33 例 T1 加权增强扫描，参考覆盖 33 个胰腺、33 个胃、31 个十二指肠、31 个右肾、33 个左肾[p. 4]。</p>
-<p>预处理采用 nnU-Net v2：非零裁剪、逐图像 MRI Z-score 归一化、重采样至 3.0×1.1875×1.1875 mm；patch 56×160×224、批大小 2；单通道输入，不配对序列、不做序列间配准[p. 4-5]。推理用半 patch 步长滑窗、高斯融合与镜像，再重采样回原始几何[p. 8]。训练在单张 NVIDIA RTX PRO 6000 Blackwell（约 96 GB）上完成，固定随机种子[p. 8]。</p>
+<p>整体为 <strong>complete-then-learn</strong> 两阶段流程 [p. 3]。</p>
+<h3>2.1 动机观察</h3>
+<p>作者先在 SUN-SEG 的 10 个视频、1,478 帧上做离线诊断（真值仅用于合成受控噪声和计算指标，不用于训练）[p. 3]。观察 1：稠密掩码提示即使含噪也优于稀疏点。点提示基线 Dice 71.8%、MAE 13.7%；轻/中/重噪声掩码（扰动比例 β=0.2/0.4/0.6）Dice 分别为 92.4%/89.9%/86.7%，MAE 均低于 0.8% [p. 3, Table I]。观察 2：在 Dice&lt;0.6 的困难帧注入稠密噪声掩码并让 SAM2 向后传播 5 帧，Dice 从 71.8% 提升到 88.3%/81.3%/74.3%（轻/中/重噪声），MAE 从 13.7% 降至 0.7%/0.7%/3.1% [p. 3, Table II]。该 Dice&lt;0.6 准则仅用于观察实验，不是训练规则 [p. 3]。</p>
+<h3>2.2 第一阶段：智能体引导的双向掩码演化（图 5，p. 4）</h3>
+<p>给定视频帧 I_t，先从可用监督得到粗掩码 M_t^c：弱监督下涂鸦转稀疏点、点标注直接使用，再由 SAM2 转成稠密粗掩码；半监督下稠密标签直接作为掩码提示 [p. 4]。</p>
+<p><strong>可靠锚点选择</strong>：对每个 (I_t, M_t^c) 向视觉语言智能体提供原图、候选掩码、掩码叠加图和固定指令。智能体实例化为 Qwen2.5-VL-7B，含三个角色：肯定智能体 D+、否定智能体 D−、裁判智能体 J [p. 4]。一轮辩论后：
+- a_t^+ = D+(I_t, M_t^c, P_meta)，a_t^- = D−(I_t, M_t^c, P_meta)（式 1）；
+- s_t = J(I_t, M_t^c, H_t)（式 2），H_t 为完整辩论历史，s_t∈[0,1] 为可靠性分数。</p>
+<p>保留 s_t&gt;τ_a 的帧，τ_a=0.7（式 3）；再做时序非极大值抑制 T-NMS：按分数排序，抑制已选锚点半径 r=5 帧内的低分候选（式 4）[p. 4]。若没有帧超过阈值，则选最高分帧作为回退锚点 [p. 5]。</p>
+<p><strong>双向演化</strong>：锚点掩码作为 SAM2 提示，先正向传播得到 L_t^f，再反向传播得到 L_t^b；P_t^f=σ(L_t^f)、P_t^b=σ(L_t^b)，最终演化伪掩码取反向结果 Ỹ_t，而 P_t^f、P_t^b 用于后续可靠性估计 [p. 5]。半监督下所有有标签帧视为可靠锚点（s_t=1），直接双向传播补全无标签帧 [p. 5]。</p>
+<h3>2.3 第二阶段：时序可靠性感知鲁棒学习（图 6，p. 6）</h3>
+<p><strong>可靠性引导参考帧选择</strong>：对每帧定义质量分 Q_t=C_t^fg·B_t·V_t（式 5）。C_t^fg 为前景置信度，由最终反向伪掩码前景像素集 Ω_t 上的平均 |2P_t^b(i)−0.5| 计算（式 6），Ω_t 为空时置 0；B_t 为前向与反向演化掩码的 IoU；V_t 为面积有效性指示，仅当前景面积比落在 [ρ_min, ρ_max] 内为 1 [p. 5]。参考帧 t_ref<em>=argmax_t Q_t（式 7）。为减小与常用首帧参考的差异，训练时以概率 1−p 取 t_ref</em>、以概率 p 取首帧，p 为首帧采样概率 [p. 5]。</p>
+<p><strong>参考原型传输模块 RPTM</strong>：作用于预测头之前的融合解码器特征，含四步 [p. 5–6]：(1) 从参考特征 F_ref 预测 N 个空间分配图 A_ref，软池化得参考身份 token Z_ref（式 8）；(2) 用查询/键投影计算传输图 M_t=Softmax(φ_q(X_t)φ_k(Z_ref)^T/√C)（式 9），空间归一化后得 M̄_t，目标 token Z_t=M̄_t^T φ_v(X_t)（式 10）；(3) 用双向 Mamba 演化目标 token：Z_temp=φ_fuse(Mamba_f(Z), Rev(Mamba_b(Rev(Z))))（式 11）；(4) 关系门控注入：G_t=σ(φ_g([F_t, F_t^trans, F_t−F_t^trans]))（式 12），F_t^out=F_t+γ_m·G_t⊙F_t^trans（式 13），γ_m 初始化为 0，使模块初始为恒等映射。</p>
+<p><strong>可靠性感知鲁棒损失</strong>：监督权重 W_t=R_t^pix·w_t^judge（式 14）。像素可靠性 R_t^pix=(R_t^conf·R_t^bidir)^{γ_r}（式 16），其中 R_t^conf=2|P_t^b−0.5|、R_t^bidir=1−|P_t^f−P_t^b|（式 15）。弱监督下，s_t&gt;τ_a 的锚点帧 w_t^judge=1.0，否则 0.5；半监督下稠密标签帧视为可靠监督 [p. 6]。加权 BCE 与加权 Dice 分别为式 17、18，最终 L_seg=λ_bce L_wbce+λ_dice L_wdice（式 19），并对多尺度侧输出分别计算后平均 [p. 6]。</p>
 <h2>3. 贡献</h2>
-<p>作者声称的贡献有三点：一是统一模型输出九个区域；二是从全胰到亚区再到多任务微调的监督课程，并配同架构从零训练消融；三是共享解码器上的紧凑亚区/肿瘤/OAR 头与标注感知损失，保持全胰-亚区层级并允许肿瘤重叠[p. 3]。我的解读是：方法新颖性更多在“输出参数化与部分标签损失”的组合，而非全新网络；MedNeXt 主干、nnU-Net 预处理和滑窗推理均沿用现有组件。论文也明确未使用外部预训练权重[p. 7]。</p>
+<p>作者声称的贡献有三点 [p. 2]：(1) 建立统一的不完美监督 VPS 范式，用两阶段框架同时覆盖弱监督与半监督；(2) 提出智能体引导的双向掩码演化，用辩论—裁判智能体选弱监督锚点、稠密标签作半监督锚点，并双向传播；(3) 提出时序可靠性感知鲁棒学习，组合参考帧选择、RPTM 与鲁棒损失。</p>
+<p>我的解读：核心新颖性在于把“伪标签可靠性”从静态阈值过滤转为<strong>智能体语义判断 + 时序传播 + 像素/帧级加权</strong>的组合；其中辩论智能体用于锚点筛选、RPTM 用于跨帧身份传输，二者分别对应作者所述“时序利用不足”和“可靠性盲”的问题。但“统一框架”更多是同一流程适配两种监督，而非新的统一数学目标。</p>
 <h2>4. 实验与结果</h2>
-<p>对比方法为任务专用 nnU-Net、MedNeXt、微调 VISTA3D，以及统一 Swin UNETR；所有方法使用相同预处理、任务划分、patch 与批大小[p. 8, p. 22]。主要指标为 DSC，辅以 3/5 mm 表面 DSC、HD95、平均表面距离与绝对体积误差；95% CI 来自 10,000 次患者级配对 bootstrap[p. 8]。</p>
-<p>PANTHER 三折交叉验证（表 2，p. 12）：诊断 MRI 上，所提模型全胰 DSC 85.73±8.35%、肿瘤 58.41±26.53%，均最高；任务专用 MedNeXt 为 81.29±12.36% 与 53.47±29.49%，肿瘤差 +4.94（95% CI 0.28–9.45）个百分点[p. 11-12]。MR-Linac 上全胰 70.66±11.28%、肿瘤 42.55±23.21%，MedNeXt 为 64.75±9.87% 与 36.66±25.14%，肿瘤差 +5.89（2.37–9.72）个百分点[p. 11-12]。所有方法在 MR-Linac 上均低于诊断 MRI[p. 11]。</p>
-<p>Cyst-X 固定测试集上，所提模型全胰 86.60±4.40%、体 80.32±6.33%、尾 78.82±11.00% 最高；头 DSC 85.57±4.77%，略低于 nnU-Net 的 85.85±4.82%[p. 12]。AMOS 上，所提模型胰腺 87.37±3.76%、十二指肠 69.80±11.15%、右肾 95.86±3.68% 最高；胃最高为 nnU-Net 89.47±4.69%，左肾最高为 MedNeXt 96.15±2.80%[p. 12]。外部 T1 队列上，所提模型五个器官 DSC 均最高：胰腺 52.90±30.01%、胃 55.45±35.85%、十二指肠 40.23±28.76%、右肾 67.74±34.74%、左肾 68.52±35.11%，比次优方法高 4.92–8.85 个百分点[p. 12]；但绝对性能明显低于 AMOS，作者归因于儿童、全身视野、异常形态与层厚等域差异[p. 17]。</p>
-<p>表面指标（表 3，p. 13）：诊断 MRI 肿瘤 3 mm 表面 DSC 65.42%、5 mm 75.75%、HD95 中位数 9.00 mm；MR-Linac 肿瘤分别为 43.40%、57.17%、17.66 mm。全胰 3 mm 表面 DSC 在诊断与 MR-Linac 分别为 90.01% 与 63.22%[p. 13]。作者将 3–5 mm 表面一致性与 MR 引导胰腺 SBRT 常用外扩范围联系，但明确这些容差不是临床验收阈值[p. 8, p. 18]。</p>
-<p>消融（表 6，p. 16）在同一第一折划分上比较“同架构从零训练”与“预训练+多任务微调”。预训练使 Cyst-X 头/体/尾 DSC 分别提高 2.01、3.00、3.78 个百分点，配对区间均高于零；Cyst-X 全胰 +3.15（2.11–4.78）、MR-Linac 全胰 +1.12（0.16–2.17）、AMOS 全胰 +1.04（0.10–2.29）、右肾 +0.97（0.11–2.54）区间为正[p. 16]。肿瘤在诊断与 MR-Linac 分别 +1.09 与 +3.57 个百分点，但区间跨零；胃与十二指肠在从零训练时略高，区间也跨零[p. 11, p. 16]。外部 T1 上预训练使五结构均提高，胰腺 +4.61（0.38–9.57）与右肾 +5.79（0.06–12.57）区间为正[p. 16]。</p>
+<p><strong>数据与划分</strong>：SUN-SEG 按标准 Easy/Hard 与 Seen/Unseen 协议形成四个划分；CVC-ClinicDB-612 按 6:4 划分训练/测试 [p. 7]。弱监督含涂鸦与点；半监督仅用 1/8 或 1/16 的 SUN-SEG 训练稠密标签 [p. 7]。指标为 S_α、E_mn^φ、F_wβ、Dice、IoU、MAE [p. 8]。</p>
+<p><strong>实现</strong>：SAM2 使用 sam2.1_hiera_base_plus.pt；智能体 Qwen2.5-VL-7B，R=1 轮辩论加 1 次裁判；τ_a=0.7、r=5；K=5 个目标帧、p=0.5、ρ_min=0.0005、ρ_max=0.5、γ_r=2.0、w_t^judge=1.0/0.5、λ_bce=0.5、λ_dice=1.0；RPTM 用 N=4 个身份 token、前后各一个 Mamba 块、d_state=16、d_conv=3、扩张比 2；分割骨干 PVT-v2-B2，RPTM 作用于 32 通道融合解码器特征；AdamW、batch size 12、权重衰减 1e−4、输入 352×352、解码器/头学习率 1e−4、骨干 1e−5，单张 A100 [p. 7]。</p>
+<p><strong>弱监督主要结果</strong>（Table III，p. 7；Table IV，p. 7）：涂鸦监督下，SUN-SEG-Easy-Seen Dice 85.2%（最强对比 SEE 为 80.9%），Hard-Unseen Dice 68.7%（对比 67.0%）；F_wβ 从 62.6% 升至 84.1%（Easy-Seen）、从 53.0% 升至 67.5%（Hard-Unseen）；MAE 从 7.6% 降至 3.4%、从 9.1% 降至 4.8% [p. 8]。CVC-ClinicDB-612 涂鸦 Dice 88.7%（对比 82.9%），点监督 Dice 83.1%（对比 75.1%），IoU 分别 80.2% 与 72.3% [p. 8]。点监督下 SUN-SEG-Easy-Seen Dice 81.2%、Hard-Unseen 64.4%（Table III）。</p>
+<p><strong>半监督主要结果</strong>（Table V，p. 8；Table VI，p. 8）：1/8 标签下 SUN-SEG-Easy-Seen Dice 86.5%（对比 83.9%），1/16 下 85.5%（对比 80.9%）；Hard-Unseen 从 67.6% 升至 70.9%（1/8）、从 65.8% 升至 68.2%（1/16），F_wβ 相应为 69.4% 与 67.1% [p. 8]。CVC-ClinicDB-612 上 1/8 Dice 89.6%（对比 86.7%），1/16 Dice 84.8%（对比 81.3%），IoU 从 76.1% 升至 81.7%、从 67.1% 升至 76.1% [p. 8]。</p>
+<p><strong>消融</strong>（Table VII，p. 9）：涂鸦监督下逐步加入组件，Easy-Seen/Easy-Unseen/Hard-Seen/Hard-Unseen Dice 依次为：基线 57.0/46.0/49.0/42.9；+Evo 77.7/63.4/71.8/63.7；+Ref 79.7/64.3/74.5/65.0；+Rel 81.8/64.5/75.8/65.7；+RPTM 85.2/66.7/78.8/68.7。1/8 标签下对应从 66.0/56.3/61.6/55.3 提升到 86.5/68.2/80.0/70.9 [p. 9]。</p>
+<p><strong>锚点选择消融</strong>（Table VIII，p. 9）：无选择 NS 在 Easy-Unseen/Hard-Unseen Dice 仅 59.8%/59.9%，策略式 PS 为 63.4%/64.7%，智能体 AS 为 66.7%/68.7%，F_wβ 从 37.5%/35.1% 升至 65.9%/67.5%。<strong>演化方向消融</strong>（Table IX，p. 11）：粗掩码 CM 54.9%/53.4%，前向 FR 63.4%/64.4%，双向 BiR 66.7%/68.7%。<strong>伪标签质量</strong>（Table X，p. 11）：涂鸦下粗掩码 Dice 71.0%、MAE 8.8%，前向演化 81.5%/4.0%，双向 83.1%/3.6%；1/8 下粗掩码 73.4%/8.3%，前向 84.2%/3.8%，双向 87.6%/1.8%。<strong>参考选择</strong>（Table XI，p. 11）：首帧 FF 65.3%/66.9%，随机 RR 62.9%/63.3%，可靠性 RF 66.7%/68.7%。<strong>鲁棒损失</strong>（Table XII，p. 12）：均匀监督 DPS 63.1%/64.4%，加 Conf 64.3%/65.8%，加 BiC 65.8%/67.4%，加 SJW 66.7%/68.7%。<strong>RPTM</strong>（Table XIII，p. 12）：去关系门 66.4%/67.7%，单向 Mamba 66.6%/67.1%，双向完整 66.7%/68.7%。<strong>token 数</strong>（Table XIV，p. 12）：N=1 为 64.5%/65.9%，N=2 提升 F_wβ，N=4 最佳 66.7%/68.7%，N=8 降至 64.3%/67.0%。</p>
 <h2>5. 评估</h2>
-<p>支持的结论：在相同数据与训练预算下，统一多任务模型在 PANTHER 两个队列的肿瘤与全胰 DSC 上优于任务专用 MedNeXt，且亚区与多数 OAR 保持竞争力；预训练对亚区与部分全胰/OAR 指标的增益有配对区间支持[p. 11-16]。作者也承认肿瘤预训练增益区间跨零、胃/十二指肠未获益，以及 MR-Linac 性能普遍较低[p. 11, p. 16-18]。</p>
-<p>需谨慎之处：PANTHER 交叉验证被作者称为对已选配置的探索性评估，且第一折包含曾用于开发观察的本地留出患者[p. 4]；Cyst-X、AMOS 与外部结果均来自第一折模型，未做多折重复[p. 4, p. 7]。外部 T1 队列仅 33 例且器官参考数 31–33，标准差很大，绝对 DSC 低，不能据此推断广泛临床泛化[p. 4, p. 12]。VISTA3D 与 Swin UNETR 的配置细节主要在补充材料，正文未给出其全部超参数搜索范围[p. 22]。论文未报告推理时间、显存、读者研究或临床终点；表面容差与靶区外扩的关联属于作者讨论性解释，而非验证过的临床阈值[p. 18]。</p>
+<p>支持的结论：消融链条较完整地支持“双向演化贡献最大、智能体选择优于策略过滤、RPTM 与鲁棒损失各有增益”的主张；阈值曲线（图 9、10，p. 11）显示增益不依赖单一二值化阈值；定性图（图 7、8，p. 10）展示模糊、漂移、小目标和背景相似息肉上的改善。</p>
+<p>局限与缺失证据：作者在失败案例（图 12，p. 12）承认严重干扰、快速运动、强高光或光照不均仍会造成边界不准与分割不完整，未来需更强运动鲁棒时序建模与不确定性感知参考选择 [p. 12]。论文未报告智能体推理的调用成本/延迟、伪标签质量与最终 Dice 的逐帧定量关联、跨数据集泛化实验，也未给出多随机种子方差。部分表格（如 Table III、V、VII 等）在提供的文本中排版错乱、列对齐不可靠，个别数字只能依据正文叙述核对；Table VIII 的 NS/PS/AS 行与 Table XI 的 FF/RR/RF 行在文本中亦有串行，需以原 PDF 表格为准。</p>
 <h2>6. 复现</h2>
-<p>已报告：数据来源与患者级划分；nnU-Net v2 预处理、重采样间距、patch 56×160×224、批大小 2；MedNeXt-M 核 3、宽度 32、扩张率与块数；三阶段轮数（200/50/200）、学习率（10^-3/10^-4/10^-3）、AdamW 权重衰减 3×10^-5、epsilon 10^-4、多项式幂 0.9、每轮 250 次更新；损失式(2)、深监督权重、Dice 平滑 10^-5；任务采样比例；检查点选择规则；滑窗半 patch、高斯融合与镜像；单张 RTX PRO 6000 Blackwell、固定种子[p. 4-8]。代码链接在引言中给出[p. 3]。</p>
-<p>未报告或无法从正文确认：具体数据增强参数列表（仅称沿用 nnU-Net 共享配置）、随机种子数值、完整训练时长、推理耗时与显存、各折模型权重的方差、Cyst-X/AMOS 测试集上多折重复结果、外部队列的逐例选择清单，以及 VISTA3D/Swin UNETR 的完整调参过程[p. 4-8, p. 22]。复现时应以补充材料 S1 和公开代码为准，并对上述缺失项做显式记录。</p></div>
+<p>已报告：SAM2 权重 sam2.1_hiera_base_plus.pt；Qwen2.5-VL-7B、R=1；τ_a=0.7、r=5；K=5、p=0.5、ρ_min=0.0005、ρ_max=0.5、γ_r=2.0；λ_bce=0.5、λ_dice=1.0；N=4、Mamba 前后各一、d_state=16、d_conv=3、扩张比 2；PVT-v2-B2 骨干、32 通道融合特征；AdamW、batch 12、权重衰减 1e−4、352×352、学习率 1e−4/1e−5、单 A100 [p. 7]。</p>
+<p>未报告或无法确认：智能体提示的完整模板虽在 p. 4 给出角色指令，但图像-掩码叠加图的具体构造、辩论历史 H_t 的序列化格式、SAM2 传播时的具体超参（如 memory 长度）、数据增强、训练迭代数/早停、随机种子、推理耗时与显存、CVC-ClinicDB-612 的具体划分列表均未在正文中说明；代码链接为 https://github.com/wangtong627/ARTEMIS，但论文未说明是否已发布。</p></div>
+</details>
+</div>
+<div class="card">
+<div class="title">CrossPan: A Comprehensive Benchmark for Cross-Sequence Pancreas MRI Segmentation and Generalization</div>
+<div class="meta-line">Authors: Linkai Peng, Cuiling Sun, Zheyuan Zhang, Wanying Dou, Halil Ertugrul Aktas, Andrea M Bejar, Elif Keles, Tamas Gonda, Michael B Wallace, Zongwei Zhou, Gorkem Durak, Rajesh N Keswani, Ulas Bagci</div>
+<div class="meta-line">First: 2026-04-20T20:00:32+00:00 · Latest: 2026-04-20T20:00:32+00:00</div>
+<div class="meta-line">Comments: Accepted to MIDL 2026</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2604.18797v1">Abs</a> · <a href="https://arxiv.org/pdf/2604.18797v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Automatic pancreas segmentation is fundamental to abdominal MRI analysis, yet deep learning models trained on one MRI sequence often fail catastrophically when applied to another-a challenge that has received little systematic investigation. We introduce CrossPan, a multi-institutional benchmark comprising 1,386 3D scans across three routinely acquired sequences (T1-weighted, T2-weighted, and Out-of-Phase) from eight centers. Our experiments reveal three key findings. First, cross-sequence domain shifts are far more severe than cross-center variability: models achieving Dice scores above 0.85 in-domain collapse to near-zero (&lt;0.02) when transferred across sequences. Second, state-of-the-art domain generalization methods provide negligible benefit under these physics-driven contrast inversions, whereas foundation models like MedSAM2 maintain moderate zero-shot performance through contrast-invariant shape priors. Third, semi-supervised learning offers gains only under stable intensity distributions and becomes unstable on sequences with high intra-organ variability. These results establish cross-sequence generalization-not model architecture or center diversity-as the primary barrier to clinically deployable pancreas MRI segmentation. Dataset and code are available at https://crosspan.netlify.app/.</div></details>
+<details class="detail"><summary>中文标题/摘要</summary>
+<div class="mono"><b>标题：</b>CrossPan：跨序列胰腺MRI分割与泛化的综合基准</div>
+<div class="mono" style="margin-top:8px">自动胰腺分割是腹部MRI分析的基础，然而在一个MRI序列上训练的深度学习模型在应用于另一个序列时往往会灾难性失败——这一挑战此前鲜有系统性研究。我们提出CrossPan，一个多机构基准，包含来自八个中心的1,386例3D扫描，涵盖三种常规采集序列（T1加权、T2加权和反相位）。我们的实验揭示了三个关键发现。第一，跨序列域偏移远比跨中心变异性严重：在域内Dice分数超过0.85的模型在跨序列迁移时骤降至接近零（&lt;0.02）。第二，在这些物理驱动的对比度反转下，最先进的域泛化方法带来的收益微乎其微，而MedSAM2等基础模型通过对比度不变的形状先验保持了中等的零样本性能。第三，半监督学习仅在稳定的强度分布下带来增益，在器官内变异性高的序列上则变得不稳定。这些结果确立了跨序列泛化——而非模型架构或中心多样性——是临床可部署胰腺MRI分割的主要障碍。数据集和代码见https://crosspan.netlify.app/。</div>
+</details>
+<details class="detail"><summary>总结</summary>
+<div class="mono" style="margin-top:8px">CrossPan 是首个系统评估胰腺 MRI 跨序列泛化的多中心基准，含 1,386 例 3D 扫描（T1W 463、T2W 737、OOP 186），来自 8 个中心。核心发现：同序列内 Dice 可 &gt;0.85，但单源跨序列迁移（如 T1W→T2W）会崩溃至 &lt;0.02；域泛化（DG）方法在物理对比反转下几乎无效；MedSAM2 零样本保持中等性能（T1W→T2W Dice 0.5726），SAM-Med3D 需微调；半监督学习仅在 T1W 稳定，在 T2W/OOP 上不稳定。作者据此主张跨序列泛化而非模型容量或中心差异是临床部署的主要障碍。</div>
+</details>
+<details class="detail" open><summary>论文解读</summary>
+<div class="meta-line">来源：PDF 全文，共 35 页；35 页可提取文字</div>
+<p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
+<div class="reading-notes"><h1>CrossPan 论文精读笔记</h1>
+<h2>1. 问题与动机</h2>
+<p>论文关注胰腺 MRI 分割中的一个被忽视的失效模式：在一种 MRI 序列上训练的深度模型，迁移到另一种序列时性能会灾难性下降 [p. 1][p. 2]。临床上腹部 MRI 常规采集 T1 加权（T1W）、T2 加权（T2W）和同反相位（OOP）等多种序列，各序列反映不同组织特性；但现有域泛化研究多聚焦跨中心或跨扫描仪差异，隐含把 MRI 当作单一同质模态 [p. 2]。作者认为，序列可用性因机构和适应症而异，单序列模型无法可靠部署 [p. 2]。胰腺因体积小、形状多变、软组织对比低而成为研究该问题的理想测试平台 [p. 2]。</p>
+<h2>2. 方法</h2>
+<h3>2.1 数据集构建</h3>
+<p>CrossPan 经 IRB 批准，纳入 2004 年 3 月至 2024 年 6 月、18 岁以上患者的腹部 MRI，来自 7 个国际中心加 1 个私人联盟（NYU、MCF、MCA、NU、AHN、IU、EMC、IH）[p. 4]。DICOM 转 NIfTI 时去除全部元数据与 PHI [p. 4]。共 1,386 例 3D 扫描：T1W 463、T2W 737、OOP 186；扫描仪为 Siemens、Philips、GE，场强 1.5 T 或 3 T [p. 4]。该数据集是作者前期工作（Zhang et al., 2025）的系统扩展：T1W 从 385 增至 463，T2W 从 382 增至 737，并新增 OOP 186 例 [p. 5]。附录表 7 给出各中心样本分布，例如 T1W：MCF 151、NYU 162、EMC 50、IU 50、NU 50；T2W：MCF 143、NYU 162、EMC 102、IU 73、NU 207、AHN 27、MCA 23；OOP：NU 100、EMC 36、IH 50 [p. 20]。</p>
+<p>作者用 t-SNE 对原始强度特征做二维嵌入，三种序列形成明显分离的簇，说明低层体素统计即可区分序列，存在强域偏移 [p. 5]（图 2，p. 5）。胰腺局部强度直方图也显示 T2W 更亮更窄、OOP 脂肪信号受抑且动态范围降低、T1W 居中 [p. 5]。</p>
+<h3>2.2 五种评测设置</h3>
+<ol>
+<li><strong>域内基线</strong>：同序列训练与测试，建立无域偏移的上界 [p. 5]。</li>
+<li><strong>单源跨序列泛化</strong>：单序列训练，直接测试未见序列，评估零样本鲁棒性 [p. 5]。</li>
+<li><strong>多序列联合训练</strong>：三序列合并训练，量化数据充足时的可达上限 [p. 5]。</li>
+<li><strong>留一序列（LOSO）</strong>：两序列训练、留出序列测试 [p. 5]。</li>
+<li><strong>半监督学习</strong>：在 5%、10%、20%、40% 标注比例下评估代表性 SSL 方法 [p. 5]。</li>
+</ol>
+<p>评价指标为 Dice、95% Hausdorff 距离（HD95）和归一化表面 Dice（NSD）[p. 6]。</p>
+<h3>2.3 模型与训练协议</h3>
+<p>评估模型包括：经典 3D 架构（3D U-Net、SegResNet、SwinUNETR、SegMamba、U-Mamba Bot/Enc）、DG 方法（GroupDRO、SD、V-REx、IB-ERM、RandConv，均以 3D nnU-Net 为骨干）、基础模型（MedSAM2、SAM-Med3D、SAM-Med3D-Turbo、TotalSegmentator MRI）以及 SSL 方法（UA-MT、CPS）[p. 21]。</p>
+<p>所有任务模型和 DG 变体在统一 nnU-Net 框架内实现，预处理、增强和推理流程一致 [p. 22]。patch 大小 48×192×192，SGD + Nesterov 动量（µ=0.99），初始学习率 0.01，训练 400 轮，batch size 2，无早停；使用 NVIDIA A100（80GB）[p. 22]。数据按中心内患者级 70%/10%/20% 划分训练/验证/测试，再按序列汇总为全局划分，固定复用 [p. 22]。重采样至 3×1.25×1.25 mm；在线增强含随机翻转、旋转、裁剪和强度偏移；仅做逐体积 z-score 归一化，不使用 harmonization 以避免人为降低序列/中心差异 [p. 22]。DG 协议中，单源设置按中心定义组，多源设置按序列定义组，且不访问目标序列数据 [p. 22]。SSL 中 UA-MT 学生网络 EMA 动量 0.99，一致性损失权重在前 50 轮 ramp-up；CPS 双网络交叉伪标签一致性权重 λ(t) 在前 50 轮从 0 线性增至 1.0 [p. 22]。</p>
+<h2>3. 贡献</h2>
+<p>作者声称的贡献是：首个专门评估胰腺 MRI 跨序列泛化的大规模多机构基准；首次系统刻画 T1W/T2W/OOP 间物理驱动的域偏移；通过五种设置分离序列变异、训练数据多样性和监督水平的影响；评估 15+ 方法并得出三条主要发现 [p. 2][p. 3]。</p>
+<p>我的解读：该工作的核心价值在于把“跨序列”从跨中心/跨扫描仪问题中剥离出来，并用受控实验证明其严重性远超中心差异。但“首个”的断言依赖作者对文献的覆盖，论文未做系统检索；此外，基准本身不提出新算法，DG/SSL 的负面结果更多是诊断性证据而非方法创新。</p>
+<h2>4. 实验与结果</h2>
+<h3>4.1 域内基线</h3>
+<p>表 1（p. 7）与附录表 8–10（p. 23–25）显示，监督 3D 架构在域内普遍较强。以 nnU-Net 为例：T1W Dice 0.8353±0.0927，T2W 0.8633±0.0768，OOP 0.7944±0.1474 [p. 23–25]。T2W 最高，OOP 因胰腺-脂肪对比降低而最具挑战 [p. 6]。DG 变体域内与 nnU-Net 相近，说明无域偏移时 DG 不损害性能 [p. 6]。基础模型行为分化：MedSAM2 零样本在 T1W/T2W/OOP 分别为 0.5966/0.5726/0.4751；SAM-Med3D 零样本仅 0.1431/0.0799/0.0935；TotalSegmentator 零样本 0.4744/0.1518/0.2916 [p. 13][p. 23–25]。</p>
+<h3>4.2 单源跨序列泛化</h3>
+<p>主文表 2（p. 7）与附录表 11（p. 26）报告 T1W→T2W：监督模型 Dice 均低于 0.02，例如 3D U-Net 0.0033±0.0178、SegResNet 0.0129±0.0346、nnU-Net 0.00027±0.00166；DG 方法同样崩溃（GroupDRO 0.00045、IBERM 0.00131、RandConv 0.00025、SD 0.00030、VREX 0.00039）[p. 26]。配对 Wilcoxon 符号秩检验显示 DG 增益零散且任务依赖，无一致显著性 [p. 6]。MedSAM2 零样本达 0.5726±0.1931，远高于监督基线 [p. 8][p. 26]。</p>
+<p>其他方向见附录表 12–16（p. 27–31）：T1W→OOP 的 nnU-Net 为 0.2922±0.3064；T2W→T1W 为 0.0094±0.0276；T2W→OOP 为 0.1780±0.2510；OOP→T1W 为 0.5306±0.2394；OOP→T2W 为 0.2538±0.2377。可见崩溃程度具有方向不对称性，OOP 作为源时相对较好。</p>
+<h3>4.3 多序列联合训练</h3>
+<p>表 3（p. 8）显示，nnU-Net 联合训练恢复至 Dice 0.8178±0.0964，U-Mamba Enc 最高 0.8557±0.0819，3D U-Net 0.7357±0.2037 [p. 8]。作者据此认为任务本身可学，单源崩溃主要由序列级分布偏移驱动 [p. 8]。</p>
+<h3>4.4 留一序列（LOSO）</h3>
+<p>主文表 4（p. 9）为 T1W+OOP→T2W：nnU-Net 仅 0.1606±0.2043，SegResNet 0.3063±0.2353，RandConv 0.2673±0.2447 [p. 9]。附录表 17（p. 32）T2W+OOP→T1W：nnU-Net 0.3258±0.2322，RandConv 0.5537±0.2183，VREX 0.4852±0.2115 [p. 32]。作者指出，加入任一对比机制多样性即可使模型从近零恢复；DG 仅在真实多源多样性存在时才有效 [p. 9]。</p>
+<h3>4.5 半监督学习</h3>
+<p>图 3（p. 10）总结 UA-MT 与 CPS 在 5%/10%/20%/40% 标注比例下的 Dice 与 HD95 趋势。SSL 在 T1W 上稳定提升；T2W 上 CPS 的 HD95 在 20% 比例处急剧上升；OOP 上 CPS 在 5% 比例完全崩溃（Dice&lt;0.1）[p. 9–10]。作者归因于 T2W 胰腺器官内强度变异大、边界模糊，OOP 脂肪抑制伪影和动态范围降低导致早期伪标签不可靠 [p. 9–10]。</p>
+<h3>4.6 消融与组件分析</h3>
+<p><strong>跨中心 vs 跨序列</strong>：以 MCF 和 NYU 的 T1W 为源，图 4（p. 11）显示增加训练数据可减小中心间 Dice 差异并增强验证-目标相关性；图 5（p. 11）显示 100–1000 轮延长训练时，同序列跨中心性能持续提升，而 T1W→OOP 平台化甚至退化 [p. 10–11]。</p>
+<p><strong>基础模型消融</strong>：表 5（p. 13）显示 MedSAM2 全微调反而降至 T1W 0.4861、T2W 0.4005、OOP 0.4759，解码器微调更低；SAM-Med3D 零样本约 0.08–0.14，全微调/解码器微调显著提升（如 T2W 0.4790/0.5089）；SAM-Med3D-Turbo 居中；TotalSegmentator 微调后 T1W 0.8398/0.8488、T2W 0.7707/0.8229、OOP 0.7773/0.7792 [p. 13]。作者解释为 MedSAM2 预训练规模大（455,000 例 3D 图像和 76,000 帧），SAM-Med3D 仅 22K 3D 图像，导致后者更依赖局部外观 [p. 15]。</p>
+<p><strong>外部验证</strong>：在 AMOS MRI 60 例上（表 6，p. 14），CrossPan T1W 训练模型 Dice 约 0.8（nnU-Net 0.8164±0.1541），T2W 训练模型大多失败（nnU-Net 0.0125±0.0663），OOP 训练模型居中（nnU-Net 0.6253±0.2376）；联合训练 nnU-Net 0.8257±0.1213 [p. 14]。基础模型零样本约 0.5（MedSAM2 0.5669、SAM-Med3D-Turbo 0.6075、TotalSegmentator 0.4698），SAM-Med3D 仅 0.1356 [p. 14]。</p>
+<p><strong>附加比较</strong>：附录表 19（p. 35）报告 VISTA3D 零样本 T1W/T2W/OOP 为 0.7478/0.8461/0.6742，nnInteractive 为 0.7790/0.6602/0.7656，接近监督性能 [p. 13][p. 35]。</p>
+<h2>5. 评估</h2>
+<p><strong>支持的结论</strong>：跨序列迁移的崩溃幅度（Dice 从 &gt;0.85 到 &lt;0.02）在多个架构和方向上重复出现，证据较强；DG 方法在单源物理对比反转下无效，在多源 LOSO 下部分有效，这一条件性结论有表格支持；MedSAM2 零样本的韧性在 CrossPan 和 AMOS 上一致 [p. 8][p. 14]。</p>
+<p><strong>作者报告的局限</strong>：论文未设专门局限章节。讨论中提到图像到图像翻译、直方图匹配等 harmonization 依赖目标域图像或参考统计，且轻量直方图匹配在本实验中改善可忽略，故未作为重点 [p. 15]。</p>
+<p><strong>缺失证据/需谨慎处</strong>：
+- 主文表 1–6 在 PDF 文本中排版错乱，部分数字需依赖附录表交叉核对；表 6 的列标题与数值对应关系在文本中不清晰，本文引用时以附录和正文叙述为准。
+- 未报告各序列/中心的患者人口学分布、标注者数量与标注一致性指标。
+- 未报告统计检验的多重比较校正细节，仅说明配对 Wilcoxon 检验 p&lt;0.05。
+- SSL 仅评估 UA-MT 和 CPS 两种方法，结论“SSL 序列依赖”不宜外推到所有 SSL。
+- 外部验证仅 AMOS 60 例，规模有限。
+- 作者关于 MedSAM2 依赖“对比度不变形状先验”的解释是机制性推测，论文未做表征层面的直接验证。</p>
+<h2>6. 复现</h2>
+<p><strong>已报告</strong>：数据划分按中心内患者级 70/10/20 后按序列汇总，固定种子 [p. 22]；重采样 3×1.25×1.25 mm；逐体积 z-score；增强含翻转、旋转、裁剪、强度偏移；patch 48×192×192；SGD+Nesterov（µ=0.99），初始 lr 0.01，400 轮，batch 2，无早停；A100 80GB [p. 22]。DG 组定义：单源按中心、多源按序列 [p. 22]。SSL 标注比例 5/10/20/40%，UA-MT EMA 0.99、ramp-up 50 轮；CPS λ(t) 前 50 轮 0→1.0 [p. 22]。</p>
+<p><strong>未报告</strong>：具体随机种子值；各模型官方配置的细节（如 SwinUNETR、SegMamba 的超参覆盖）；推理时的滑动窗口设置；SAM 系列点提示的生成策略细节（仅说由真值自动生成）；TotalSegmentator 微调的学习率与轮数；硬件数量与总训练时长；代码/数据获取的具体许可条款（仅给出网址）[p. 21–22]。复现时需就上述未报告项做显式假设并记录。</p></div>
 </details>
 </div></div>
     <details style="margin-top:16px" class="detail"><summary>History</summary>
-      <div class="history-list"><a href="archive/20261209_0317.html">20261209_0317</a>
+      <div class="history-list"><a href="archive/20261210_0320.html">20261210_0320</a>
+<a href="archive/20261209_0317.html">20261209_0317</a>
 <a href="archive/20261208_1733.html">20261208_1733</a>
 <a href="archive/20261207_0317.html">20261207_0317</a>
 <a href="archive/20261206_0317.html">20261206_0317</a>
