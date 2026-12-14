@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import html
 from typing import Dict, List, Any, Optional
-from .rendering import render_report
+from .rendering import render_plain_text_with_math, render_report
 from .figures import render_figures_html
 
 try:
@@ -84,20 +84,20 @@ def _render_card(it: Dict[str, Any],
 
     if summary:
         out.append('<div class="section"><h4>Abstract</h4><div style="white-space:pre-wrap">'
-                   + _esc(summary) + '</div></div>')
+                   + render_plain_text_with_math(summary, math_mode="email") + '</div></div>')
     if zh_title or zh_sum:
         zh_parts = []
         if zh_title: zh_parts.append(f"<p><b>标题：</b>{_esc(zh_title)}</p>")
-        if zh_sum:   zh_parts.append("<div style='white-space:pre-wrap'>"+_esc(zh_sum)+"</div>")
+        if zh_sum:   zh_parts.append("<div style='white-space:pre-wrap'>" + render_plain_text_with_math(zh_sum, math_mode="email") + "</div>")
         out.append('<div class="section"><h4>中文标题/摘要</h4>'+"".join(zh_parts)+'</div>')
 
     # 简短要点与详细全文解读分别展示。
     if digest_en or digest_zh:
         inner = ""
         if digest_en:
-            inner += "<div style='white-space:pre-wrap'>" + _esc(digest_en) + "</div>"
+            inner += "<div style='white-space:pre-wrap'>" + render_plain_text_with_math(digest_en, math_mode="email") + "</div>"
         if digest_zh:
-            inner += "<div style='white-space:pre-wrap;margin-top:8px'>" + _esc(digest_zh) + "</div>"
+            inner += "<div style='white-space:pre-wrap;margin-top:8px'>" + render_plain_text_with_math(digest_zh, math_mode="email") + "</div>"
         label = "总结" if digest_zh and not digest_en else "Summary / 总结"
         out.append(f'<div class="section"><h4>{label}</h4>'+ inner +'</div>')
 
@@ -112,9 +112,9 @@ def _render_card(it: Dict[str, Any],
                       f'{source["text_pages"]} 页可提取文字</p>')
         notes += render_figures_html(it)
         if full_zh:
-            notes += render_report(full_zh)
+            notes += render_report(full_zh, math_mode="email")
         if full_en:
-            notes += render_report(full_en)
+            notes += render_report(full_en, math_mode="email")
         out.append(notes + '</div>')
 
     out.append('</div>')

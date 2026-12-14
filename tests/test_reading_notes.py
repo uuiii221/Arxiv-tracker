@@ -145,3 +145,67 @@ class ReadingNotesTests(unittest.TestCase):
         self.assertIn("<h2>Results</h2>", html)
         self.assertNotIn("<script>", html)
         self.assertNotIn('href="javascript:', html)
+
+    def test_katex_mode_preserves_latex_delimiters_and_subscripts_safely(self):
+        sample = (
+            "标注集为 \\(S=\\{(x_i,y_i)\\}_{i=1}^{N_\\ell}\\)，权重 $\\lambda_{reg}$。\n\n"
+            "\\[\nL_{teacher}(\\theta_T)=\\sum_{(x,y)\\in S} L_{Dice}(P_T(x),y) + \\lambda_{reg}\\|\\theta_T\\|^2\n\\]\n\n"
+            "代码块 `a_b` 与价格 $100 和 $200 不应误伤，危险注入 $\\text{<script>alert(1)</script>}$ 必须转义。"
+        )
+        rendered = render_report(sample, math_mode="katex")
+        self.assertIn(r'<span class="math-inline">\(S=\{(x_i,y_i)\}_{i=1}^{N_\ell}\)</span>', rendered)
+        self.assertIn(r'<span class="math-inline">\(\lambda_{reg}\)</span>', rendered)
+        self.assertIn(r'<div class="math-display">\[L_{teacher}(\theta_T)=\sum_{(x,y)\in S} L_{Dice}(P_T(x),y) + \lambda_{reg}\|\theta_T\|^2\]</div>', rendered)
+        self.assertNotIn("<em>", rendered)
+        self.assertIn("<code>a_b</code>", rendered)
+        self.assertIn("$100", rendered)
+        self.assertIn("$200", rendered)
+        self.assertNotIn("<script>", rendered)
+
+    def test_email_mode_renders_readable_html_math_without_scripts(self):
+        sample = (
+            "平均 \\(\\bar P_T(x)=\\frac{1}{K}\\sum_{k=1}^{K}P_T^{(k)}(x)\\)，空间 \\(Z(x)\\in\\mathbb{R}^{H\\times W}\\)。\n\n"
+            "$$\nL_{total}(\\theta_S) = L_{sup}(\\theta_S) + \\lambda_1 L_{high}(\\theta_S)\n$$"
+        )
+        rendered = render_report(sample, math_mode="email")
+        self.assertIn("P\u0304", rendered)
+        self.assertIn("1/K", rendered)
+        self.assertIn("∑", rendered)
+        self.assertIn("∈", rendered)
+        self.assertIn("ℝ", rendered)
+        self.assertIn("×", rendered)
+        self.assertIn("θ", rendered)
+        self.assertIn("λ", rendered)
+        self.assertIn("<sub", rendered)
+        self.assertIn("<sup", rendered)
+        self.assertNotIn(r"\(", rendered)
+        self.assertNotIn(r"\lambda", rendered)
+        self.assertNotIn("<script>", rendered)
+
+    def test_site_includes_katex_and_email_uses_html_math(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from arxiv_tracker.sitegen import generate_site
+        from arxiv_tracker.email_template import render_email_html
+
+        item = {
+            "id": "https://arxiv.org/abs/2612.00001v1",
+            "title": "Math Test Paper",
+            "authors": ["Alice"],
+            "summary": r"Uses $\lambda_1$ regularization.",
+        }
+        notes = {"full_md": r"损失函数为 \(L_{total}=\lambda_1 L_{Dice}\)。", "digest_zh": r"引入 \(\theta_T\)。"}
+        with TemporaryDirectory() as folder:
+            res = generate_site([item], {item["id"]: notes}, {}, {}, folder)
+            site_html = Path(res["index_path"]).read_text(encoding="utf-8")
+        self.assertIn("katex.min.css", site_html)
+        self.assertIn("auto-render.min.js", site_html)
+        self.assertIn(r"\(L_{total}=\lambda_1 L_{Dice}\)", site_html)
+        self.assertIn(r"\(\lambda_1\)", site_html)
+
+        email_html = render_email_html([item], lang="zh", summaries_zh={item["id"]: notes})
+        self.assertNotIn("katex.min.js", email_html)
+        self.assertIn("λ", email_html)
+        self.assertIn("θ", email_html)
+        self.assertIn("<sub", email_html)
+        self.assertNotIn(r"\lambda", email_html)

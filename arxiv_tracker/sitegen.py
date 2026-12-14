@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, datetime, html
 from typing import Dict, List, Any, Optional
-from .rendering import render_report
+from .rendering import render_plain_text_with_math, render_report
 from .figures import copy_site_figures, render_figures_html
 
 import re
@@ -116,6 +116,8 @@ summary{{cursor:pointer;color:var(--acc)}}
 .controls{{display:flex;gap:8px;align-items:center}}
 .btn{{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}}
 .btn:hover{{border-color:var(--acc)}}
+.math-display{{margin:10px 0;padding:8px 12px;overflow-x:auto;text-align:center}}
+.reading-notes .katex-display{{overflow-x:auto;overflow-y:hidden;padding:4px 0}}
 """
 
 def _join_links(it: Dict[str, Any]) -> str:
@@ -164,13 +166,13 @@ def _card(it: Dict[str, Any],
     # 摘要（英文原文，可折叠）
     if absu:
         parts.append('<details class="detail"><summary>Abstract</summary>')
-        parts.append(f'<div class="mono">{_esc(absu)}</div></details>')
+        parts.append(f'<div class="mono">{render_plain_text_with_math(absu, math_mode="katex")}</div></details>')
 
     # 中文标题/摘要（可选）
     if zh_abs or zh_title:
         parts.append('<details class="detail"><summary>中文标题/摘要</summary>')
         if zh_title: parts.append(f'<div class="mono"><b>标题：</b>{_esc(zh_title)}</div>')
-        if zh_abs:   parts.append(f'<div class="mono" style="margin-top:8px">{_esc(zh_abs)}</div>')
+        if zh_abs:   parts.append(f'<div class="mono" style="margin-top:8px">{render_plain_text_with_math(zh_abs, math_mode="katex")}</div>')
         parts.append('</details>')
 
     # 简短要点与详细全文解读分别展示。
@@ -178,9 +180,9 @@ def _card(it: Dict[str, Any],
         label = "总结" if digest_zh and not digest_en else "Summary / 总结"
         parts.append(f'<details class="detail"><summary>{label}</summary>')
         if digest_en:
-            parts.append(f'<div class="mono">{_esc(digest_en)}</div>')
+            parts.append(f'<div class="mono">{render_plain_text_with_math(digest_en, math_mode="katex")}</div>')
         if digest_zh:
-            parts.append(f'<div class="mono" style="margin-top:8px">{_esc(digest_zh)}</div>')
+            parts.append(f'<div class="mono" style="margin-top:8px">{render_plain_text_with_math(digest_zh, math_mode="katex")}</div>')
         parts.append('</details>')
 
     full_zh = (sum_zh or {}).get("full_md") or ""
@@ -194,9 +196,9 @@ def _card(it: Dict[str, Any],
                          f'{source["text_pages"]} 页可提取文字</div>')
         parts.append(render_figures_html(it, prefix=figure_prefix))
         if full_zh:
-            parts.append('<div class="reading-notes">' + render_report(full_zh) + '</div>')
+            parts.append('<div class="reading-notes">' + render_report(full_zh, math_mode="katex") + '</div>')
         if full_en:
-            parts.append('<div class="reading-notes">' + render_report(full_en) + '</div>')
+            parts.append('<div class="reading-notes">' + render_report(full_en, math_mode="katex") + '</div>')
         parts.append('</details>')
 
     parts.append('</div>')
@@ -249,9 +251,15 @@ def _build_page(title: str, sub: str, cards_html: str, history_html: str,
   <button class="btn" onclick="__expandAll(false)">Collapse All</button>
 </div>
 """
+    katex = """
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true},{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});"></script>
+"""
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{_esc(title)}</title><style>{_css(accent)}</style>{js}</head>
+<title>{_esc(title)}</title><style>{_css(accent)}</style>{katex}{js}</head>
 <body>
   <div class="container">
     <div class="header">
