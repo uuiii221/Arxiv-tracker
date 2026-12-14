@@ -1,0 +1,61 @@
+[
+  {
+    "id": "http://arxiv.org/abs/2612.18657v1",
+    "title": "Risk-Budgeted Action Posterior Matching for Semi-Supervised 3D Medical Image Segmentation",
+    "authors": [
+      "Dechen Hao",
+      "Jinfu Yang",
+      "Shiyu Yan",
+      "Fuji Fu"
+    ],
+    "primary_category": null,
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "2026-12-11T15:10:29+00:00",
+    "updated": "2026-12-11T15:10:29+00:00",
+    "comments": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 21 pages, 11 figures, including the technical appendix",
+    "journal_ref": null,
+    "venue_inferred": "AAAI",
+    "summary": "Three-dimensional medical image segmentation is an important topic in computer-aided diagnosis. However, using unlabeled data effectively with limited annotations remains challenging, particularly for sparse foreground structures and weak boundaries. Existing semi-supervised segmentation methods often assess pseudo-label quality using confidence scores or uncertainty estimates. These scalar criteria provide limited guidance on the different costs of omission and false inclusion. In this paper, we propose Risk-Budgeted Action Posterior Matching (RBAPM), which formulates unlabeled supervision as a class-conditional action decision problem. RBAPM estimates class-conditional action error statistics from labeled data and applies action-specific calibration to the false-inclusion and omission risks. It then infers an action-aware class posterior under a risk budget constraint, using the calibrated false-inclusion estimate to construct the inclusion cost. This mechanism assigns appropriate posterior mass to sparse foreground structures and weak boundaries while suppressing unreliable predictions. We further propose class-balanced posterior matching to supervise the student with the inferred posterior. Voxel weights account for risk estimation uncertainty and reliability, while class balancing reduces the influence of the background and large foreground structures. Experiments on multiple 3D medical image segmentation datasets under different annotation settings show that RBAPM effectively leverages unlabeled data and outperforms the evaluated semi-supervised methods.",
+    "html_url": "https://arxiv.org/abs/2612.18657v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.18657v1",
+    "code_urls": [
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [
+      {
+        "filename": "3296ffaa3d3ea1ecd03940ac.png",
+        "number": 2,
+        "page": 3,
+        "caption": "Figure 2 presents the overall RBAPM framework. c [0,1] c d ts RBAPM follows the Mean Teacher architecture (Tarvainen whereβ controlsthedisagreementcorrection. and Valpola 2017). The labeled branch estimates class- d",
+        "kind": "page",
+        "source_url": "https://arxiv.org/pdf/2612.18657v1#page=3",
+        "sha256": "3296ffaa3d3ea1ecd03940acb73530cebf844cffdffea4631f50c4e5294d878c",
+        "width": 1401,
+        "height": 1812,
+        "bytes": 789836
+      }
+    ],
+    "figure_status": "found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2612.18657v1",
+      "format": "pdf",
+      "pages": 21,
+      "text_pages": 21,
+      "characters": 101706,
+      "bytes": 10690175,
+      "sha256": "23a79f8207c167d5bb619f76261aa93d5651e07160dd5153def4b09885dfef92"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "RBAPM 将半监督 3D 医学分割中的伪标签监督重构为类条件动作决策问题：在标注数据上在线估计“纳入/排除”两类动作的类条件错误统计，并分别做保守校准（纳入风险用置信上界与师生分歧修正，排除风险在统计支持不足时保留教师信号），再在体素级风险预算约束下推断动作感知类后验，用类平衡后验匹配监督学生。BraTS2019 20% 标注下平均 Dice 81.11%、HD95 12.88，优于所比较的 DyCON、MetaSSL、DuCiSC、BCSI；消融显示动作风险估计贡献最大。局限包括离散状态统计支持不足、残差偏移只调整共享标量预算、后验推断不含解剖先验，且失败案例中仍存在假纳入。",
+      "tldr": "",
+      "full_md": "## 1. 问题与动机\n\n论文针对标注稀缺条件下的 3D 医学图像半监督分割，尤其是前景稀疏（小病灶、小器官）和边界微弱的情形 [p. 1]。作者指出，少量标注下模型先拟合背景与大结构，产生类别偏置；而伪标签或一致性目标来自教师预测，会放大这种早期偏置，降低小前景召回并损害边界定位 [p. 1–2]。\n\n作者对现有方法的批评是：置信度过滤、预测熵、一致性等标量准则只衡量“可靠与否”，不区分漏检真目标（omission）与错误纳入背景（false inclusion）的不同代价；高置信背景预测仍可能掩盖真实前景，自训练中错误会累积 [p. 2]。因此论文把无标注监督表述为类条件动作决策：对每个类别 c 与体素 x，定义 include(c,x) 与 exclude(c,x) 两种动作，分别对应假纳入风险与漏检风险 [p. 3]。\n\n## 2. 方法\n\n**整体框架。** RBAPM 沿用 Mean Teacher：学生 f_θ 输出分割 logits 与有符号距离场，教师 f_θ̄ 由学生参数的 EMA 更新，衰减率 μ_t [p. 3]。标注分支在线估计类条件动作错误统计；无标注体素上，校准后的风险在期望纳入成本预算下推断动作感知后验 q(c|x)，再通过类平衡后验匹配监督学生（框架见 Figure 2, p. 4；正文 p. 3 描述）[p. 3–4]。\n\n**类条件状态与风险表。** 对类别 c，预测状态 z_c(x) 由四个量分箱组成：教师概率 p_t(c|x)、类间隔 m_t、预测熵 H_t、师生分歧 d_ts(c,x)（式 2）[p. 3]。附录给出分箱数：概率 8 箱、间隔 6 箱、熵 5 箱、分歧 5 箱（Table A.1, p. 10）[p. 10]。每个 (c,z) 维护加权总数 N_c,z、纳入/排除错误计数 E^inc、E^exc 与动作支持 s^a，用衰减率 ρ_n=0.995 在线更新；支持按独立训练样本计一次，以减轻空间相关体素的重复计数 [p. 3][p. 10]。初始化用均匀类先验与伪计数 n0=64；方差代理为 σ²=μ(1−μ)/(n_eff+1)，未见状态可靠性为零 [p. 3][p. 10]。\n\n**动作特定校准。** 纳入风险取置信上界 U^inc_c(x)=Π[0,1](μ^inc+κσ^inc)（式 3），κ=1.5；当师生在类 c 上分歧时进一步加 β_d·d_ts（式 4）[p. 3][p. 6]。排除风险按支持可靠性 ρ^exc 在历史错误均值与教师信号 p_t(c|x)² 之间插值（式 5），支持不足时保留局部教师信号 [p. 3]。两类风险经不同校准，不要求和为一 [p. 3]。\n\n**风险预算与后验推断。** 动作风险优势 D_c(x) 为排除风险与纳入风险经有界 logit 变换后的差，并截断到 [−B_r,B_r]（式 6）；类决策分数 S_c=D_c+γe_c，其中 e_c 是相对类先验 π_c 的教师 log-odds 偏差（式 7）[p. 4]。纳入成本 C_c(x)=Π[0,1](R^inc_c(x)−λ_b η_c)（式 9），η_c 为类比例校准项，按后验类比例 m_c 偏离目标区间 [l_c,u_c] 的方向更新（式 8），只影响预算约束、不直接改变决策分数 [p. 4]。预算上界 B(x) 取各类 C_c+Δ_c 的下包络，再以 ϵ_b 为下限、加 m_b（式 11）；Δ_c 是标注数据上保守纳入风险残差的 α_b=0.60 分位数，截断到 [0,0.08] [p. 4–5][p. 10]。后验由熵正则化问题求解：max Σq_cS_c+τH(q)，约束 Σq_cC_c≤B(x)（式 12），拉格朗日解为 q_λ(c|x)∝exp((S_c−λC_c)/τ)（式 13）；若无约束后验满足预算则直接用，否则一维搜索 λ [p. 5]。\n\n**类平衡后验匹配。** 体素权重 w(x)=exp(−U_q/T_U)·ρ_q^{α_w}（式 15），U_q 为后验加权纳入风险标准差，ρ_q 为后验加权可靠性 [p. 5]。无标注损失按类归一化：L_pm=(1/|A|)Σ_c min(C_bal, Σ_x q(c|x)w(x)ℓ_pm/M_pm^c)，ℓ_pm=KL(q‖p_s)，C_bal=5，仅保留有效质量超过 ϵ_m=10⁻⁶ 的类（式 16）[p. 5][p. 11]。标注损失为类平衡交叉熵、Dice、有符号距离场损失与 Eikonal 正则（式 17），λ_lsdf=0.20、λ_leik=0.05 [p. 5][p. 11]。总目标 L=L_sup+λ_u(t)L_u（式 20）；λ_u(t)=λ_u^max·r(t)·Q̃(t)，Q(t)=exp(−a_fg/T_a) 由标注小批量上的类平衡动作后验误差 a_fg 决定（式 18–19）[p. 5]。\n\n## 3. 贡献\n\n作者声称的贡献有三点：类条件动作风险估计与动作特定校准；风险预算约束下的动作感知类后验（校准纳入成本定义成本、类条件残差偏移校准预算）；类平衡后验匹配（体素权重考虑风险估计不确定性与可靠性）[p. 2]。我的理解是：核心新颖点在于把“伪标签可靠性”从标量置信度改写为按类、按动作区分的风险表，并用约束优化把风险转化为软目标；类平衡与质量因子更多是训练稳定化设计，其单独增益在消融中较小。\n\n## 4. 实验与结果\n\n**数据与设置。** 三个公开基准：BraTS2019（335 例，268/34/33 划分，10%/20% 分别 27/54 例标注）、MSD Brain Tumour（484 例，388/48/48，39/78 例标注）、MSD Heart（20 例，五折，每折 14 训练/2 验证/4 测试，10%/20% 每折 2/3 例标注），另加自建 EAT 数据集（83 例，67/8/8，7/13 例标注）[p. 6][p. 11–12]。指标为 Dice 与 HD95（体素），并报告 omission（FN/(TP+FN)）与 false inclusion（FP/(TP+FP)）[p. 12]。骨干为 V-Net，输入 96³ patch，AdamW，学习率 2×10⁻⁴ 余弦降至 2×10⁻⁵，100 epoch、每 epoch 160 步，每 GPU 一个标注 patch、启用后加一个无标注 patch；教师无扰动、学生做强度缩放与高斯噪声（std=0.1）；EMA 从 0.99 线性升至 0.995（前 40 epoch）；无标注监督从第 24 epoch 开始，50 epoch ramp-up；κ=1.5、τ=0.5、λ_u^max=0.1、T_a=0.35、n0=64、ρ_n=0.995、α_b=0.60 [p. 6]。\n\n**主结果。** BraTS2019 上 RBAPM 在 10%/20% 标注下平均 Dice 79.50/81.11、HD95 15.54/12.88；相比 Sup. Only 提升 6.44/5.09 Dice 点、降低 HD95 17.82/15.21 体素；相比各指标最佳半监督基线再提升 2.60/1.71 Dice 点、降低 HD95 10.48/7.72 体素 [p. 6]。MSD Heart 上比 DuCiSC 高 0.58/0.52 Dice 点（10%/20%），但 10% 时 HD95 最低的是 MetaSSL，20% 时 RBAPM 最低 [p. 6]。MSD Brain Tumour 上 10%/20% 平均 Dice 80.01/80.77、HD95 16.11/15.41，均优于比较方法；EAT 上 10%/20% Dice 53.87/57.58，20% 时 HD95 179.66 高于 BCSI 的 172.46 [p. 13–14]。三例/五例标注的补充比较中，三例时 RBAPM Dice 最高（62.36）但 HD95 高于 SemiSAM+（31.45 vs 30.38）；五例时 SFR 两项最佳（69.90/26.34），RBAPM 为 66.17/27.30 [p. 15]。\n\n**消融。** BraTS2019 20% 标注下，去掉动作风险估计使 Dice 从 81.11 降至 79.19、omission 从 18.70% 升至 21.75%；去掉风险预算使 false inclusion 从 18.74% 升至 20.64%；去掉加权后验匹配使 HD95 从 12.88 升至 15.10；去掉类比例校准与质量因子影响较小（Dice 80.96/80.94）[p. 7]。累积分析中，加入动作风险与预算后 Dice 80.50、HD95 17.80，加入加权 PM 后 80.87/14.60，完整模型 81.11/12.88 [p. 8]。额外消融显示去掉置信上界、分歧修正、式 5 教师信号、固定纳入成本惩罚、几何损失分别使 Dice 降至 80.38/80.72/80.70/80.46/80.43 [p. 15]。风险估计校准后，纳入与排除的平均绝对误差分别从 1.57 降至 0.62 与 0.74 个百分点 [p. 15]。类比例校准的配对 95% 区间包含零（Dice [−2.03,2.33]，HD95 [−5.85,4.51]）[p. 15]。\n\n## 5. 评估\n\n支持的结论：动作风险估计是最大贡献项，风险预算主要降低假纳入，加权后验匹配主要改善边界（HD95），这与设计意图一致 [p. 7–8]。但需注意：主表 BraTS2019 的 HD95 标准差较大（如 20% 时 12.88±4.04），部分优势的稳定性有限；MSD Heart 仅 20 例、每折 2–3 例标注，结论外推需谨慎 [p. 6][p. 12]。作者自述局限：离散状态对稀有类/稀有状态统计支持不足，校准依赖标注子集对无标注数据的代表性；残差偏移只调整共享标量预算，不提供逐类可行性保证；后验推断未显式编码解剖知识，失败案例中仍出现参考分割外的假纳入 [p. 21]。缺失证据：正文未给出 EAT 与 MSD Brain 的完整主表（在附录），未报告训练总时长/显存等成本细节，未做与更多近期半监督方法的统计显著性检验。\n\n## 6. 复现\n\n已报告：V-Net 骨干、96³ patch、AdamW、2×10⁻⁴→2×10⁻⁵ 余弦、100 epoch×160 步、每 GPU 1 标注+1 无标注 patch、强度缩放与高斯噪声 std=0.1、EMA 0.99→0.995、第 24 epoch 启用无标注、50 epoch ramp-up、κ=1.5、τ=0.5、λ_u^max=0.1、T_a=0.35、n0=64、ρ_n=0.995、α_b=0.60、λ_lsdf=0.20、λ_leik=0.05、C_bal=5、ϵ_m=10⁻⁶、s_min=8、Δ_c 截断 [0,0.08] [p. 6][p. 10–11]。未报告或需查附录：B_r、B_e、γ、T_U、α_w、ζ、r_m、a_m、ϵ_b、m_b、λ_b 的具体取值，以及分箱边界之外的实现细节；EAT 数据仅称计划发表后公开 [p. 12]。复现时应先按附录 A.1–A.5 实现状态分箱、在线统计与后验求解，再按 B.3 做逐模态非零体素标准化。",
+      "source": "fulltext"
+    }
+  }
+]

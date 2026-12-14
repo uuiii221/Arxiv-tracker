@@ -1,0 +1,643 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文速递</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#2563eb;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#2563eb;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+.math-display{margin:10px 0;padding:8px 12px;overflow-x:auto;text-align:center}
+.reading-notes .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>arXiv 论文速递</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-15 03:18</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261215_0318</div>
+    <div class="row"><div class="card">
+<div class="title">Risk-Budgeted Action Posterior Matching for Semi-Supervised 3D Medical Image Segmentation</div>
+<div class="meta-line">Authors: Dechen Hao, Jinfu Yang, Shiyu Yan, Fuji Fu</div>
+<div class="meta-line">Venue: AAAI</div>
+<div class="meta-line">First: 2026-12-11T15:10:29+00:00 · Latest: 2026-12-11T15:10:29+00:00</div>
+<div class="meta-line">Comments: Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 21 pages, 11 figures, including the technical appendix</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.18657v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.18657v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Three-dimensional medical image segmentation is an important topic in computer-aided diagnosis. However, using unlabeled data effectively with limited annotations remains challenging, particularly for sparse foreground structures and weak boundaries. Existing semi-supervised segmentation methods often assess pseudo-label quality using confidence scores or uncertainty estimates. These scalar criteria provide limited guidance on the different costs of omission and false inclusion. In this paper, we propose Risk-Budgeted Action Posterior Matching (RBAPM), which formulates unlabeled supervision as a class-conditional action decision problem. RBAPM estimates class-conditional action error statistics from labeled data and applies action-specific calibration to the false-inclusion and omission risks. It then infers an action-aware class posterior under a risk budget constraint, using the calibrated false-inclusion estimate to construct the inclusion cost. This mechanism assigns appropriate posterior mass to sparse foreground structures and weak boundaries while suppressing unreliable predictions. We further propose class-balanced posterior matching to supervise the student with the inferred posterior. Voxel weights account for risk estimation uncertainty and reliability, while class balancing reduces the influence of the background and large foreground structures. Experiments on multiple 3D medical image segmentation datasets under different annotation settings show that RBAPM effectively leverages unlabeled data and outperforms the evaluated semi-supervised methods.</div></details>
+<details class="detail"><summary>中文标题/摘要</summary>
+<div class="mono"><b>标题：</b>风险预算动作后验匹配用于半监督三维医学图像分割</div>
+<div class="mono" style="margin-top:8px">三维医学图像分割是计算机辅助诊断中的重要课题。然而，在标注有限的情况下有效利用无标注数据仍然具有挑战性，尤其是对于稀疏的前景结构和弱边界。现有的半监督分割方法通常使用置信度分数或不确定性估计来评估伪标签质量。这些标量准则对漏检与误纳入的不同代价提供的指导有限。本文提出风险预算动作后验匹配（RBAPM），将无标注监督建模为类条件动作决策问题。RBAPM从有标注数据中估计类条件动作误差统计量，并对误纳入风险和漏检风险应用动作特定的校准。随后，它在风险预算约束下推断动作感知的类后验，使用校准后的误纳入估计来构造纳入代价。该机制为稀疏前景结构和弱边界分配适当的后验质量，同时抑制不可靠的预测。我们进一步提出类平衡后验匹配，以推断出的后验监督学生模型。体素权重考虑风险估计的不确定性和可靠性，而类平衡降低背景和大型前景结构的影响。在不同标注设置下的多个三维医学图像分割数据集上的实验表明，RBAPM有效利用了无标注数据，并优于所评估的半监督方法。</div>
+</details>
+<details class="detail"><summary>总结</summary>
+<div class="mono" style="margin-top:8px">RBAPM 将半监督 3D 医学分割中的伪标签监督重构为类条件动作决策问题：在标注数据上在线估计“纳入/排除”两类动作的类条件错误统计，并分别做保守校准（纳入风险用置信上界与师生分歧修正，排除风险在统计支持不足时保留教师信号），再在体素级风险预算约束下推断动作感知类后验，用类平衡后验匹配监督学生。BraTS2019 20% 标注下平均 Dice 81.11%、HD95 12.88，优于所比较的 DyCON、MetaSSL、DuCiSC、BCSI；消融显示动作风险估计贡献最大。局限包括离散状态统计支持不足、残差偏移只调整共享标量预算、后验推断不含解剖先验，且失败案例中仍存在假纳入。</div>
+</details>
+<details class="detail" open><summary>论文解读</summary>
+<div class="meta-line">来源：PDF 全文，共 21 页；21 页可提取文字</div>
+<div style="margin:12px 0"><p><b>原论文流程图所在页（完整页面） · Figure 2 · PDF 第 3 页</b></p><img src="../assets/figures/3296ffaa3d3ea1ecd03940ac.png" alt="原论文流程图所在页（完整页面） · Figure 2 · PDF 第 3 页" style="display:block;max-width:100%;height:auto" width="700"><p style="font-size:12px;color:#667085">Figure 2 presents the overall RBAPM framework. c [0,1] c d ts RBAPM follows the Mean Teacher architecture (Tarvainen whereβ controlsthedisagreementcorrection. and Valpola 2017). The labeled branch estimates class- d <a href="https://arxiv.org/pdf/2612.18657v1#page=3">原文来源</a></p></div>
+<div class="reading-notes"><h2>1. 问题与动机</h2>
+<p>论文针对标注稀缺条件下的 3D 医学图像半监督分割，尤其是前景稀疏（小病灶、小器官）和边界微弱的情形 [p. 1]。作者指出，少量标注下模型先拟合背景与大结构，产生类别偏置；而伪标签或一致性目标来自教师预测，会放大这种早期偏置，降低小前景召回并损害边界定位 [p. 1–2]。</p>
+<p>作者对现有方法的批评是：置信度过滤、预测熵、一致性等标量准则只衡量“可靠与否”，不区分漏检真目标（omission）与错误纳入背景（false inclusion）的不同代价；高置信背景预测仍可能掩盖真实前景，自训练中错误会累积 [p. 2]。因此论文把无标注监督表述为类条件动作决策：对每个类别 c 与体素 x，定义 include(c,x) 与 exclude(c,x) 两种动作，分别对应假纳入风险与漏检风险 [p. 3]。</p>
+<h2>2. 方法</h2>
+<p><strong>整体框架。</strong> RBAPM 沿用 Mean Teacher：学生 f_θ 输出分割 logits 与有符号距离场，教师 f_θ̄ 由学生参数的 EMA 更新，衰减率 μ_t [p. 3]。标注分支在线估计类条件动作错误统计；无标注体素上，校准后的风险在期望纳入成本预算下推断动作感知后验 q(c|x)，再通过类平衡后验匹配监督学生（框架见 Figure 2, p. 4；正文 p. 3 描述）[p. 3–4]。</p>
+<p><strong>类条件状态与风险表。</strong> 对类别 c，预测状态 z_c(x) 由四个量分箱组成：教师概率 p_t(c|x)、类间隔 m_t、预测熵 H_t、师生分歧 d_ts(c,x)（式 2）[p. 3]。附录给出分箱数：概率 8 箱、间隔 6 箱、熵 5 箱、分歧 5 箱（Table A.1, p. 10）[p. 10]。每个 (c,z) 维护加权总数 N_c,z、纳入/排除错误计数 E^inc、E^exc 与动作支持 s^a，用衰减率 ρ_n=0.995 在线更新；支持按独立训练样本计一次，以减轻空间相关体素的重复计数 [p. 3][p. 10]。初始化用均匀类先验与伪计数 n0=64；方差代理为 σ²=μ(1−μ)/(n_eff+1)，未见状态可靠性为零 [p. 3][p. 10]。</p>
+<p><strong>动作特定校准。</strong> 纳入风险取置信上界 U^inc_c(x)=Π<a href="μ^inc+κσ^inc">0,1</a>（式 3），κ=1.5；当师生在类 c 上分歧时进一步加 β_d·d_ts（式 4）[p. 3][p. 6]。排除风险按支持可靠性 ρ^exc 在历史错误均值与教师信号 p_t(c|x)² 之间插值（式 5），支持不足时保留局部教师信号 [p. 3]。两类风险经不同校准，不要求和为一 [p. 3]。</p>
+<p><strong>风险预算与后验推断。</strong> 动作风险优势 D_c(x) 为排除风险与纳入风险经有界 logit 变换后的差，并截断到 [−B_r,B_r]（式 6）；类决策分数 S_c=D_c+γe_c，其中 e_c 是相对类先验 π_c 的教师 log-odds 偏差（式 7）[p. 4]。纳入成本 C_c(x)=Π<a href="R^inc_c(x)−λ_b η_c">0,1</a>（式 9），η_c 为类比例校准项，按后验类比例 m_c 偏离目标区间 [l_c,u_c] 的方向更新（式 8），只影响预算约束、不直接改变决策分数 [p. 4]。预算上界 B(x) 取各类 C_c+Δ_c 的下包络，再以 ϵ_b 为下限、加 m_b（式 11）；Δ_c 是标注数据上保守纳入风险残差的 α_b=0.60 分位数，截断到 [0,0.08] [p. 4–5][p. 10]。后验由熵正则化问题求解：max Σq_cS_c+τH(q)，约束 Σq_cC_c≤B(x)（式 12），拉格朗日解为 q_λ(c|x)∝exp((S_c−λC_c)/τ)（式 13）；若无约束后验满足预算则直接用，否则一维搜索 λ [p. 5]。</p>
+<p><strong>类平衡后验匹配。</strong> 体素权重 w(x)=exp(−U_q/T_U)·ρ_q^{α_w}（式 15），U_q 为后验加权纳入风险标准差，ρ_q 为后验加权可靠性 [p. 5]。无标注损失按类归一化：L_pm=(1/|A|)Σ_c min(C_bal, Σ_x q(c|x)w(x)ℓ_pm/M_pm^c)，ℓ_pm=KL(q‖p_s)，C_bal=5，仅保留有效质量超过 ϵ_m=10⁻⁶ 的类（式 16）[p. 5][p. 11]。标注损失为类平衡交叉熵、Dice、有符号距离场损失与 Eikonal 正则（式 17），λ_lsdf=0.20、λ_leik=0.05 [p. 5][p. 11]。总目标 L=L_sup+λ_u(t)L_u（式 20）；λ_u(t)=λ_u^max·r(t)·Q̃(t)，Q(t)=exp(−a_fg/T_a) 由标注小批量上的类平衡动作后验误差 a_fg 决定（式 18–19）[p. 5]。</p>
+<h2>3. 贡献</h2>
+<p>作者声称的贡献有三点：类条件动作风险估计与动作特定校准；风险预算约束下的动作感知类后验（校准纳入成本定义成本、类条件残差偏移校准预算）；类平衡后验匹配（体素权重考虑风险估计不确定性与可靠性）[p. 2]。我的理解是：核心新颖点在于把“伪标签可靠性”从标量置信度改写为按类、按动作区分的风险表，并用约束优化把风险转化为软目标；类平衡与质量因子更多是训练稳定化设计，其单独增益在消融中较小。</p>
+<h2>4. 实验与结果</h2>
+<p><strong>数据与设置。</strong> 三个公开基准：BraTS2019（335 例，268/34/33 划分，10%/20% 分别 27/54 例标注）、MSD Brain Tumour（484 例，388/48/48，39/78 例标注）、MSD Heart（20 例，五折，每折 14 训练/2 验证/4 测试，10%/20% 每折 2/3 例标注），另加自建 EAT 数据集（83 例，67/8/8，7/13 例标注）[p. 6][p. 11–12]。指标为 Dice 与 HD95（体素），并报告 omission（FN/(TP+FN)）与 false inclusion（FP/(TP+FP)）[p. 12]。骨干为 V-Net，输入 96³ patch，AdamW，学习率 2×10⁻⁴ 余弦降至 2×10⁻⁵，100 epoch、每 epoch 160 步，每 GPU 一个标注 patch、启用后加一个无标注 patch；教师无扰动、学生做强度缩放与高斯噪声（std=0.1）；EMA 从 0.99 线性升至 0.995（前 40 epoch）；无标注监督从第 24 epoch 开始，50 epoch ramp-up；κ=1.5、τ=0.5、λ_u^max=0.1、T_a=0.35、n0=64、ρ_n=0.995、α_b=0.60 [p. 6]。</p>
+<p><strong>主结果。</strong> BraTS2019 上 RBAPM 在 10%/20% 标注下平均 Dice 79.50/81.11、HD95 15.54/12.88；相比 Sup. Only 提升 6.44/5.09 Dice 点、降低 HD95 17.82/15.21 体素；相比各指标最佳半监督基线再提升 2.60/1.71 Dice 点、降低 HD95 10.48/7.72 体素 [p. 6]。MSD Heart 上比 DuCiSC 高 0.58/0.52 Dice 点（10%/20%），但 10% 时 HD95 最低的是 MetaSSL，20% 时 RBAPM 最低 [p. 6]。MSD Brain Tumour 上 10%/20% 平均 Dice 80.01/80.77、HD95 16.11/15.41，均优于比较方法；EAT 上 10%/20% Dice 53.87/57.58，20% 时 HD95 179.66 高于 BCSI 的 172.46 [p. 13–14]。三例/五例标注的补充比较中，三例时 RBAPM Dice 最高（62.36）但 HD95 高于 SemiSAM+（31.45 vs 30.38）；五例时 SFR 两项最佳（69.90/26.34），RBAPM 为 66.17/27.30 [p. 15]。</p>
+<p><strong>消融。</strong> BraTS2019 20% 标注下，去掉动作风险估计使 Dice 从 81.11 降至 79.19、omission 从 18.70% 升至 21.75%；去掉风险预算使 false inclusion 从 18.74% 升至 20.64%；去掉加权后验匹配使 HD95 从 12.88 升至 15.10；去掉类比例校准与质量因子影响较小（Dice 80.96/80.94）[p. 7]。累积分析中，加入动作风险与预算后 Dice 80.50、HD95 17.80，加入加权 PM 后 80.87/14.60，完整模型 81.11/12.88 [p. 8]。额外消融显示去掉置信上界、分歧修正、式 5 教师信号、固定纳入成本惩罚、几何损失分别使 Dice 降至 80.38/80.72/80.70/80.46/80.43 [p. 15]。风险估计校准后，纳入与排除的平均绝对误差分别从 1.57 降至 0.62 与 0.74 个百分点 [p. 15]。类比例校准的配对 95% 区间包含零（Dice [−2.03,2.33]，HD95 [−5.85,4.51]）[p. 15]。</p>
+<h2>5. 评估</h2>
+<p>支持的结论：动作风险估计是最大贡献项，风险预算主要降低假纳入，加权后验匹配主要改善边界（HD95），这与设计意图一致 [p. 7–8]。但需注意：主表 BraTS2019 的 HD95 标准差较大（如 20% 时 12.88±4.04），部分优势的稳定性有限；MSD Heart 仅 20 例、每折 2–3 例标注，结论外推需谨慎 [p. 6][p. 12]。作者自述局限：离散状态对稀有类/稀有状态统计支持不足，校准依赖标注子集对无标注数据的代表性；残差偏移只调整共享标量预算，不提供逐类可行性保证；后验推断未显式编码解剖知识，失败案例中仍出现参考分割外的假纳入 [p. 21]。缺失证据：正文未给出 EAT 与 MSD Brain 的完整主表（在附录），未报告训练总时长/显存等成本细节，未做与更多近期半监督方法的统计显著性检验。</p>
+<h2>6. 复现</h2>
+<p>已报告：V-Net 骨干、96³ patch、AdamW、2×10⁻⁴→2×10⁻⁵ 余弦、100 epoch×160 步、每 GPU 1 标注+1 无标注 patch、强度缩放与高斯噪声 std=0.1、EMA 0.99→0.995、第 24 epoch 启用无标注、50 epoch ramp-up、κ=1.5、τ=0.5、λ_u^max=0.1、T_a=0.35、n0=64、ρ_n=0.995、α_b=0.60、λ_lsdf=0.20、λ_leik=0.05、C_bal=5、ϵ_m=10⁻⁶、s_min=8、Δ_c 截断 [0,0.08] [p. 6][p. 10–11]。未报告或需查附录：B_r、B_e、γ、T_U、α_w、ζ、r_m、a_m、ϵ_b、m_b、λ_b 的具体取值，以及分箱边界之外的实现细节；EAT 数据仅称计划发表后公开 [p. 12]。复现时应先按附录 A.1–A.5 实现状态分箱、在线统计与后验求解，再按 B.3 做逐模态非零体素标准化。</p></div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="archive/20261214_0317.html">20261214_0317</a>
+<a href="archive/20261213_0319.html">20261213_0319</a>
+<a href="archive/20261212_0319.html">20261212_0319</a>
+<a href="archive/20261211_0319.html">20261211_0319</a>
+<a href="archive/20261210_0320.html">20261210_0320</a>
+<a href="archive/20261209_0317.html">20261209_0317</a>
+<a href="archive/20261208_1733.html">20261208_1733</a>
+<a href="archive/20261207_0317.html">20261207_0317</a>
+<a href="archive/20261206_0317.html">20261206_0317</a>
+<a href="archive/20261205_0317.html">20261205_0317</a>
+<a href="archive/20261204_0317.html">20261204_0317</a>
+<a href="archive/20261203_0317.html">20261203_0317</a>
+<a href="archive/20261130_0958.html">20261130_0958</a>
+<a href="archive/20261129_1727.html">20261129_1727</a>
+<a href="archive/20261122_0751.html">20261122_0751</a>
+<a href="archive/20261121_0851.html">20261121_0851</a>
+<a href="archive/20261120_0920.html">20261120_0920</a>
+<a href="archive/20261119_0919.html">20261119_0919</a>
+<a href="archive/20261118_0942.html">20261118_0942</a>
+<a href="archive/20261117_1032.html">20261117_1032</a>
+<a href="archive/20261116_0726.html">20261116_0726</a>
+<a href="archive/20261115_0702.html">20261115_0702</a>
+<a href="archive/20261114_0823.html">20261114_0823</a>
+<a href="archive/20261113_0831.html">20261113_0831</a>
+<a href="archive/20261112_0936.html">20261112_0936</a>
+<a href="archive/20261111_0810.html">20261111_0810</a>
+<a href="archive/20261110_1013.html">20261110_1013</a>
+<a href="archive/20261108_0650.html">20261108_0650</a>
+<a href="archive/20261107_0747.html">20261107_0747</a>
+<a href="archive/20261106_0821.html">20261106_0821</a>
+<a href="archive/20261105_0826.html">20261105_0826</a>
+<a href="archive/20261104_1719.html">20261104_1719</a>
+<a href="archive/20261104_1453.html">20261104_1453</a>
+<a href="archive/20261103_0939.html">20261103_0939</a>
+<a href="archive/20261102_0653.html">20261102_0653</a>
+<a href="archive/20261101_0632.html">20261101_0632</a>
+<a href="archive/20261031_0700.html">20261031_0700</a>
+<a href="archive/20261030_0719.html">20261030_0719</a>
+<a href="archive/20261029_0716.html">20261029_0716</a>
+<a href="archive/20261028_0700.html">20261028_0700</a>
+<a href="archive/20261027_0711.html">20261027_0711</a>
+<a href="archive/20261026_0917.html">20261026_0917</a>
+<a href="archive/20261024_0600.html">20261024_0600</a>
+<a href="archive/20261023_1445.html">20261023_1445</a>
+<a href="archive/20261023_1131.html">20261023_1131</a>
+<a href="archive/20261023_0614.html">20261023_0614</a>
+<a href="archive/20261022_0614.html">20261022_0614</a>
+<a href="archive/20261021_0612.html">20261021_0612</a>
+<a href="archive/20261020_0652.html">20261020_0652</a>
+<a href="archive/20261019_0522.html">20261019_0522</a>
+<a href="archive/20261018_0522.html">20261018_0522</a>
+<a href="archive/20261017_0559.html">20261017_0559</a>
+<a href="archive/20261016_0606.html">20261016_0606</a>
+<a href="archive/20261015_0611.html">20261015_0611</a>
+<a href="archive/20261014_0714.html">20261014_0714</a>
+<a href="archive/20261013_0915.html">20261013_0915</a>
+<a href="archive/20261012_0646.html">20261012_0646</a>
+<a href="archive/20261011_0623.html">20261011_0623</a>
+<a href="archive/20261010_0709.html">20261010_0709</a>
+<a href="archive/20261009_0743.html">20261009_0743</a>
+<a href="archive/20261008_0732.html">20261008_0732</a>
+<a href="archive/20261007_0658.html">20261007_0658</a>
+<a href="archive/20261006_0843.html">20261006_0843</a>
+<a href="archive/20261005_0617.html">20261005_0617</a>
+<a href="archive/20261004_0605.html">20261004_0605</a>
+<a href="archive/20261003_0656.html">20261003_0656</a>
+<a href="archive/20261002_0705.html">20261002_0705</a>
+<a href="archive/20261001_0654.html">20261001_0654</a>
+<a href="archive/20260930_0655.html">20260930_0655</a>
+<a href="archive/20260929_0748.html">20260929_0748</a>
+<a href="archive/20260928_0559.html">20260928_0559</a>
+<a href="archive/20260927_0555.html">20260927_0555</a>
+<a href="archive/20260926_0611.html">20260926_0611</a>
+<a href="archive/20260925_0611.html">20260925_0611</a>
+<a href="archive/20260924_0611.html">20260924_0611</a>
+<a href="archive/20260923_0557.html">20260923_0557</a>
+<a href="archive/20260922_0633.html">20260922_0633</a>
+<a href="archive/20260921_0524.html">20260921_0524</a>
+<a href="archive/20260920_0523.html">20260920_0523</a>
+<a href="archive/20260919_0534.html">20260919_0534</a>
+<a href="archive/20260918_0602.html">20260918_0602</a>
+<a href="archive/20260917_0602.html">20260917_0602</a>
+<a href="archive/20260916_0604.html">20260916_0604</a>
+<a href="archive/20260915_0626.html">20260915_0626</a>
+<a href="archive/20260913_0521.html">20260913_0521</a>
+<a href="archive/20260912_0539.html">20260912_0539</a>
+<a href="archive/20260911_0532.html">20260911_0532</a>
+<a href="archive/20260910_0537.html">20260910_0537</a>
+<a href="archive/20260909_1610.html">20260909_1610</a>
+<a href="archive/20260909_0547.html">20260909_0547</a>
+<a href="archive/20260908_0558.html">20260908_0558</a>
+<a href="archive/20260907_0512.html">20260907_0512</a>
+<a href="archive/20260906_0506.html">20260906_0506</a>
+<a href="archive/20260905_0522.html">20260905_0522</a>
+<a href="archive/20260904_0539.html">20260904_0539</a>
+<a href="archive/20260903_0545.html">20260903_0545</a>
+<a href="archive/20260902_0544.html">20260902_0544</a>
+<a href="archive/20260901_0712.html">20260901_0712</a>
+<a href="archive/20260831_0555.html">20260831_0555</a>
+<a href="archive/20260830_0537.html">20260830_0537</a>
+<a href="archive/20260829_1002.html">20260829_1002</a>
+<a href="archive/20260828_1132.html">20260828_1132</a>
+<a href="archive/20260827_0545.html">20260827_0545</a>
+<a href="archive/20260826_0337.html">20260826_0337</a>
+<a href="archive/20260825_0335.html">20260825_0335</a>
+<a href="archive/20260824_0327.html">20260824_0327</a>
+<a href="archive/20260823_0327.html">20260823_0327</a>
+<a href="archive/20260822_0330.html">20260822_0330</a>
+<a href="archive/20260821_0336.html">20260821_0336</a>
+<a href="archive/20260820_0331.html">20260820_0331</a>
+<a href="archive/20260819_0332.html">20260819_0332</a>
+<a href="archive/20260818_0333.html">20260818_0333</a>
+<a href="archive/20260817_0326.html">20260817_0326</a>
+<a href="archive/20260816_0326.html">20260816_0326</a>
+<a href="archive/20260815_0351.html">20260815_0351</a>
+<a href="archive/20260814_0358.html">20260814_0358</a>
+<a href="archive/20260813_0405.html">20260813_0405</a>
+<a href="archive/20260812_0405.html">20260812_0405</a>
+<a href="archive/20260811_0359.html">20260811_0359</a>
+<a href="archive/20260810_0341.html">20260810_0341</a>
+<a href="archive/20260809_0338.html">20260809_0338</a>
+<a href="archive/20260808_0357.html">20260808_0357</a>
+<a href="archive/20260807_0846.html">20260807_0846</a>
+<a href="archive/20260806_0438.html">20260806_0438</a>
+<a href="archive/20260805_0440.html">20260805_0440</a>
+<a href="archive/20260804_0438.html">20260804_0438</a>
+<a href="archive/20260803_0416.html">20260803_0416</a>
+<a href="archive/20260802_0414.html">20260802_0414</a>
+<a href="archive/20260801_0429.html">20260801_0429</a>
+<a href="archive/20260731_0422.html">20260731_0422</a>
+<a href="archive/20260730_0417.html">20260730_0417</a>
+<a href="archive/20260729_0423.html">20260729_0423</a>
+<a href="archive/20260728_0429.html">20260728_0429</a>
+<a href="archive/20260727_0417.html">20260727_0417</a>
+<a href="archive/20260726_0415.html">20260726_0415</a>
+<a href="archive/20260725_0427.html">20260725_0427</a>
+<a href="archive/20260724_0419.html">20260724_0419</a>
+<a href="archive/20260723_0418.html">20260723_0418</a>
+<a href="archive/20260722_0424.html">20260722_0424</a>
+<a href="archive/20260721_1650.html">20260721_1650</a>
+<a href="archive/20260721_0428.html">20260721_0428</a>
+<a href="archive/20260720_0411.html">20260720_0411</a>
+<a href="archive/20260719_0408.html">20260719_0408</a>
+<a href="archive/20260718_0413.html">20260718_0413</a>
+<a href="archive/20260717_0409.html">20260717_0409</a>
+<a href="archive/20260716_0418.html">20260716_0418</a>
+<a href="archive/20260715_0421.html">20260715_0421</a>
+<a href="archive/20260714_0422.html">20260714_0422</a>
+<a href="archive/20260713_0410.html">20260713_0410</a>
+<a href="archive/20260712_0410.html">20260712_0410</a>
+<a href="archive/20260711_0448.html">20260711_0448</a>
+<a href="archive/20260710_0454.html">20260710_0454</a>
+<a href="archive/20260709_0427.html">20260709_0427</a>
+<a href="archive/20260708_0455.html">20260708_0455</a>
+<a href="archive/20260707_0457.html">20260707_0457</a>
+<a href="archive/20260706_0421.html">20260706_0421</a>
+<a href="archive/20260705_0415.html">20260705_0415</a>
+<a href="archive/20260704_0421.html">20260704_0421</a>
+<a href="archive/20260703_0425.html">20260703_0425</a>
+<a href="archive/20260702_0453.html">20260702_0453</a>
+<a href="archive/20260701_1434.html">20260701_1434</a>
+<a href="archive/20260701_0502.html">20260701_0502</a>
+<a href="archive/20260630_0454.html">20260630_0454</a>
+<a href="archive/20260629_0420.html">20260629_0420</a>
+<a href="archive/20260628_0423.html">20260628_0423</a>
+<a href="archive/20260627_0450.html">20260627_0450</a>
+<a href="archive/20260626_0502.html">20260626_0502</a>
+<a href="archive/20260625_0453.html">20260625_0453</a>
+<a href="archive/20260624_0505.html">20260624_0505</a>
+<a href="archive/20260623_0535.html">20260623_0535</a>
+<a href="archive/20260622_0444.html">20260622_0444</a>
+<a href="archive/20260621_0422.html">20260621_0422</a>
+<a href="archive/20260620_0442.html">20260620_0442</a>
+<a href="archive/20260619_0529.html">20260619_0529</a>
+<a href="archive/20260618_0517.html">20260618_0517</a>
+<a href="archive/20260617_0546.html">20260617_0546</a>
+<a href="archive/20260616_0549.html">20260616_0549</a>
+<a href="archive/20260615_0426.html">20260615_0426</a>
+<a href="archive/20260614_0424.html">20260614_0424</a>
+<a href="archive/20260613_0507.html">20260613_0507</a>
+<a href="archive/20260612_0530.html">20260612_0530</a>
+<a href="archive/20260611_0531.html">20260611_0531</a>
+<a href="archive/20260610_0508.html">20260610_0508</a>
+<a href="archive/20260609_0517.html">20260609_0517</a>
+<a href="archive/20260608_0423.html">20260608_0423</a>
+<a href="archive/20260607_0421.html">20260607_0421</a>
+<a href="archive/20260606_0500.html">20260606_0500</a>
+<a href="archive/20260604_0602.html">20260604_0602</a>
+<a href="archive/20260603_0600.html">20260603_0600</a>
+<a href="archive/20260602_0619.html">20260602_0619</a>
+<a href="archive/20260601_0423.html">20260601_0423</a>
+<a href="archive/20260531_0419.html">20260531_0419</a>
+<a href="archive/20260530_0517.html">20260530_0517</a>
+<a href="archive/20260527_0458.html">20260527_0458</a>
+<a href="archive/20260526_0425.html">20260526_0425</a>
+<a href="archive/20260525_0415.html">20260525_0415</a>
+<a href="archive/20260524_0409.html">20260524_0409</a>
+<a href="archive/20260523_0445.html">20260523_0445</a>
+<a href="archive/20260522_0454.html">20260522_0454</a>
+<a href="archive/20260521_0515.html">20260521_0515</a>
+<a href="archive/20260520_0457.html">20260520_0457</a>
+<a href="archive/20260519_0452.html">20260519_0452</a>
+<a href="archive/20260518_0416.html">20260518_0416</a>
+<a href="archive/20260517_0420.html">20260517_0420</a>
+<a href="archive/20260515_0449.html">20260515_0449</a>
+<a href="archive/20260514_0517.html">20260514_0517</a>
+<a href="archive/20260513_0445.html">20260513_0445</a>
+<a href="archive/20260512_0450.html">20260512_0450</a>
+<a href="archive/20260511_1750.html">20260511_1750</a>
+<a href="archive/20260511_0418.html">20260511_0418</a>
+<a href="archive/20260510_0414.html">20260510_0414</a>
+<a href="archive/20260509_0426.html">20260509_0426</a>
+<a href="archive/20260508_0435.html">20260508_0435</a>
+<a href="archive/20260507_0454.html">20260507_0454</a>
+<a href="archive/20260506_0427.html">20260506_0427</a>
+<a href="archive/20260505_0436.html">20260505_0436</a>
+<a href="archive/20260504_0410.html">20260504_0410</a>
+<a href="archive/20260503_0414.html">20260503_0414</a>
+<a href="archive/20260502_0426.html">20260502_0426</a>
+<a href="archive/20260501_0429.html">20260501_0429</a>
+<a href="archive/20260430_0430.html">20260430_0430</a>
+<a href="archive/20260429_0437.html">20260429_0437</a>
+<a href="archive/20260428_0429.html">20260428_0429</a>
+<a href="archive/20260427_0405.html">20260427_0405</a>
+<a href="archive/20260426_0404.html">20260426_0404</a>
+<a href="archive/20260425_0410.html">20260425_0410</a>
+<a href="archive/20260424_0430.html">20260424_0430</a>
+<a href="archive/20260423_0426.html">20260423_0426</a>
+<a href="archive/20260422_0424.html">20260422_0424</a>
+<a href="archive/20260421_0418.html">20260421_0418</a>
+<a href="archive/20260420_0359.html">20260420_0359</a>
+<a href="archive/20260419_0358.html">20260419_0358</a>
+<a href="archive/20260418_0415.html">20260418_0415</a>
+<a href="archive/20260417_0421.html">20260417_0421</a>
+<a href="archive/20260416_0425.html">20260416_0425</a>
+<a href="archive/20260415_0426.html">20260415_0426</a>
+<a href="archive/20260414_0423.html">20260414_0423</a>
+<a href="archive/20260413_0352.html">20260413_0352</a>
+<a href="archive/20260412_0347.html">20260412_0347</a>
+<a href="archive/20260411_0356.html">20260411_0356</a>
+<a href="archive/20260410_0412.html">20260410_0412</a>
+<a href="archive/20260409_0411.html">20260409_0411</a>
+<a href="archive/20260407_0404.html">20260407_0404</a>
+<a href="archive/20260406_0347.html">20260406_0347</a>
+<a href="archive/20260405_0344.html">20260405_0344</a>
+<a href="archive/20260404_0350.html">20260404_0350</a>
+<a href="archive/20260403_0400.html">20260403_0400</a>
+<a href="archive/20260401_0408.html">20260401_0408</a>
+<a href="archive/20260331_0407.html">20260331_0407</a>
+<a href="archive/20260329_0347.html">20260329_0347</a>
+<a href="archive/20260328_0350.html">20260328_0350</a>
+<a href="archive/20260326_0357.html">20260326_0357</a>
+<a href="archive/20260325_0405.html">20260325_0405</a>
+<a href="archive/20260324_0400.html">20260324_0400</a>
+<a href="archive/20260323_0342.html">20260323_0342</a>
+<a href="archive/20260322_0340.html">20260322_0340</a>
+<a href="archive/20260321_0347.html">20260321_0347</a>
+<a href="archive/20260320_0356.html">20260320_0356</a>
+<a href="archive/20260319_0358.html">20260319_0358</a>
+<a href="archive/20260318_0405.html">20260318_0405</a>
+<a href="archive/20260317_0401.html">20260317_0401</a>
+<a href="archive/20260316_0343.html">20260316_0343</a>
+<a href="archive/20260315_0341.html">20260315_0341</a>
+<a href="archive/20260314_0344.html">20260314_0344</a>
+<a href="archive/20260313_0352.html">20260313_0352</a>
+<a href="archive/20260312_0352.html">20260312_0352</a>
+<a href="archive/20260311_0347.html">20260311_0347</a>
+<a href="archive/20260310_0350.html">20260310_0350</a>
+<a href="archive/20260309_0338.html">20260309_0338</a>
+<a href="archive/20260308_0337.html">20260308_0337</a>
+<a href="archive/20260307_0347.html">20260307_0347</a>
+<a href="archive/20260306_0402.html">20260306_0402</a>
+<a href="archive/20260305_0348.html">20260305_0348</a>
+<a href="archive/20260304_0348.html">20260304_0348</a>
+<a href="archive/20260303_0348.html">20260303_0348</a>
+<a href="archive/20260302_0336.html">20260302_0336</a>
+<a href="archive/20260301_0339.html">20260301_0339</a>
+<a href="archive/20260228_0348.html">20260228_0348</a>
+<a href="archive/20260227_0354.html">20260227_0354</a>
+<a href="archive/20260226_0402.html">20260226_0402</a>
+<a href="archive/20260225_0404.html">20260225_0404</a>
+<a href="archive/20260224_0406.html">20260224_0406</a>
+<a href="archive/20260223_0338.html">20260223_0338</a>
+<a href="archive/20260222_0339.html">20260222_0339</a>
+<a href="archive/20260221_0345.html">20260221_0345</a>
+<a href="archive/20260220_0348.html">20260220_0348</a>
+<a href="archive/20260219_0358.html">20260219_0358</a>
+<a href="archive/20260218_0358.html">20260218_0358</a>
+<a href="archive/20260217_0343.html">20260217_0343</a>
+<a href="archive/20260216_0339.html">20260216_0339</a>
+<a href="archive/20260215_0338.html">20260215_0338</a>
+<a href="archive/20260213_0401.html">20260213_0401</a>
+<a href="archive/20260212_0404.html">20260212_0404</a>
+<a href="archive/20260210_0409.html">20260210_0409</a>
+<a href="archive/20260208_0339.html">20260208_0339</a>
+<a href="archive/20260207_0349.html">20260207_0349</a>
+<a href="archive/20260206_0347.html">20260206_0347</a>
+<a href="archive/20260205_0346.html">20260205_0346</a>
+<a href="archive/20260204_0354.html">20260204_0354</a>
+<a href="archive/20260202_0337.html">20260202_0337</a>
+<a href="archive/20260201_0333.html">20260201_0333</a>
+<a href="archive/20260131_0345.html">20260131_0345</a>
+<a href="archive/20260130_0341.html">20260130_0341</a>
+<a href="archive/20260129_0344.html">20260129_0344</a>
+<a href="archive/20260128_0341.html">20260128_0341</a>
+<a href="archive/20260127_0338.html">20260127_0338</a>
+<a href="archive/20260126_0330.html">20260126_0330</a>
+<a href="archive/20260125_0329.html">20260125_0329</a>
+<a href="archive/20260124_0337.html">20260124_0337</a>
+<a href="archive/20260123_0337.html">20260123_0337</a>
+<a href="archive/20260122_0343.html">20260122_0343</a>
+<a href="archive/20260121_0424.html">20260121_0424</a>
+<a href="archive/20260119_0329.html">20260119_0329</a>
+<a href="archive/20260118_0327.html">20260118_0327</a>
+<a href="archive/20260117_0332.html">20260117_0332</a>
+<a href="archive/20260116_0339.html">20260116_0339</a>
+<a href="archive/20260115_0334.html">20260115_0334</a>
+<a href="archive/20260114_0333.html">20260114_0333</a>
+<a href="archive/20260113_0334.html">20260113_0334</a>
+<a href="archive/20260112_0331.html">20260112_0331</a>
+<a href="archive/20260111_0329.html">20260111_0329</a>
+<a href="archive/20260110_0333.html">20260110_0333</a>
+<a href="archive/20260109_0334.html">20260109_0334</a>
+<a href="archive/20260108_0335.html">20260108_0335</a>
+<a href="archive/20260107_0330.html">20260107_0330</a>
+<a href="archive/20260106_0336.html">20260106_0336</a>
+<a href="archive/20260105_0328.html">20260105_0328</a>
+<a href="archive/20260104_0328.html">20260104_0328</a>
+<a href="archive/20260103_0325.html">20260103_0325</a>
+<a href="archive/20260102_0339.html">20260102_0339</a>
+<a href="archive/20260101_0329.html">20260101_0329</a>
+<a href="archive/20251231_0333.html">20251231_0333</a>
+<a href="archive/20251230_0332.html">20251230_0332</a>
+<a href="archive/20251229_0329.html">20251229_0329</a>
+<a href="archive/20251228_0332.html">20251228_0332</a>
+<a href="archive/20251227_0329.html">20251227_0329</a>
+<a href="archive/20251226_0330.html">20251226_0330</a>
+<a href="archive/20251225_0329.html">20251225_0329</a>
+<a href="archive/20251224_0331.html">20251224_0331</a>
+<a href="archive/20251223_0332.html">20251223_0332</a>
+<a href="archive/20251222_0328.html">20251222_0328</a>
+<a href="archive/20251221_0329.html">20251221_0329</a>
+<a href="archive/20251220_0330.html">20251220_0330</a>
+<a href="archive/20251219_0330.html">20251219_0330</a>
+<a href="archive/20251218_0345.html">20251218_0345</a>
+<a href="archive/20251217_0332.html">20251217_0332</a>
+<a href="archive/20251216_0333.html">20251216_0333</a>
+<a href="archive/20251215_0333.html">20251215_0333</a>
+<a href="archive/20251214_0327.html">20251214_0327</a>
+<a href="archive/20251212_0333.html">20251212_0333</a>
+<a href="archive/20251211_0331.html">20251211_0331</a>
+<a href="archive/20251210_0332.html">20251210_0332</a>
+<a href="archive/20251209_0331.html">20251209_0331</a>
+<a href="archive/20251208_0328.html">20251208_0328</a>
+<a href="archive/20251207_0327.html">20251207_0327</a>
+<a href="archive/20251206_0330.html">20251206_0330</a>
+<a href="archive/20251205_0331.html">20251205_0331</a>
+<a href="archive/20251204_0331.html">20251204_0331</a>
+<a href="archive/20251203_0333.html">20251203_0333</a>
+<a href="archive/20251202_0335.html">20251202_0335</a>
+<a href="archive/20251201_0328.html">20251201_0328</a>
+<a href="archive/20251130_0327.html">20251130_0327</a>
+<a href="archive/20251129_0328.html">20251129_0328</a>
+<a href="archive/20251128_0327.html">20251128_0327</a>
+<a href="archive/20251127_0327.html">20251127_0327</a>
+<a href="archive/20251126_0329.html">20251126_0329</a>
+<a href="archive/20251125_0327.html">20251125_0327</a>
+<a href="archive/20251124_0327.html">20251124_0327</a>
+<a href="archive/20251123_0326.html">20251123_0326</a>
+<a href="archive/20251122_0328.html">20251122_0328</a>
+<a href="archive/20251121_0328.html">20251121_0328</a>
+<a href="archive/20251120_0329.html">20251120_0329</a>
+<a href="archive/20251119_0328.html">20251119_0328</a>
+<a href="archive/20251118_0328.html">20251118_0328</a>
+<a href="archive/20251117_0326.html">20251117_0326</a>
+<a href="archive/20251116_0325.html">20251116_0325</a>
+<a href="archive/20251115_0327.html">20251115_0327</a>
+<a href="archive/20251114_0328.html">20251114_0328</a>
+<a href="archive/20251113_0330.html">20251113_0330</a>
+<a href="archive/20251112_0329.html">20251112_0329</a>
+<a href="archive/20251111_0328.html">20251111_0328</a>
+<a href="archive/20251110_0325.html">20251110_0325</a>
+<a href="archive/20251109_0326.html">20251109_0326</a>
+<a href="archive/20251108_0328.html">20251108_0328</a>
+<a href="archive/20251107_0328.html">20251107_0328</a>
+<a href="archive/20251106_0329.html">20251106_0329</a>
+<a href="archive/20251105_0326.html">20251105_0326</a>
+<a href="archive/20251104_0327.html">20251104_0327</a>
+<a href="archive/20251103_0324.html">20251103_0324</a>
+<a href="archive/20251102_0326.html">20251102_0326</a>
+<a href="archive/20251101_0324.html">20251101_0324</a>
+<a href="archive/20251031_0328.html">20251031_0328</a>
+<a href="archive/20251030_0330.html">20251030_0330</a>
+<a href="archive/20251029_0329.html">20251029_0329</a>
+<a href="archive/20251028_0329.html">20251028_0329</a>
+<a href="archive/20251027_0322.html">20251027_0322</a>
+<a href="archive/20251026_0327.html">20251026_0327</a>
+<a href="archive/20251025_0331.html">20251025_0331</a>
+<a href="archive/20251024_0329.html">20251024_0329</a>
+<a href="archive/20251023_0329.html">20251023_0329</a>
+<a href="archive/20251022_0330.html">20251022_0330</a>
+<a href="archive/20251021_0331.html">20251021_0331</a>
+<a href="archive/20251020_0328.html">20251020_0328</a>
+<a href="archive/20251019_0321.html">20251019_0321</a>
+<a href="archive/20251018_0327.html">20251018_0327</a>
+<a href="archive/20251017_0320.html">20251017_0320</a>
+<a href="archive/20251016_0328.html">20251016_0328</a>
+<a href="archive/20251015_0328.html">20251015_0328</a>
+<a href="archive/20251014_0323.html">20251014_0323</a>
+<a href="archive/20251011_0328.html">20251011_0328</a>
+<a href="archive/20251010_0330.html">20251010_0330</a>
+<a href="archive/20251009_0321.html">20251009_0321</a>
+<a href="archive/20251008_0343.html">20251008_0343</a>
+<a href="archive/20251007_0353.html">20251007_0353</a>
+<a href="archive/20251006_0325.html">20251006_0325</a>
+<a href="archive/20251005_0350.html">20251005_0350</a>
+<a href="archive/20251004_0352.html">20251004_0352</a>
+<a href="archive/20251003_0352.html">20251003_0352</a>
+<a href="archive/20251002_0356.html">20251002_0356</a>
+<a href="archive/20251001_0321.html">20251001_0321</a>
+<a href="archive/20250925_0335.html">20250925_0335</a>
+<a href="archive/20250924_0350.html">20250924_0350</a>
+<a href="archive/20250923_0348.html">20250923_0348</a>
+<a href="archive/20250922_0346.html">20250922_0346</a>
+<a href="archive/20250921_0345.html">20250921_0345</a>
+<a href="archive/20250920_0342.html">20250920_0342</a>
+<a href="archive/20250919_0346.html">20250919_0346</a>
+<a href="archive/20250918_0342.html">20250918_0342</a>
+<a href="archive/20250917_0336.html">20250917_0336</a>
+<a href="archive/20250916_0333.html">20250916_0333</a>
+<a href="archive/20250915_0333.html">20250915_0333</a>
+<a href="archive/20250914_0328.html">20250914_0328</a>
+<a href="archive/20250913_0322.html">20250913_0322</a>
+<a href="archive/20250912_0335.html">20250912_0335</a>
+<a href="archive/20250911_0337.html">20250911_0337</a>
+<a href="archive/20250910_0338.html">20250910_0338</a>
+<a href="archive/20250909_0341.html">20250909_0341</a>
+<a href="archive/20250908_0342.html">20250908_0342</a>
+<a href="archive/20250907_0333.html">20250907_0333</a>
+<a href="archive/20250906_0350.html">20250906_0350</a>
+<a href="archive/20250905_0319.html">20250905_0319</a>
+<a href="archive/20250904_0323.html">20250904_0323</a>
+<a href="archive/20250903_0355.html">20250903_0355</a>
+<a href="archive/20250902_0325.html">20250902_0325</a>
+<a href="archive/20250901_0355.html">20250901_0355</a>
+<a href="archive/20250831_0355.html">20250831_0355</a>
+<a href="archive/20250830_0356.html">20250830_0356</a>
+<a href="archive/20250829_0355.html">20250829_0355</a>
+<a href="archive/20250828_0333.html">20250828_0333</a>
+<a href="archive/20250827_1654.html">20250827_1654</a>
+<a href="archive/20250827_1602.html">20250827_1602</a>
+<a href="archive/20250827_1557.html">20250827_1557</a>
+<a href="archive/20250827_0320.html">20250827_0320</a>
+<a href="archive/20250826_0320.html">20250826_0320</a>
+<a href="archive/20250825_1752.html">20250825_1752</a>
+<a href="archive/20250825_1709.html">20250825_1709</a>
+<a href="archive/20250825_1652.html">20250825_1652</a>
+<a href="archive/20250825_1647.html">20250825_1647</a>
+<a href="archive/20250825_1645.html">20250825_1645</a>
+<a href="archive/20250825_1631.html">20250825_1631</a>
+<a href="archive/20250825_1606.html">20250825_1606</a>
+<a href="archive/20250825_1559.html">20250825_1559</a>
+<a href="archive/20250825_1558.html">20250825_1558</a>
+<a href="archive/20250825_1556.html">20250825_1556</a>
+<a href="archive/20250825_1531.html">20250825_1531</a>
+<a href="archive/20250825_1525.html">20250825_1525</a>
+<a href="archive/20250825_1516.html">20250825_1516</a>
+<a href="archive/20250825_1450.html">20250825_1450</a>
+<a href="archive/20250825_1444.html">20250825_1444</a>
+<a href="archive/20250825_1438.html">20250825_1438</a>
+<a href="archive/20250825_1414.html">20250825_1414</a>
+<a href="archive/20250825_1413.html">20250825_1413</a>
+<a href="archive/20250825_1410.html">20250825_1410</a>
+<a href="archive/20250825_1408.html">20250825_1408</a>
+<a href="archive/20250825_1405.html">20250825_1405</a>
+<a href="archive/20250825_1401.html">20250825_1401</a>
+<a href="archive/20250825_1355.html">20250825_1355</a>
+<a href="archive/20250825_1347.html">20250825_1347</a>
+<a href="archive/20250825_1345.html">20250825_1345</a>
+<a href="archive/20250825_1344.html">20250825_1344</a>
+<a href="archive/20250825_1343.html">20250825_1343</a>
+<a href="archive/20250825_1340.html">20250825_1340</a>
+<a href="archive/20250825_1339.html">20250825_1339</a>
+<a href="archive/20250825_1333.html">20250825_1333</a>
+<a href="archive/20250825_1323.html">20250825_1323</a>
+<a href="archive/20250825_1317.html">20250825_1317</a>
+<a href="archive/20250825_1243.html">20250825_1243</a>
+<a href="archive/20250824_0342.html">20250824_0342</a>
+<a href="archive/20250823_0343.html">20250823_0343</a>
+<a href="archive/20250823_0142.html">20250823_0142</a>
+<a href="archive/20250822_2331.html">20250822_2331</a>
+<a href="archive/20250822_2308.html">20250822_2308</a>
+<a href="archive/20250822_2258.html">20250822_2258</a>
+<a href="archive/20250822_2241.html">20250822_2241</a>
+<a href="archive/20250822_2228.html">20250822_2228</a>
+<a href="archive/20250822_2206.html">20250822_2206</a>
+<a href="archive/20250822_2147.html">20250822_2147</a>
+<a href="archive/20250822_2111.html">20250822_2111</a>
+<a href="archive/20250822_1259.html">20250822_1259</a>
+<a href="archive/20250822_1233.html">20250822_1233</a>
+<a href="archive/20250822_1229.html">20250822_1229</a>
+<a href="archive/20250822_1223.html">20250822_1223</a>
+<a href="archive/20250822_1210.html">20250822_1210</a>
+<a href="archive/20250822_1201.html">20250822_1201</a>
+<a href="archive/20250822_1111.html">20250822_1111</a>
+<a href="archive/20250822_1058.html">20250822_1058</a>
+<a href="archive/20250822_1052.html">20250822_1052</a>
+<a href="archive/20250822_1045.html">20250822_1045</a>
+<a href="archive/20250822_0657.html">20250822_0657</a>
+<a href="archive/20250822_0553.html">20250822_0553</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>
