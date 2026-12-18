@@ -112,13 +112,13 @@ figures:
 
 ## 模型接入
 
-保留千问平台 / 百炼兼容入口，实际模型使用 **DeepSeek 1017**：
+保留千问平台 / 百炼兼容入口，实际模型使用 **DeepSeek 1214**：
 
 ```yaml
 llm:
   provider: "dashscope"
   base_url: "https://maas.qianwenaiapi.com/compatible-mode/v1"
-  model: "deepseek-v4.1-flash-1017"
+  model: "deepseek-v4.1-flash-1214"
   api_key_env: "DASHSCOPE_API_KEY"
   fail_on_error: true
 ```

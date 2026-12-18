@@ -108,6 +108,7 @@ def run(config_path, categories, keywords, exclude_keywords, logic, max_results,
         fulltext_cfg = raw_cfg.get("fulltext") or {}
         figure_cfg = raw_cfg.get("figures") or {}
         continue_fulltext_errors = bool(fulltext_cfg.get("continue_on_error", True))
+        mark_unreadable_seen = bool(fulltext_cfg.get("mark_unreadable_seen", True))
         extra_candidates = max(0, int(fulltext_cfg.get("max_extra_candidates", 5))) if use_fulltext and continue_fulltext_errors else 0
         _BILINGUAL_SUMMARY_CACHE.clear()  # 缓存仅在一次运行内共享，不跨日缓存失败
         strict_llm = bool(llm_cfg.get("fail_on_error", False))
@@ -219,6 +220,7 @@ def run(config_path, categories, keywords, exclude_keywords, logic, max_results,
                 click.secho(f"[Scrape] 补链失败 {(it.get('id') or '')[:18]}...: {e}", fg="yellow")
 
         # 3) 逐篇读取完整 PDF，不以首页/摘要代替全文。
+        permanent_skipped = []
         if use_fulltext:
             from .fulltext import FullTextError, load_paper_fulltext
             ready, failures = [], []
@@ -231,8 +233,18 @@ def run(config_path, categories, keywords, exclude_keywords, logic, max_results,
                 except FullTextError as exc:
                     if not continue_fulltext_errors:
                         raise
-                    failures.append({"id": it.get("id"), "title": it.get("title"), "error": str(exc)})
-                    click.secho(f"[FullText] Skipped {it.get('id')}: {exc}; remains unread", fg="yellow")
+                    is_permanent = bool(getattr(exc, "permanent", False)) and mark_unreadable_seen
+                    failures.append({
+                        "id": it.get("id"),
+                        "title": it.get("title"),
+                        "error": str(exc),
+                        "permanent": is_permanent,
+                    })
+                    if is_permanent:
+                        permanent_skipped.append(it)
+                        click.secho(f"[FullText] Skipped {it.get('id')}: {exc}; will mark seen", fg="yellow")
+                    else:
+                        click.secho(f"[FullText] Skipped {it.get('id')}: {exc}; remains unread", fg="yellow")
                     continue
                 augment_item_links(it, html=False, pdf_if_missing=False)
                 info = it["fulltext_source"]
@@ -254,8 +266,15 @@ def run(config_path, categories, keywords, exclude_keywords, logic, max_results,
                 failure_path.write_text(json.dumps(failures, ensure_ascii=False, indent=2), encoding="utf-8")
                 if failures:
                     click.echo(f"[FullText] Saved skipped-paper diagnostics: {failure_path}")
+            transient_failures = [f for f in failures if not f.get("permanent")]
             if items and not ready:
-                raise FullTextError(f"No readable full text among {len(items)} candidate(s); dedup state was not advanced")
+                if transient_failures:
+                    raise FullTextError(f"No readable full text among {len(items)} candidate(s); dedup state was not advanced")
+                click.secho(
+                    f"[FullText] All {len(items)} candidate(s) had permanent PDF errors; "
+                    "skipping without failing run",
+                    fg="yellow",
+                )
             items = ready
             if items:
                 click.echo(f"[FullText] Ready: {len(items)}/{cfg.max_results} paper(s); skipped {len(failures)}")
@@ -379,8 +398,9 @@ def run(config_path, categories, keywords, exclude_keywords, logic, max_results,
             click.echo("[Email] No new papers; skipped empty email")
 
         # 8) Advance state only after every enabled destination succeeded.
-        if unique_only and state_path and items and not no_state_update:
-            save_seen(state_path, seen_ids | {paper_key(it["id"]) for it in items})
+        if unique_only and state_path and (items or permanent_skipped) and not no_state_update:
+            seen_update = {paper_key(it["id"]) for it in items} | {paper_key(it["id"]) for it in permanent_skipped}
+            save_seen(state_path, seen_ids | seen_update)
             click.echo(f"[Freshness] Updated dedup state -> {state_path}")
 
         if verbose:

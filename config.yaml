@@ -68,7 +68,8 @@ fulltext:
   max_bytes: 134217728  # 128 MiB；流式写临时文件，完整解析后删除
   max_pages: 150
   max_chars: 200000    # 超限明确失败，不静默截断正文
-  continue_on_error: true   # 单篇失败保留未读，继续处理后续候选
+  continue_on_error: true   # 单篇失败继续处理后续候选（临时网络错误保留未读）
+  mark_unreadable_seen: true  # 对扫描版/加密/超页数/超字数等固定不可读 PDF 自动记入已读，避免次日重复失败
   max_extra_candidates: 5   # 最多额外尝试 5 篇，尽量补足 max_results
 
 figures:
@@ -96,7 +97,7 @@ llm:
   base_url: "https://maas.qianwenaiapi.com/compatible-mode/v1"
   # 也可改为 https://<WorkspaceId>.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
   # 国际站使用与 API Key 地域一致的 endpoint；不要使用千问聊天网页地址。
-  model: "deepseek-v4.1-flash-1017"
+  model: "deepseek-v4.1-flash-1214"
   api_key_env: "DASHSCOPE_API_KEY"
   fail_on_error: true      # 摘要/翻译失败时不将论文标记已读，可在修复后重跑
 

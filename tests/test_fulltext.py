@@ -48,20 +48,24 @@ class FullTextTests(unittest.TestCase):
         self.assertEqual((pages, text_pages), (3, 3))
 
     def test_excessive_length_is_rejected_instead_of_truncated(self):
-        with self.assertRaisesRegex(FullTextError, "instead of truncating"):
+        with self.assertRaisesRegex(FullTextError, "instead of truncating") as ctx:
             extract_pdf_text(make_pdf(), max_chars=100)
+        self.assertTrue(ctx.exception.permanent)
 
     def test_page_limit_is_rejected_instead_of_reading_first_pages(self):
-        with self.assertRaisesRegex(FullTextError, "no pages were truncated"):
+        with self.assertRaisesRegex(FullTextError, "no pages were truncated") as ctx:
             extract_pdf_text(make_pdf(), max_pages=2)
+        self.assertTrue(ctx.exception.permanent)
 
     def test_scanned_or_blank_pdf_is_not_an_abstract_fallback(self):
-        with self.assertRaisesRegex(FullTextError, "too little extractable text"):
+        with self.assertRaisesRegex(FullTextError, "too little extractable text") as ctx:
             extract_pdf_text(make_pdf(blank=True))
+        self.assertTrue(ctx.exception.permanent)
 
     def test_html_error_response_is_rejected(self):
-        with self.assertRaisesRegex(FullTextError, "not a PDF"):
+        with self.assertRaisesRegex(FullTextError, "not a PDF") as ctx:
             extract_pdf_text(b"<html>rate limited</html>")
+        self.assertFalse(ctx.exception.permanent)
 
     @patch("arxiv_tracker.fulltext._wait_for_arxiv")
     @patch("arxiv_tracker.fulltext.requests.get")
@@ -126,3 +130,10 @@ class FullTextTests(unittest.TestCase):
         with self.assertRaises(FullTextError):
             load_paper_fulltext({"id": "https://example.com/paper.pdf"})
         get.assert_not_called()
+
+    @patch("arxiv_tracker.fulltext._wait_for_arxiv")
+    @patch("arxiv_tracker.fulltext.requests.get", side_effect=OSError("timed out"))
+    def test_network_error_is_marked_transient(self, get, wait):
+        with self.assertRaisesRegex(FullTextError, "timed out") as ctx:
+            load_paper_fulltext({"id": "2612.22630v1"})
+        self.assertFalse(ctx.exception.permanent)

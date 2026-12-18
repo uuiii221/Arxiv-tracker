@@ -42,9 +42,10 @@ class LlmRequestTests(unittest.TestCase):
         result = call_llm_bilingual_summary(
             {"title": "Paper", "summary": "Abstract"},
             base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
-            model="deepseek-v4.1-flash-1017", api_key="test-only", lang="zh",
+            model="deepseek-v4.1-flash-1214", api_key="test-only", lang="zh",
         )
         self.assertEqual(result, {"digest_zh": "中文要点"})
+        self.assertIs(post.call_args.kwargs["json"].get("enable_thinking"), False)
         prompt = post.call_args.kwargs["json"]["messages"][1]["content"]
         self.assertIn("Simplified Chinese", prompt)
         self.assertNotIn("digest_en", prompt)

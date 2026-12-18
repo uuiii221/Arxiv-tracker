@@ -14,7 +14,9 @@ logger = logging.getLogger(__name__)
 
 
 class FullTextError(RuntimeError):
-    pass
+    def __init__(self, message, *, permanent=False):
+        super().__init__(message)
+        self.permanent = bool(permanent)
 
 
 def _pdf_url(item):
@@ -35,10 +37,13 @@ def extract_pdf_text(data, *, max_pages=150, max_chars=200000):
     try:
         reader = PdfReader(source)
         if reader.is_encrypted and not reader.decrypt(""):
-            raise FullTextError("Cannot read encrypted PDF")
+            raise FullTextError("Cannot read encrypted PDF", permanent=True)
         page_count = len(reader.pages)
         if not 1 <= page_count <= max_pages:
-            raise FullTextError(f"PDF has {page_count} pages; limit is {max_pages}; no pages were truncated")
+            raise FullTextError(
+                f"PDF has {page_count} pages; limit is {max_pages}; no pages were truncated",
+                permanent=True,
+            )
         pages, text_pages = [], 0
         for index, page in enumerate(reader.pages, 1):
             text = (page.extract_text(extraction_mode="layout") or "").strip()
@@ -46,14 +51,20 @@ def extract_pdf_text(data, *, max_pages=150, max_chars=200000):
             pages.append(f"[Page {index}]\n{text or '[No extractable text on this page]'}")
         text = "\n\n".join(pages)
         if sum(len(value) for value in pages) < 1500 or text_pages < max(1, page_count * 0.75):
-            raise FullTextError("PDF has too little extractable text; cannot produce a full-paper report")
+            raise FullTextError(
+                "PDF has too little extractable text; cannot produce a full-paper report",
+                permanent=True,
+            )
         if len(text) > max_chars:
-            raise FullTextError(f"Full text exceeds {max_chars} characters; increase the limit instead of truncating")
+            raise FullTextError(
+                f"Full text exceeds {max_chars} characters; increase the limit instead of truncating",
+                permanent=True,
+            )
         return text, page_count, text_pages
     except FullTextError:
         raise
     except Exception as exc:
-        raise FullTextError(f"PDF parsing failed: {exc}") from exc
+        raise FullTextError(f"PDF parsing failed: {exc}", permanent=True) from exc
 
 
 def load_paper_fulltext(item, config=None, *, figure_config=None, figure_dir=None):
@@ -72,13 +83,15 @@ def load_paper_fulltext(item, config=None, *, figure_config=None, figure_dir=Non
                 if size and int(size) > limit:
                     raise FullTextError(
                         f"Full PDF is {int(size) / 1048576:.1f} MiB; download limit is "
-                        f"{limit / 1048576:.1f} MiB ({limit} bytes). Increase fulltext.max_bytes."
+                        f"{limit / 1048576:.1f} MiB ({limit} bytes). Increase fulltext.max_bytes.",
+                        permanent=True,
                     )
                 for chunk in response.iter_content(chunk_size=64 * 1024):
                     received += len(chunk)
                     if received > limit:
                         raise FullTextError(
-                            f"Full PDF exceeds download limit ({limit} bytes). Increase fulltext.max_bytes."
+                            f"Full PDF exceeds download limit ({limit} bytes). Increase fulltext.max_bytes.",
+                            permanent=True,
                         )
                     pdf.write(chunk)
                     digest.update(chunk)

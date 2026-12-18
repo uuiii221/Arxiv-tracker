@@ -97,13 +97,13 @@ The language model receives text and figure captions, not image pixels. Automati
 
 ## Model
 
-The API entry point remains the Qwen platform / Model Studio compatible endpoint, while the actual model is **DeepSeek 1017**:
+The API entry point remains the Qwen platform / Model Studio compatible endpoint, while the actual model is **DeepSeek 1214**:
 
 ```yaml
 llm:
   provider: "dashscope"
   base_url: "https://maas.qianwenaiapi.com/compatible-mode/v1"
-  model: "deepseek-v4.1-flash-1017"
+  model: "deepseek-v4.1-flash-1214"
   api_key_env: "DASHSCOPE_API_KEY"
   fail_on_error: true
 ```

@@ -312,6 +312,69 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.collect.call_args.args[1].max_results, 5)
         self.assertFalse(self.state.exists())
 
+    @patch("arxiv_tracker.delivery.send_digest_email")
+    @patch(
+        "arxiv_tracker.fulltext.load_paper_fulltext",
+        side_effect=FullTextError("PDF has too little extractable text; cannot produce a full-paper report", permanent=True),
+    )
+    def test_permanent_unreadable_only_batch_marks_seen_without_failing_or_mailing(self, load, send):
+        self.config["summary"].update({"mode": "llm", "source": "fulltext"})
+        self.config["llm"] = {"api_key": "test-only", "fail_on_error": True}
+        self.config["email"]["enabled"] = True
+        self.collect.return_value = [dict(self.item, id="http://arxiv.org/abs/2612.22630v1")]
+        preview = self.invoke("--no-email", "--no-state-update")
+        self.assertEqual(preview.exit_code, 0, preview.output)
+        self.assertFalse(self.state.exists())
+        result = self.invoke()
+        self.assertEqual(result.exit_code, 0, result.output)
+        send.assert_not_called()
+        self.assertEqual(load_seen(self.state), {"2612.22630"})
+        failures = json.loads((self.root / "outputs" / "fulltext_failures.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(failures), 1)
+        self.assertTrue(failures[0]["permanent"])
+
+    @patch("arxiv_tracker.fulltext.load_paper_fulltext")
+    @patch("arxiv_tracker.summarizer.call_llm_full_paper_summary", return_value=report())
+    def test_mixed_permanent_and_transient_failures_marks_only_permanent_and_readable_seen(self, summary, load):
+        self.config["summary"].update({"mode": "llm", "source": "fulltext"})
+        self.config["llm"] = {"api_key": "test-only", "fail_on_error": True}
+        permanent_bad = dict(self.item, id="2612.22630v1")
+        transient_bad = dict(self.item, id="2612.22631v1")
+        readable = dict(self.item, id="2612.22632v1")
+        self.collect.return_value = [permanent_bad, transient_bad, readable]
+        full = ("[Page 1] Introduction\n[Page 2] Method\n[Page 3] Results",
+                {"url": "https://arxiv.org/pdf/2612.22632v1", "pages": 3, "text_pages": 3})
+        load.side_effect = [
+            FullTextError("PDF has too little extractable text", permanent=True),
+            FullTextError("HTTP 429 rate limited", permanent=False),
+            full,
+        ]
+        result = self.invoke()
+        self.assertEqual(result.exit_code, 0, result.output)
+        self.assertEqual(load_seen(self.state), {"2612.22630", "2612.22632"})
+        failures = json.loads((self.root / "outputs" / "fulltext_failures.json").read_text(encoding="utf-8"))
+        self.assertEqual([(f["id"], f["permanent"]) for f in failures], [
+            ("2612.22630v1", True),
+            ("2612.22631v1", False),
+        ])
+
+    @patch("arxiv_tracker.fulltext.load_paper_fulltext")
+    def test_permanent_and_transient_with_no_readable_still_fails_and_preserves_state(self, load):
+        self.config["summary"].update({"mode": "llm", "source": "fulltext"})
+        self.config["llm"] = {"api_key": "test-only", "fail_on_error": True}
+        self.collect.return_value = [
+            dict(self.item, id="2612.22630v1"),
+            dict(self.item, id="2612.22631v1"),
+        ]
+        load.side_effect = [
+            FullTextError("PDF has too little extractable text", permanent=True),
+            FullTextError("HTTP 429 rate limited", permanent=False),
+        ]
+        result = self.invoke()
+        self.assertNotEqual(result.exit_code, 0)
+        self.assertIn("No readable full text", result.output)
+        self.assertFalse(self.state.exists())
+
 
 class DeliveryTests(unittest.TestCase):
     @patch.dict(os.environ, {"EMAIL_TO": "A@example.com;a@example.com", "EMAIL_SENDER": "sender@example.com", "SMTP_PASS": "test-only"})
