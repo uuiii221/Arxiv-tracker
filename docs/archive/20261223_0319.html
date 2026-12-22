@@ -1,0 +1,701 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文速递</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#2563eb;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#2563eb;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+.math-display{margin:10px 0;padding:8px 12px;overflow-x:auto;text-align:center}
+.reading-notes .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>arXiv 论文速递</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-23 03:19</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261223_0319</div>
+    <div class="row"><div class="card">
+<div class="title">MSS-Trans-Net: Multitask semi-supervised learning with transformer-based network for breast cancer diagnosis in ultrasound scans</div>
+<div class="meta-line">Authors: Mehreen Kanwal, Yunsik Son</div>
+<div class="meta-line">First: 2026-12-20T08:59:51+00:00 · Latest: 2026-12-20T08:59:51+00:00</div>
+<div class="meta-line">Comments: 38 pages, 7 figures, 6 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.33036v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.33036v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://github.com/kanwaal/MSS-TransNet">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Breast ultrasound lesion analysis is complicated by speckle, low contrast, and variable lesion morphology, and most deep learning methods treat lesion segmentation and diagnostic classification as separate problems. We propose MSS-Trans-Net, a segmentation-prioritized multitask framework that couples label-free appearance learning with lesion-level and image-level supervision. A shared hybrid CNN-transformer encoder feeds four branches: masked-image reconstruction, lesion segmentation, diagnostic classification, and auxiliary relative-area regression. Self-supervised learning (SSL) first adapts ImageNet-initialized features by reconstructing masked patches of training images with annotations withheld, including normal images. Semi-supervised multitask learning (SML) then optimizes all four branches jointly, with segmentation as the primary objective and reconstruction retained as an auxiliary signal. The framework is compared with 15 locally trained segmentation baselines and an adapted SSMT-Net on the Breast Ultrasound Images (BUSI) dataset under five-fold evaluation with shared test partitions, supported by component ablation and an unmasked-reconstruction control. Cross-dataset behavior is examined on a patient-disjoint BUS-BRA test set under direct transfer, limited-target fine-tuning, and full target training. MSS-Trans-Net achieves the highest mean overlap among the compared methods on BUSI and under full BUS-BRA training, reaching 86.42% and 92.59% Dice similarity coefficient, respectively, alongside 97.44% three-class accuracy on BUSI. Each ablation step improves segmentation, masked reconstruction outperforms its unmasked control, and BUSI-trained models achieve the strongest overlap without target training. These results suggest that coordinating appearance, extent, and diagnostic learning can improve breast ultrasound lesion delineation and cross-dataset generalization.</div></details>
+<details class="detail"><summary>中文标题/摘要</summary>
+<div class="mono"><b>标题：</b>MSS-Trans-Net：基于Transformer网络的多任务半监督学习用于超声扫描中的乳腺癌诊断</div>
+<div class="mono" style="margin-top:8px">乳腺超声病灶分析受斑点噪声、低对比度和病灶形态多变的影响，且多数深度学习方法将病灶分割与诊断分类视为独立问题。我们提出MSS-Trans-Net，一种以分割为先的多任务框架，将无标签外观学习与病灶级和图像级监督相结合。共享的混合CNN-Transformer编码器馈入四个分支：掩码图像重建、病灶分割、诊断分类和辅助相对面积回归。自监督学习（SSL）首先通过重建训练图像的掩码图像块（不提供标注，包括正常图像）来适配ImageNet初始化的特征。随后，半监督多任务学习（SML）联合优化全部四个分支，以分割为主要目标并保留重建作为辅助信号。该框架在乳腺超声图像（BUSI）数据集上与15个本地训练的分割基线及一个适配的SSMT-Net进行比较，采用共享测试划分的五折评估，并辅以组件消融和未掩码重建对照。跨数据集行为在患者不重叠的BUS-BRA测试集上通过直接迁移、有限目标微调和完整目标训练进行考察。MSS-Trans-Net在BUSI上及完整BUS-BRA训练下均取得所比较方法中最高的平均重叠度，Dice相似系数分别达到86.42%和92.59%，同时在BUSI上取得97.44%的三分类准确率。每个消融步骤均改善分割，掩码重建优于其未掩码对照，且BUSI训练的模型在无目标训练时取得最强重叠度。这些结果表明，协调外观、范围和诊断学习可改善乳腺超声病灶勾画与跨数据集泛化。</div>
+</details>
+<details class="detail"><summary>总结</summary>
+<div class="mono" style="margin-top:8px">MSS-Trans-Net 在共享 ResNet-50+ViT-B/16 编码器上串联两阶段训练：先在 BUSI 各折训练集内做约30%掩码重建自监督，再以分割为主（权重0.90）联合优化重建、分类与相对面积回归。BUSI 五折（647张含病灶图像）DSC 86.42%、三分类准确率97.44%；消融显示掩码优于非掩码（84.07 vs 83.62），各组件逐步增益。BUS-BRA 零样本 DSC 78.00%，全目标训练92.59%。作者承认 BUSI 无法验证患者级划分、无重复种子显著性检验、面积头输出未评估。</div>
+</details>
+<details class="detail" open><summary>论文解读</summary>
+<div class="meta-line">来源：PDF 全文，共 38 页；38 页可提取文字</div>
+<p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
+<div class="reading-notes"><h1>MSS-Trans-Net 阅读笔记</h1>
+<h2>1. 问题与动机</h2>
+<p>乳腺超声存在斑点噪声、低对比度、形态多变、小病灶与多病灶等问题 [p. 2]。作者指出，多数深度学习方法把病灶分割与诊断分类当作独立问题，全监督训练信号由标注端点定义，缺少与标签无关的图像外观学习目标；半监督方法（伪标签、教师-学生一致性）的无标注目标集中在预测掩码或预测一致性上，不要求重建图像外观，且分割导向的公式通常不联合学习诊断类别与病灶范围 [p. 3]。最接近的先例 SSMT-Net 用于甲状腺超声：完整图像（非掩码）重建预训练、额外无标注数据、监督结节/腺体分割与相对大小估计，但没有诊断分类，腺体监督是甲状腺特有的 [p. 3, p. 6]。因此作者要检验：混合 CNN–transformer 编码、分割优先训练中保留掩码重建、诊断分类与掩码导出的相对面积监督，能否共同改善乳腺病灶勾画与跨数据集迁移 [p. 7]。</p>
+<h2>2. 方法</h2>
+<p><strong>总体流程（图2，[p. 5]）</strong>：共享 CNN–transformer 编码器接四个分支——掩码重建、病灶分割、诊断分类、相对面积回归。训练分两阶段：SSL 阶段仅用优化训练图像（含正常图像）做掩码重建，不提供掩码、诊断标签与面积目标，只更新编码器与重建解码器 [p. 7]；SML 阶段从 SSL 权重出发，联合优化编码器与全部分支，未掩码图像提供分割/分类/面积监督，掩码视图经同一编码器提供重建项 [p. 7]。</p>
+<p><strong>编码器</strong>：输入 224×224 RGB，ImageNet 归一化；R50–ViT-B/16 给出 14×14 特征网格，投影到宽度 768 并加位置编码得 196 个 token；transformer 12 层、12 头、FFN 宽度 3072，输出 H_i∈R^{196×768} [p. 8]。</p>
+<p><strong>掩码重建</strong>：图像切成 14×14 个 16×16 patch，随机隐藏 59/196（约30%，比例在验证集上选定），与病灶掩码和类别无关；几何变换同时作用于输入与干净目标 [p. 8]。与 MAE 不同，掩码图像整体（而非仅可见 token）送入共享编码器，CNN 重建解码器预测 [0,1] 内 RGB 强度。损失为隐藏 patch 上的均方误差：L_rec = Σ_i Σ_{k∈M_i}‖x̂_ik−x_ik‖² / (768·Σ_i|M_i|) [p. 8]。</p>
+<p><strong>分割分支</strong>：CNN 解码器经跳跃连接恢复空间细节，transformer 解码器用可学习 query 与 CNN 特征交互做由粗到细精化；每步用前一步预测掩码把交叉注意力限制在前景区域，该注意力掩码来自自身预测而非重建掩码，训练与推理一致，不需要参考掩码作为输入；最终概率图以 0.5 阈值二值化 [p. 8–9]。</p>
+<p><strong>分类与面积头</strong>：对编码器 token 做均值池化 h̄_i∈R^{768}，各头独立参数，宽度 256/128/64，GELU 与 dropout 0.2，线性读出 [p. 9]。分类输出 normal/benign/malignant 三 logits。面积目标由原始分辨率掩码计算：a_i=100·Σy_i/|Ω_i|，t_i=log(1+a_i)，在缩放前计算以保留原始比例；作者明确它是图像内相对占比，受采集深度、缩放、视野影响，不是病灶本身属性，仅作辅助正则而非测量输出 [p. 7]。输出经 â_i=exp[clip(t̂_i,0,log101)]−1 限制在 [0,100] [p. 9]。</p>
+<p><strong>目标函数</strong>：分割用边界加权 BCE 加加权 IoU（PraNet 结构损失），权重 w(p)=1+5|AvgPool_{31×31}(y)(p)−y(p)| [p. 9]。分类用逆频率加权交叉熵，α_c=N_tr/(C·n_c) [p. 10]。面积用 Smooth L1（过渡点1）[p. 10]。L_SSL=L_rec；L_SML=0.90L_seg+(1/30)(L_cls+L_area+L_rec)，系数和为1，作者说明这是损失加权而非梯度贡献比例，且未做权重敏感性分析 [p. 10]。</p>
+<h2>3. 贡献</h2>
+<p>作者主张三点 [p. 4]：统一的 CNN–transformer 四分支框架（CNN 解码+transformer 精化）；乳腺特化的重建优先多任务扩展（折内掩码 SSL、SML 中保留重建、分类与掩码导出面积监督），并配非掩码对照与适配 SSMT-Net 比较；五折 BUSI 对比15个基线、组件消融、BUS-BRA 零样本/有限目标微调/全目标训练及定性归因分析。</p>
+<p>我的解读：架构本身（TransUNet 编码器、PraNet 损失、MAE 式掩码）多为已有组件组合，新颖性主要在训练配方与评估设计；作者也承认 A3 与 A3** 的差异包含损失定义与权重变化，不能单独归因于掩码 [p. 13]。</p>
+<h2>4. 实验与结果</h2>
+<p><strong>数据与划分</strong>：BUSI 780张（437良性、210恶性、133正常），五折图像级划分（患者标识不可得，无法验证患者不重叠）；每折约76%优化训练、4%验证、20%测试（约593/31/156张）[p. 10–11]。分割指标仅用647张含病灶图像，正常图像参与重建与 SML 训练但被排除在所有分割指标外；三分类用全部780张 [p. 11]。BUS-BRA 1875张（1064患者，1268良性、607恶性），固定患者不重叠20%测试集，无五折；测试集与训练/验证池的逐类计数未报告 [p. 11]。</p>
+<p><strong>训练设置</strong>：AdamW，学习率1e-4，权重衰减1e-4，余弦调度，batch 24，混合精度，梯度裁剪0.5 [p. 12–13]。消融最大总预算200 epoch：A0 最多200监督 epoch（175–185收敛）；A1–A4 为50 SSL + 最多150第二阶段（早停耐心15），第二阶段120–140收敛 [p. 13]。按验证损失选检查点；单张 RTX A6000 [p. 13]。增强：水平/垂直翻转各0.5，旋转0/90/180/270，图像与掩码同步，无超声专用噪声增强 [p. 12]。</p>
+<p><strong>BUSI 对比（表1，[p. 15]）</strong>：MSS-Trans-Net DSC 86.42±20.75、IoU 80.07±22.65、精确率88.44、敏感度86.35、特异度98.61；适配 SSMT-Net 84.92±21.43（DSC 领先1.50点）；SwinUNet 83.93、TransUNet 83.32、PraNet 83.16、EMCAD 82.47（特异度99.02最高）。各基线按各自论文/仓库配置训练，未统一优化器 [p. 12]。</p>
+<p><strong>消融（表4，[p. 18–19]）</strong>：A0 83.32 → A1（掩码预训练）84.07 → A2（保留重建）84.50 → A3（+面积）85.45 → A4（+分类）86.42，累计+3.10点；IoU 每步上升。非掩码对照 A1* 83.62/77.31 低于 A1 84.07/77.89（DSC +0.45、IoU +0.58），是掩码预训练的直接证据。A3 比 A3**（84.92）高0.53 DSC，但作者说明该比较同时改变损失定义与权重 [p. 13, p. 19]。作者明确这些是描述性均值差，未声称统计显著性 [p. 19]。</p>
+<p><strong>分类（表3，[p. 17]）</strong>：三分类准确率97.44%、宏F1 96.89、宏精确率95.64、宏召回98.47、宏特异度98.97；与已发表深度集成（97.04%）等处于同一区间，但划分与聚合方式不同 [p. 17–18]。</p>
+<p><strong>BUS-BRA（表5，[p. 20]）</strong>：零样本 DSC 78.00、IoU 68.50、精确率72.77，比最强零样本对照 TransUNet（71.59）高6.41点；有限目标微调（冻结编码器，约16%目标数据）DSC 88.78、IoU 81.50（SwinUNet DSC 88.91最高）；全目标训练（从 ImageNet 独立做完整 SSL–SML）DSC 92.59、IoU 85.98、精确率93.81，比 PraNet 高1.09/1.22/2.37点 [p. 19–20]。作者指出有限目标与全目标设置同时改变数据量、初始化与可训练性，差异反映的是配置组合而非单一因素 [p. 22]。辅助二分类中，有限目标微调使恶性召回从零样本75.0%降至60.7%，全目标训练恢复至78.6% [p. 22]。</p>
+<h2>5. 评估</h2>
+<p><strong>支持的结论</strong>：在共享划分下，掩码重建优于非掩码（A1*/A1 匹配对照）；各组件在顺序消融中带来递增增益；BUSI 训练模型零样本迁移优于对照；全目标训练达到最高 DSC。</p>
+<p><strong>作者报告的局限</strong> [p. 27–28]：BUSI 无法验证患者不重叠；验证集小；图像级 SD 与折模型均值不能建立重复种子不确定性或配对差异显著性；未评估仅掩码增强与所有留一任务组合；相同 epoch 预算不等于相同计算成本；面积头标量输出未评估；本地对比各用作者配置，已发表对比协议不同。</p>
+<p><strong>缺失证据（我的分析）</strong>：无重复种子与置信区间/显著性检验；无损失权重敏感性分析；BUS-BRA 测试集逐类计数未报告；未报告推理/训练成本；面积头精度未量化；A3/A3** 差异混杂损失定义与权重。</p>
+<h2>6. 复现</h2>
+<p>代码公开于 GitHub（kanwaal/MSS-TransNet，v1.0.0，Zenodo DOI 10.5281/zenodo.23902734，Apache 2.0）[p. 29]。步骤：①按五折图像级划分 BUSI（约76/4/20%）；②从 TransUNet 官方 ImageNet R50–ViT-B/16 权重初始化；③SSL：仅优化 L_rec，掩码59/196 patch，50 epoch，按验证重建损失选检查点；④SML：从 SSL 权重出发，用 L_SML（0.90/1/30×3）联合训练，最多150 epoch，早停耐心15；⑤推理用未掩码图像，阈值0.5。预处理：RGB、[0,1]、双线性缩放至224×224、掩码最近邻、ImageNet 归一化；增强为翻转与90°旋转 [p. 12]。BUS-BRA 全目标训练同流程从 ImageNet 开始；有限目标微调冻结编码器、无目标 SSL [p. 12]。<strong>未报告</strong>：掩码比例敏感性、损失权重敏感性、随机种子数、BUS-BRA 测试集逐类计数、推理耗时、面积头评估结果。</p></div>
+</details>
+</div>
+<div class="card">
+<div class="title">Are Textual Priors Discriminative Enough for Text-Guided Semi-Supervised Medical Image Segmentation?</div>
+<div class="meta-line">Authors: Jie Yang, Yongchao Wang, Yunqiu Xu, Junchao Fan, Nannan Huang, Yueming Jin, Bin Xiao</div>
+<div class="meta-line">Venue: AAAI 2027</div>
+<div class="meta-line">First: 2026-12-15T08:59:35+00:00 · Latest: 2026-12-15T08:59:35+00:00</div>
+<div class="meta-line">Comments: Accepted by AAAI 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.32463v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.32463v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://1jayyang.github.io/PRISM">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Textual priors have recently been incorporated into semi-supervised medical image segmentation (SSMIS) to provide complementary semantic guidance for performance boosting. Although existing text-guided SSMIS methods design various cross-modal alignment strategies to separate class-specific visual representations, they largely overlook whether the textual priors themselves are sufficiently discriminative. We analyze the foreground/background textual priors generated by common text encoders (e.g., CLIP, MedCLIP, and PubMedBERT) and observe that they often exhibit small angular separation, potentially weakening the learning of discriminative visual representations during cross-modal alignment. To address this issue, we propose PRISM, a Prior-Refined Inter-modal Semantic Modeling framework with a Discriminative Textual Prior Calibration (DTPC) mechanism. DTPC first uses high-level visual features as sample-specific evidence to adjust foreground and background textual priors. Then, it jointly optimizes the adjusted priors and visual representations through a discriminative alignment objective that attracts corresponding visual-text pairs and separates non-corresponding ones, while semantic preservation regularization prevents excessive deviation from the original semantics. This process yields sample-adaptive and more discriminative textual priors for visual representation learning. Extensive experiments on four commonly used benchmarks show that PRISM outperforms existing SSMIS methods. Comprehensive analyses across prompt settings, text encoders, and text-guided methods validate the effectiveness of textual prior calibration. Project Page: https://1jayyang.github.io/PRISM</div></details>
+<details class="detail"><summary>中文标题/摘要</summary>
+<div class="mono"><b>标题：</b>文本先验的判别性是否足以用于文本引导的半监督医学图像分割？</div>
+<div class="mono" style="margin-top:8px">文本先验近期被引入半监督医学图像分割（SSMIS），以提供互补的语义指导来提升性能。尽管现有文本引导的SSMIS方法设计了各种跨模态对齐策略来分离类别特定的视觉表示，但它们在很大程度上忽略了文本先验本身是否具有足够的判别性。我们分析了常见文本编码器（如CLIP、MedCLIP和PubMedBERT）生成的前景/背景文本先验，观察到它们往往表现出较小的角度间隔，这可能会削弱跨模态对齐过程中判别性视觉表示的学习。为解决这一问题，我们提出了PRISM，一个带有判别性文本先验校准（DTPC）机制的先验精炼跨模态语义建模框架。DTPC首先使用高层视觉特征作为样本特定证据来调整前景和背景文本先验。然后，它通过判别性对齐目标联合优化调整后的先验和视觉表示，该目标吸引对应的视觉-文本对并分离非对应的对，同时语义保持正则化防止过度偏离原始语义。这一过程产生了样本自适应且更具判别性的文本先验，用于视觉表示学习。在四个常用基准上的大量实验表明，PRISM优于现有SSMIS方法。跨提示设置、文本编码器和文本引导方法的综合分析验证了文本先验校准的有效性。项目页面：https://1jayyang.github.io/PRISM</div>
+</details>
+<details class="detail"><summary>总结</summary>
+<div class="mono" style="margin-top:8px">论文指出文本引导半监督医学图像分割中，前景/背景文本先验本身角度间隔小、判别性不足，会经跨模态对齐削弱视觉特征分离。作者提出PRISM，其核心DTPC用高层视觉特征生成样本级调整向量修正文本先验，并以“拉近对应、推远非对应”的判别对齐损失联合优化，同时用调整向量范数正则防止语义漂移。在BraTS2019、LA、LiTS2017、Pancreas-NIH四个基准上，PRISM在多数指标上优于所列半监督方法（如BraTS2019 10%标注下Dice 85.36、95HD 9.820），消融与跨编码器/跨方法实验支持DTPC有效性；但仅限二分类、全局池化证据可能丢失细节、伪标签原型可能受噪声影响，且部分实现细节未报告。</div>
+</details>
+<details class="detail" open><summary>论文解读</summary>
+<div class="meta-line">来源：PDF 全文，共 18 页；18 页可提取文字</div>
+<p>本篇未找到可可靠提取的方法流程图，请查看原文 PDF。</p>
+<div class="reading-notes"><h1>论文阅读笔记：文本先验是否足够判别？</h1>
+<h2>一、问题与动机</h2>
+<p>文本引导的半监督医学图像分割（SSMIS）通常把前景/背景描述编码为文本先验，再让视觉特征与之对齐，以补充有限标注下的语义监督。作者指出，现有方法主要改进跨模态对齐策略，却默认前景与背景文本先验在嵌入空间中已充分分离 [p. 1]。</p>
+<p>作者用三项经验分析检验这一假设：其一，用角度距离 θ=arccos(t_fg^T t_bg) 度量文本先验的内在可分性，发现在固定与可学习提示、多种文本编码器下 θ 普遍偏小 [p. 3]；其二，定义视觉原型对对应/非对应先验的余弦间隔 m=cos(v,t_c)−cos(v,t_¬c)，在文本引导SSMIS基线上该间隔集中在零附近 [p. 3]；其三，可视化显示原始文本先验分离不足时，视觉前景/背景特征也明显混杂 [p. 3]。补充材料给出几何解释：任意单位视觉向量可达到的余弦间隔上界为 2sin(θ/2)，θ 越小，类别差分对齐信号越弱 [p. 8]。作者据此主张存在“文本先验歧义”问题，并强调这并不意味着原始文本先验无用，而是其判别性不足 [p. 11]。</p>
+<h2>二、方法</h2>
+<p>PRISM 由视觉分支与文本分支组成：视觉分支为共享3D编码器加两个分割解码器，用于监督学习与交叉伪监督；文本分支含文本编码器与 DTPC [p. 3, 图5]。</p>
+<p><strong>1. 文本先验与视觉证据。</strong> 文本先验 t_c=Norm(φ(T(p_c)))，c∈{fg,bg} [p. 2]。编码器输出五级特征，取最深特征 F5 作为样本级视觉证据 F_e，经全局平均池化得 z，再由轻量调整头 h 生成类别调整向量 [η_fg,η_bg]=h(z) [p. 4]。</p>
+<p><strong>2. 先验校准。</strong> 校准后先验为 t̂<em>{i,c}=Norm(t_c+αη</em>{i,c})，α 控制调整强度；原始 t_c 保留类别语义，η 引入样本特异性 [p. 4]。</p>
+<p><strong>3. 判别式跨模态对齐。</strong> 对标注样本用下采样真值掩码做掩码平均池化得到视觉原型 v_{l,i,c}；对无标注样本用两解码器平均概率图 Q_u 做软加权池化得到 v_{u,i,c} [p. 4]。对齐损失为 L_align=Σ_c{1−cos(v,t̂_c)+λ_sep·max(0, γ−cos(v,t̂<em>c)+cos(v,t̂</em>¬c))}：第一项拉近对应视觉-文本对，第二项要求对应相似度比非对应高出至少 γ [p. 4]。</p>
+<p><strong>4. 语义保持正则。</strong> L_sem=Σ_c‖η_{i,c}‖²，限制调整幅度，防止先验过度偏离原始语义 [p. 5]。补充材料证明该正则对归一化后的方向漂移、余弦漂移与类别偏好翻转给出上界 [p. 10–11]。</p>
+<p><strong>5. 总体目标。</strong> L=L_sup+λ_cps·L_cps+L_DTPC，其中 L_sup 为两解码器在标注样本上的交叉熵与Dice损失，L_cps 为无标注样本的交叉伪监督，λ_cps 采用渐进上升调度 [p. 5]。</p>
+<h2>三、贡献</h2>
+<p>作者主张的贡献有三：识别文本先验歧义问题；提出用样本级视觉证据校准先验并联合优化的 DTPC；在四个数据集取得最优结果并验证跨提示、跨编码器、跨方法的泛化性 [p. 2]。</p>
+<p>我的解读：核心新意不在“用视觉条件化文本”本身，而在于把“先验判别性”作为显式优化目标，并用范数正则约束校准幅度；补充材料的几何上界与受控角度干预实验为动机提供了比单纯可视化更强的证据 [p. 8–9]。</p>
+<h2>四、实验与结果</h2>
+<p><strong>数据与设置。</strong> 四个基准：BraTS2019（训练250、评估85）、LA（70/30）、LiTS2017（100/31）、Pancreas-NIH（70/10）[p. 5]。指标为Dice、Jaccard、95HD、ASD。所有方法训练6000次迭代，SGD，初始学习率0.01，动量0.9，权重衰减1e−4，批大小4（2标注+2无标注）；输入裁剪为96³（BraTS2019、Pancreas-NIH）、112×112×80（LA）、96×96×64（LiTS2017）[p. 5]。超参 α=0.08、γ=0.01、λ_sep=0.05、λ_sem=1e−4、λ_s=0.01 [p. 6]。</p>
+<p><strong>主结果（表1，[p. 5]）。</strong> 标注/总样本分别为BraTS2019 25/250、LA 7/70、LiTS2017 10/100、Pancreas-NIH 14/70。PRISM 的 Dice/Jaccard/95HD/ASD 为：BraTS2019 85.36/76.16/9.820/1.495；LA 90.33/81.69/5.852/1.085；LiTS2017 95.58/91.59/2.973/0.827；Pancreas-NIH 82.43/70.28/4.752/1.161。作者称其在所有指标上为半监督方法最佳，并指出LA与Pancreas-NIH提升明显 [p. 6]。需注意全监督nnU-Net在BraTS2019（90.30）、LA（92.52）、LiTS2017（97.74）、Pancreas-NIH（85.34）的Dice仍高于PRISM。</p>
+<p><strong>组件消融（表2，BraTS2019 10%标注，[p. 6]）。</strong> 无文本无DTPC：82.88/73.64/11.86/2.876；仅文本：84.52/75.15/10.55/1.550；文本+DTPC：85.36/76.16/9.820/1.495。说明原始文本先验已有增益，DTPC进一步改善。</p>
+<p><strong>损失消融（表3，[p. 6]）。</strong> 仅L_sup最差（80.16 Dice）；加L_cps升至82.88；仅加L_sem无提升；L_align 无 L_sem 时退化，作者解释为无约束调整偏离语义；三者结合最佳。</p>
+<p><strong>其他分析。</strong> 提示模板方面，默认提示Dice 85.36、ASD 1.495最佳，CoOp式可学习提示Dice 85.56略高但边界指标略差 [p. 7, 表4]；补充表11显示S1–S8固定模板Dice在82.85–85.29间波动 [p. 14]。文本语义贡献（表5，[p. 7]）：Visual-only DTPC 82.75、Ortho-prior 83.32、Learnable Proto. 84.96、Visual-cond. Proto. 84.85、DTPC 85.36，支持文本语义本身有贡献。跨编码器（CLIP、BERT、BioBERT、PubMedBERT、BioClinicalBERT、MedCLIP）DTPC均提升间隔 [p. 13, 图10]；将DTPC接入VCLIPSeg与Text-SemiSeg均有增益 [p. 7, 图9]。在Oxford-IIIT Pet 25%标注下，Dice由73.22升至76.10，95HD由13.44降至10.19 [p. 7, 表6]。</p>
+<p><strong>受控角度干预（补充表7，[p. 9]）。</strong> 仅调整全局先验角度：90° Dice 83.83，105° 85.08，120° 82.52，PRISM 85.36；说明单纯增大角度不足且非单调。</p>
+<h2>五、评估</h2>
+<p>支持性结论：文本先验判别性不足有角度、间隔与可视化三重证据；DTPC在消融、跨编码器、跨方法、跨数据集上均带来增益；受控干预表明先验几何确实影响视觉学习。</p>
+<p>局限与缺失证据：作者自述仅限二分类前景/背景设置；DTPC基于全局池化高层特征，可能忽略细粒度空间变化、小病灶与异质结构；无标注样本原型依赖软预测，早期训练可能受噪声影响 [p. 15]。此外，论文未报告多次运行的方差（除补充中一处五种子对比外），未给出各数据集完整超参搜索，未说明文本编码器是否冻结（表12注明PubMedBERT冻结，其他设置未明确），也未报告推理阶段文本分支开销的详细分解。</p>
+<h2>六、复现要点</h2>
+<p>按论文可复现的步骤：采用共享3D编码器+双解码器；文本编码器生成前景/背景先验；取最深特征全局池化后经调整头生成η；按 t̂=Norm(t+αη) 校准；对标注样本用真值掩码、无标注样本用双解码器平均概率做原型池化；优化 L_sup+λ_cps·L_cps+L_align+λ_sem·L_sem。使用SGD、6000迭代、批大小4、学习率0.01、动量0.9、权重衰减1e−4；超参 α=0.08、γ=0.01、λ_sep=0.05、λ_sem=1e−4、λ_s=0.01；输入尺寸见上。未报告项：视觉编码器具体结构、调整头层数与维度、λ_cps 调度曲线、随机种子与数据划分细节、文本编码器冻结策略（除PubMedBERT外）、推理时是否移除文本分支。</p></div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="archive/20261222_0317.html">20261222_0317</a>
+<a href="archive/20261221_0317.html">20261221_0317</a>
+<a href="archive/20261220_0318.html">20261220_0318</a>
+<a href="archive/20261219_0318.html">20261219_0318</a>
+<a href="archive/20261215_0318.html">20261215_0318</a>
+<a href="archive/20261214_0317.html">20261214_0317</a>
+<a href="archive/20261213_0319.html">20261213_0319</a>
+<a href="archive/20261212_0319.html">20261212_0319</a>
+<a href="archive/20261211_0319.html">20261211_0319</a>
+<a href="archive/20261210_0320.html">20261210_0320</a>
+<a href="archive/20261209_0317.html">20261209_0317</a>
+<a href="archive/20261208_1733.html">20261208_1733</a>
+<a href="archive/20261207_0317.html">20261207_0317</a>
+<a href="archive/20261206_0317.html">20261206_0317</a>
+<a href="archive/20261205_0317.html">20261205_0317</a>
+<a href="archive/20261204_0317.html">20261204_0317</a>
+<a href="archive/20261203_0317.html">20261203_0317</a>
+<a href="archive/20261130_0958.html">20261130_0958</a>
+<a href="archive/20261129_1727.html">20261129_1727</a>
+<a href="archive/20261122_0751.html">20261122_0751</a>
+<a href="archive/20261121_0851.html">20261121_0851</a>
+<a href="archive/20261120_0920.html">20261120_0920</a>
+<a href="archive/20261119_0919.html">20261119_0919</a>
+<a href="archive/20261118_0942.html">20261118_0942</a>
+<a href="archive/20261117_1032.html">20261117_1032</a>
+<a href="archive/20261116_0726.html">20261116_0726</a>
+<a href="archive/20261115_0702.html">20261115_0702</a>
+<a href="archive/20261114_0823.html">20261114_0823</a>
+<a href="archive/20261113_0831.html">20261113_0831</a>
+<a href="archive/20261112_0936.html">20261112_0936</a>
+<a href="archive/20261111_0810.html">20261111_0810</a>
+<a href="archive/20261110_1013.html">20261110_1013</a>
+<a href="archive/20261108_0650.html">20261108_0650</a>
+<a href="archive/20261107_0747.html">20261107_0747</a>
+<a href="archive/20261106_0821.html">20261106_0821</a>
+<a href="archive/20261105_0826.html">20261105_0826</a>
+<a href="archive/20261104_1719.html">20261104_1719</a>
+<a href="archive/20261104_1453.html">20261104_1453</a>
+<a href="archive/20261103_0939.html">20261103_0939</a>
+<a href="archive/20261102_0653.html">20261102_0653</a>
+<a href="archive/20261101_0632.html">20261101_0632</a>
+<a href="archive/20261031_0700.html">20261031_0700</a>
+<a href="archive/20261030_0719.html">20261030_0719</a>
+<a href="archive/20261029_0716.html">20261029_0716</a>
+<a href="archive/20261028_0700.html">20261028_0700</a>
+<a href="archive/20261027_0711.html">20261027_0711</a>
+<a href="archive/20261026_0917.html">20261026_0917</a>
+<a href="archive/20261024_0600.html">20261024_0600</a>
+<a href="archive/20261023_1445.html">20261023_1445</a>
+<a href="archive/20261023_1131.html">20261023_1131</a>
+<a href="archive/20261023_0614.html">20261023_0614</a>
+<a href="archive/20261022_0614.html">20261022_0614</a>
+<a href="archive/20261021_0612.html">20261021_0612</a>
+<a href="archive/20261020_0652.html">20261020_0652</a>
+<a href="archive/20261019_0522.html">20261019_0522</a>
+<a href="archive/20261018_0522.html">20261018_0522</a>
+<a href="archive/20261017_0559.html">20261017_0559</a>
+<a href="archive/20261016_0606.html">20261016_0606</a>
+<a href="archive/20261015_0611.html">20261015_0611</a>
+<a href="archive/20261014_0714.html">20261014_0714</a>
+<a href="archive/20261013_0915.html">20261013_0915</a>
+<a href="archive/20261012_0646.html">20261012_0646</a>
+<a href="archive/20261011_0623.html">20261011_0623</a>
+<a href="archive/20261010_0709.html">20261010_0709</a>
+<a href="archive/20261009_0743.html">20261009_0743</a>
+<a href="archive/20261008_0732.html">20261008_0732</a>
+<a href="archive/20261007_0658.html">20261007_0658</a>
+<a href="archive/20261006_0843.html">20261006_0843</a>
+<a href="archive/20261005_0617.html">20261005_0617</a>
+<a href="archive/20261004_0605.html">20261004_0605</a>
+<a href="archive/20261003_0656.html">20261003_0656</a>
+<a href="archive/20261002_0705.html">20261002_0705</a>
+<a href="archive/20261001_0654.html">20261001_0654</a>
+<a href="archive/20260930_0655.html">20260930_0655</a>
+<a href="archive/20260929_0748.html">20260929_0748</a>
+<a href="archive/20260928_0559.html">20260928_0559</a>
+<a href="archive/20260927_0555.html">20260927_0555</a>
+<a href="archive/20260926_0611.html">20260926_0611</a>
+<a href="archive/20260925_0611.html">20260925_0611</a>
+<a href="archive/20260924_0611.html">20260924_0611</a>
+<a href="archive/20260923_0557.html">20260923_0557</a>
+<a href="archive/20260922_0633.html">20260922_0633</a>
+<a href="archive/20260921_0524.html">20260921_0524</a>
+<a href="archive/20260920_0523.html">20260920_0523</a>
+<a href="archive/20260919_0534.html">20260919_0534</a>
+<a href="archive/20260918_0602.html">20260918_0602</a>
+<a href="archive/20260917_0602.html">20260917_0602</a>
+<a href="archive/20260916_0604.html">20260916_0604</a>
+<a href="archive/20260915_0626.html">20260915_0626</a>
+<a href="archive/20260913_0521.html">20260913_0521</a>
+<a href="archive/20260912_0539.html">20260912_0539</a>
+<a href="archive/20260911_0532.html">20260911_0532</a>
+<a href="archive/20260910_0537.html">20260910_0537</a>
+<a href="archive/20260909_1610.html">20260909_1610</a>
+<a href="archive/20260909_0547.html">20260909_0547</a>
+<a href="archive/20260908_0558.html">20260908_0558</a>
+<a href="archive/20260907_0512.html">20260907_0512</a>
+<a href="archive/20260906_0506.html">20260906_0506</a>
+<a href="archive/20260905_0522.html">20260905_0522</a>
+<a href="archive/20260904_0539.html">20260904_0539</a>
+<a href="archive/20260903_0545.html">20260903_0545</a>
+<a href="archive/20260902_0544.html">20260902_0544</a>
+<a href="archive/20260901_0712.html">20260901_0712</a>
+<a href="archive/20260831_0555.html">20260831_0555</a>
+<a href="archive/20260830_0537.html">20260830_0537</a>
+<a href="archive/20260829_1002.html">20260829_1002</a>
+<a href="archive/20260828_1132.html">20260828_1132</a>
+<a href="archive/20260827_0545.html">20260827_0545</a>
+<a href="archive/20260826_0337.html">20260826_0337</a>
+<a href="archive/20260825_0335.html">20260825_0335</a>
+<a href="archive/20260824_0327.html">20260824_0327</a>
+<a href="archive/20260823_0327.html">20260823_0327</a>
+<a href="archive/20260822_0330.html">20260822_0330</a>
+<a href="archive/20260821_0336.html">20260821_0336</a>
+<a href="archive/20260820_0331.html">20260820_0331</a>
+<a href="archive/20260819_0332.html">20260819_0332</a>
+<a href="archive/20260818_0333.html">20260818_0333</a>
+<a href="archive/20260817_0326.html">20260817_0326</a>
+<a href="archive/20260816_0326.html">20260816_0326</a>
+<a href="archive/20260815_0351.html">20260815_0351</a>
+<a href="archive/20260814_0358.html">20260814_0358</a>
+<a href="archive/20260813_0405.html">20260813_0405</a>
+<a href="archive/20260812_0405.html">20260812_0405</a>
+<a href="archive/20260811_0359.html">20260811_0359</a>
+<a href="archive/20260810_0341.html">20260810_0341</a>
+<a href="archive/20260809_0338.html">20260809_0338</a>
+<a href="archive/20260808_0357.html">20260808_0357</a>
+<a href="archive/20260807_0846.html">20260807_0846</a>
+<a href="archive/20260806_0438.html">20260806_0438</a>
+<a href="archive/20260805_0440.html">20260805_0440</a>
+<a href="archive/20260804_0438.html">20260804_0438</a>
+<a href="archive/20260803_0416.html">20260803_0416</a>
+<a href="archive/20260802_0414.html">20260802_0414</a>
+<a href="archive/20260801_0429.html">20260801_0429</a>
+<a href="archive/20260731_0422.html">20260731_0422</a>
+<a href="archive/20260730_0417.html">20260730_0417</a>
+<a href="archive/20260729_0423.html">20260729_0423</a>
+<a href="archive/20260728_0429.html">20260728_0429</a>
+<a href="archive/20260727_0417.html">20260727_0417</a>
+<a href="archive/20260726_0415.html">20260726_0415</a>
+<a href="archive/20260725_0427.html">20260725_0427</a>
+<a href="archive/20260724_0419.html">20260724_0419</a>
+<a href="archive/20260723_0418.html">20260723_0418</a>
+<a href="archive/20260722_0424.html">20260722_0424</a>
+<a href="archive/20260721_1650.html">20260721_1650</a>
+<a href="archive/20260721_0428.html">20260721_0428</a>
+<a href="archive/20260720_0411.html">20260720_0411</a>
+<a href="archive/20260719_0408.html">20260719_0408</a>
+<a href="archive/20260718_0413.html">20260718_0413</a>
+<a href="archive/20260717_0409.html">20260717_0409</a>
+<a href="archive/20260716_0418.html">20260716_0418</a>
+<a href="archive/20260715_0421.html">20260715_0421</a>
+<a href="archive/20260714_0422.html">20260714_0422</a>
+<a href="archive/20260713_0410.html">20260713_0410</a>
+<a href="archive/20260712_0410.html">20260712_0410</a>
+<a href="archive/20260711_0448.html">20260711_0448</a>
+<a href="archive/20260710_0454.html">20260710_0454</a>
+<a href="archive/20260709_0427.html">20260709_0427</a>
+<a href="archive/20260708_0455.html">20260708_0455</a>
+<a href="archive/20260707_0457.html">20260707_0457</a>
+<a href="archive/20260706_0421.html">20260706_0421</a>
+<a href="archive/20260705_0415.html">20260705_0415</a>
+<a href="archive/20260704_0421.html">20260704_0421</a>
+<a href="archive/20260703_0425.html">20260703_0425</a>
+<a href="archive/20260702_0453.html">20260702_0453</a>
+<a href="archive/20260701_1434.html">20260701_1434</a>
+<a href="archive/20260701_0502.html">20260701_0502</a>
+<a href="archive/20260630_0454.html">20260630_0454</a>
+<a href="archive/20260629_0420.html">20260629_0420</a>
+<a href="archive/20260628_0423.html">20260628_0423</a>
+<a href="archive/20260627_0450.html">20260627_0450</a>
+<a href="archive/20260626_0502.html">20260626_0502</a>
+<a href="archive/20260625_0453.html">20260625_0453</a>
+<a href="archive/20260624_0505.html">20260624_0505</a>
+<a href="archive/20260623_0535.html">20260623_0535</a>
+<a href="archive/20260622_0444.html">20260622_0444</a>
+<a href="archive/20260621_0422.html">20260621_0422</a>
+<a href="archive/20260620_0442.html">20260620_0442</a>
+<a href="archive/20260619_0529.html">20260619_0529</a>
+<a href="archive/20260618_0517.html">20260618_0517</a>
+<a href="archive/20260617_0546.html">20260617_0546</a>
+<a href="archive/20260616_0549.html">20260616_0549</a>
+<a href="archive/20260615_0426.html">20260615_0426</a>
+<a href="archive/20260614_0424.html">20260614_0424</a>
+<a href="archive/20260613_0507.html">20260613_0507</a>
+<a href="archive/20260612_0530.html">20260612_0530</a>
+<a href="archive/20260611_0531.html">20260611_0531</a>
+<a href="archive/20260610_0508.html">20260610_0508</a>
+<a href="archive/20260609_0517.html">20260609_0517</a>
+<a href="archive/20260608_0423.html">20260608_0423</a>
+<a href="archive/20260607_0421.html">20260607_0421</a>
+<a href="archive/20260606_0500.html">20260606_0500</a>
+<a href="archive/20260604_0602.html">20260604_0602</a>
+<a href="archive/20260603_0600.html">20260603_0600</a>
+<a href="archive/20260602_0619.html">20260602_0619</a>
+<a href="archive/20260601_0423.html">20260601_0423</a>
+<a href="archive/20260531_0419.html">20260531_0419</a>
+<a href="archive/20260530_0517.html">20260530_0517</a>
+<a href="archive/20260527_0458.html">20260527_0458</a>
+<a href="archive/20260526_0425.html">20260526_0425</a>
+<a href="archive/20260525_0415.html">20260525_0415</a>
+<a href="archive/20260524_0409.html">20260524_0409</a>
+<a href="archive/20260523_0445.html">20260523_0445</a>
+<a href="archive/20260522_0454.html">20260522_0454</a>
+<a href="archive/20260521_0515.html">20260521_0515</a>
+<a href="archive/20260520_0457.html">20260520_0457</a>
+<a href="archive/20260519_0452.html">20260519_0452</a>
+<a href="archive/20260518_0416.html">20260518_0416</a>
+<a href="archive/20260517_0420.html">20260517_0420</a>
+<a href="archive/20260515_0449.html">20260515_0449</a>
+<a href="archive/20260514_0517.html">20260514_0517</a>
+<a href="archive/20260513_0445.html">20260513_0445</a>
+<a href="archive/20260512_0450.html">20260512_0450</a>
+<a href="archive/20260511_1750.html">20260511_1750</a>
+<a href="archive/20260511_0418.html">20260511_0418</a>
+<a href="archive/20260510_0414.html">20260510_0414</a>
+<a href="archive/20260509_0426.html">20260509_0426</a>
+<a href="archive/20260508_0435.html">20260508_0435</a>
+<a href="archive/20260507_0454.html">20260507_0454</a>
+<a href="archive/20260506_0427.html">20260506_0427</a>
+<a href="archive/20260505_0436.html">20260505_0436</a>
+<a href="archive/20260504_0410.html">20260504_0410</a>
+<a href="archive/20260503_0414.html">20260503_0414</a>
+<a href="archive/20260502_0426.html">20260502_0426</a>
+<a href="archive/20260501_0429.html">20260501_0429</a>
+<a href="archive/20260430_0430.html">20260430_0430</a>
+<a href="archive/20260429_0437.html">20260429_0437</a>
+<a href="archive/20260428_0429.html">20260428_0429</a>
+<a href="archive/20260427_0405.html">20260427_0405</a>
+<a href="archive/20260426_0404.html">20260426_0404</a>
+<a href="archive/20260425_0410.html">20260425_0410</a>
+<a href="archive/20260424_0430.html">20260424_0430</a>
+<a href="archive/20260423_0426.html">20260423_0426</a>
+<a href="archive/20260422_0424.html">20260422_0424</a>
+<a href="archive/20260421_0418.html">20260421_0418</a>
+<a href="archive/20260420_0359.html">20260420_0359</a>
+<a href="archive/20260419_0358.html">20260419_0358</a>
+<a href="archive/20260418_0415.html">20260418_0415</a>
+<a href="archive/20260417_0421.html">20260417_0421</a>
+<a href="archive/20260416_0425.html">20260416_0425</a>
+<a href="archive/20260415_0426.html">20260415_0426</a>
+<a href="archive/20260414_0423.html">20260414_0423</a>
+<a href="archive/20260413_0352.html">20260413_0352</a>
+<a href="archive/20260412_0347.html">20260412_0347</a>
+<a href="archive/20260411_0356.html">20260411_0356</a>
+<a href="archive/20260410_0412.html">20260410_0412</a>
+<a href="archive/20260409_0411.html">20260409_0411</a>
+<a href="archive/20260407_0404.html">20260407_0404</a>
+<a href="archive/20260406_0347.html">20260406_0347</a>
+<a href="archive/20260405_0344.html">20260405_0344</a>
+<a href="archive/20260404_0350.html">20260404_0350</a>
+<a href="archive/20260403_0400.html">20260403_0400</a>
+<a href="archive/20260401_0408.html">20260401_0408</a>
+<a href="archive/20260331_0407.html">20260331_0407</a>
+<a href="archive/20260329_0347.html">20260329_0347</a>
+<a href="archive/20260328_0350.html">20260328_0350</a>
+<a href="archive/20260326_0357.html">20260326_0357</a>
+<a href="archive/20260325_0405.html">20260325_0405</a>
+<a href="archive/20260324_0400.html">20260324_0400</a>
+<a href="archive/20260323_0342.html">20260323_0342</a>
+<a href="archive/20260322_0340.html">20260322_0340</a>
+<a href="archive/20260321_0347.html">20260321_0347</a>
+<a href="archive/20260320_0356.html">20260320_0356</a>
+<a href="archive/20260319_0358.html">20260319_0358</a>
+<a href="archive/20260318_0405.html">20260318_0405</a>
+<a href="archive/20260317_0401.html">20260317_0401</a>
+<a href="archive/20260316_0343.html">20260316_0343</a>
+<a href="archive/20260315_0341.html">20260315_0341</a>
+<a href="archive/20260314_0344.html">20260314_0344</a>
+<a href="archive/20260313_0352.html">20260313_0352</a>
+<a href="archive/20260312_0352.html">20260312_0352</a>
+<a href="archive/20260311_0347.html">20260311_0347</a>
+<a href="archive/20260310_0350.html">20260310_0350</a>
+<a href="archive/20260309_0338.html">20260309_0338</a>
+<a href="archive/20260308_0337.html">20260308_0337</a>
+<a href="archive/20260307_0347.html">20260307_0347</a>
+<a href="archive/20260306_0402.html">20260306_0402</a>
+<a href="archive/20260305_0348.html">20260305_0348</a>
+<a href="archive/20260304_0348.html">20260304_0348</a>
+<a href="archive/20260303_0348.html">20260303_0348</a>
+<a href="archive/20260302_0336.html">20260302_0336</a>
+<a href="archive/20260301_0339.html">20260301_0339</a>
+<a href="archive/20260228_0348.html">20260228_0348</a>
+<a href="archive/20260227_0354.html">20260227_0354</a>
+<a href="archive/20260226_0402.html">20260226_0402</a>
+<a href="archive/20260225_0404.html">20260225_0404</a>
+<a href="archive/20260224_0406.html">20260224_0406</a>
+<a href="archive/20260223_0338.html">20260223_0338</a>
+<a href="archive/20260222_0339.html">20260222_0339</a>
+<a href="archive/20260221_0345.html">20260221_0345</a>
+<a href="archive/20260220_0348.html">20260220_0348</a>
+<a href="archive/20260219_0358.html">20260219_0358</a>
+<a href="archive/20260218_0358.html">20260218_0358</a>
+<a href="archive/20260217_0343.html">20260217_0343</a>
+<a href="archive/20260216_0339.html">20260216_0339</a>
+<a href="archive/20260215_0338.html">20260215_0338</a>
+<a href="archive/20260213_0401.html">20260213_0401</a>
+<a href="archive/20260212_0404.html">20260212_0404</a>
+<a href="archive/20260210_0409.html">20260210_0409</a>
+<a href="archive/20260208_0339.html">20260208_0339</a>
+<a href="archive/20260207_0349.html">20260207_0349</a>
+<a href="archive/20260206_0347.html">20260206_0347</a>
+<a href="archive/20260205_0346.html">20260205_0346</a>
+<a href="archive/20260204_0354.html">20260204_0354</a>
+<a href="archive/20260202_0337.html">20260202_0337</a>
+<a href="archive/20260201_0333.html">20260201_0333</a>
+<a href="archive/20260131_0345.html">20260131_0345</a>
+<a href="archive/20260130_0341.html">20260130_0341</a>
+<a href="archive/20260129_0344.html">20260129_0344</a>
+<a href="archive/20260128_0341.html">20260128_0341</a>
+<a href="archive/20260127_0338.html">20260127_0338</a>
+<a href="archive/20260126_0330.html">20260126_0330</a>
+<a href="archive/20260125_0329.html">20260125_0329</a>
+<a href="archive/20260124_0337.html">20260124_0337</a>
+<a href="archive/20260123_0337.html">20260123_0337</a>
+<a href="archive/20260122_0343.html">20260122_0343</a>
+<a href="archive/20260121_0424.html">20260121_0424</a>
+<a href="archive/20260119_0329.html">20260119_0329</a>
+<a href="archive/20260118_0327.html">20260118_0327</a>
+<a href="archive/20260117_0332.html">20260117_0332</a>
+<a href="archive/20260116_0339.html">20260116_0339</a>
+<a href="archive/20260115_0334.html">20260115_0334</a>
+<a href="archive/20260114_0333.html">20260114_0333</a>
+<a href="archive/20260113_0334.html">20260113_0334</a>
+<a href="archive/20260112_0331.html">20260112_0331</a>
+<a href="archive/20260111_0329.html">20260111_0329</a>
+<a href="archive/20260110_0333.html">20260110_0333</a>
+<a href="archive/20260109_0334.html">20260109_0334</a>
+<a href="archive/20260108_0335.html">20260108_0335</a>
+<a href="archive/20260107_0330.html">20260107_0330</a>
+<a href="archive/20260106_0336.html">20260106_0336</a>
+<a href="archive/20260105_0328.html">20260105_0328</a>
+<a href="archive/20260104_0328.html">20260104_0328</a>
+<a href="archive/20260103_0325.html">20260103_0325</a>
+<a href="archive/20260102_0339.html">20260102_0339</a>
+<a href="archive/20260101_0329.html">20260101_0329</a>
+<a href="archive/20251231_0333.html">20251231_0333</a>
+<a href="archive/20251230_0332.html">20251230_0332</a>
+<a href="archive/20251229_0329.html">20251229_0329</a>
+<a href="archive/20251228_0332.html">20251228_0332</a>
+<a href="archive/20251227_0329.html">20251227_0329</a>
+<a href="archive/20251226_0330.html">20251226_0330</a>
+<a href="archive/20251225_0329.html">20251225_0329</a>
+<a href="archive/20251224_0331.html">20251224_0331</a>
+<a href="archive/20251223_0332.html">20251223_0332</a>
+<a href="archive/20251222_0328.html">20251222_0328</a>
+<a href="archive/20251221_0329.html">20251221_0329</a>
+<a href="archive/20251220_0330.html">20251220_0330</a>
+<a href="archive/20251219_0330.html">20251219_0330</a>
+<a href="archive/20251218_0345.html">20251218_0345</a>
+<a href="archive/20251217_0332.html">20251217_0332</a>
+<a href="archive/20251216_0333.html">20251216_0333</a>
+<a href="archive/20251215_0333.html">20251215_0333</a>
+<a href="archive/20251214_0327.html">20251214_0327</a>
+<a href="archive/20251212_0333.html">20251212_0333</a>
+<a href="archive/20251211_0331.html">20251211_0331</a>
+<a href="archive/20251210_0332.html">20251210_0332</a>
+<a href="archive/20251209_0331.html">20251209_0331</a>
+<a href="archive/20251208_0328.html">20251208_0328</a>
+<a href="archive/20251207_0327.html">20251207_0327</a>
+<a href="archive/20251206_0330.html">20251206_0330</a>
+<a href="archive/20251205_0331.html">20251205_0331</a>
+<a href="archive/20251204_0331.html">20251204_0331</a>
+<a href="archive/20251203_0333.html">20251203_0333</a>
+<a href="archive/20251202_0335.html">20251202_0335</a>
+<a href="archive/20251201_0328.html">20251201_0328</a>
+<a href="archive/20251130_0327.html">20251130_0327</a>
+<a href="archive/20251129_0328.html">20251129_0328</a>
+<a href="archive/20251128_0327.html">20251128_0327</a>
+<a href="archive/20251127_0327.html">20251127_0327</a>
+<a href="archive/20251126_0329.html">20251126_0329</a>
+<a href="archive/20251125_0327.html">20251125_0327</a>
+<a href="archive/20251124_0327.html">20251124_0327</a>
+<a href="archive/20251123_0326.html">20251123_0326</a>
+<a href="archive/20251122_0328.html">20251122_0328</a>
+<a href="archive/20251121_0328.html">20251121_0328</a>
+<a href="archive/20251120_0329.html">20251120_0329</a>
+<a href="archive/20251119_0328.html">20251119_0328</a>
+<a href="archive/20251118_0328.html">20251118_0328</a>
+<a href="archive/20251117_0326.html">20251117_0326</a>
+<a href="archive/20251116_0325.html">20251116_0325</a>
+<a href="archive/20251115_0327.html">20251115_0327</a>
+<a href="archive/20251114_0328.html">20251114_0328</a>
+<a href="archive/20251113_0330.html">20251113_0330</a>
+<a href="archive/20251112_0329.html">20251112_0329</a>
+<a href="archive/20251111_0328.html">20251111_0328</a>
+<a href="archive/20251110_0325.html">20251110_0325</a>
+<a href="archive/20251109_0326.html">20251109_0326</a>
+<a href="archive/20251108_0328.html">20251108_0328</a>
+<a href="archive/20251107_0328.html">20251107_0328</a>
+<a href="archive/20251106_0329.html">20251106_0329</a>
+<a href="archive/20251105_0326.html">20251105_0326</a>
+<a href="archive/20251104_0327.html">20251104_0327</a>
+<a href="archive/20251103_0324.html">20251103_0324</a>
+<a href="archive/20251102_0326.html">20251102_0326</a>
+<a href="archive/20251101_0324.html">20251101_0324</a>
+<a href="archive/20251031_0328.html">20251031_0328</a>
+<a href="archive/20251030_0330.html">20251030_0330</a>
+<a href="archive/20251029_0329.html">20251029_0329</a>
+<a href="archive/20251028_0329.html">20251028_0329</a>
+<a href="archive/20251027_0322.html">20251027_0322</a>
+<a href="archive/20251026_0327.html">20251026_0327</a>
+<a href="archive/20251025_0331.html">20251025_0331</a>
+<a href="archive/20251024_0329.html">20251024_0329</a>
+<a href="archive/20251023_0329.html">20251023_0329</a>
+<a href="archive/20251022_0330.html">20251022_0330</a>
+<a href="archive/20251021_0331.html">20251021_0331</a>
+<a href="archive/20251020_0328.html">20251020_0328</a>
+<a href="archive/20251019_0321.html">20251019_0321</a>
+<a href="archive/20251018_0327.html">20251018_0327</a>
+<a href="archive/20251017_0320.html">20251017_0320</a>
+<a href="archive/20251016_0328.html">20251016_0328</a>
+<a href="archive/20251015_0328.html">20251015_0328</a>
+<a href="archive/20251014_0323.html">20251014_0323</a>
+<a href="archive/20251011_0328.html">20251011_0328</a>
+<a href="archive/20251010_0330.html">20251010_0330</a>
+<a href="archive/20251009_0321.html">20251009_0321</a>
+<a href="archive/20251008_0343.html">20251008_0343</a>
+<a href="archive/20251007_0353.html">20251007_0353</a>
+<a href="archive/20251006_0325.html">20251006_0325</a>
+<a href="archive/20251005_0350.html">20251005_0350</a>
+<a href="archive/20251004_0352.html">20251004_0352</a>
+<a href="archive/20251003_0352.html">20251003_0352</a>
+<a href="archive/20251002_0356.html">20251002_0356</a>
+<a href="archive/20251001_0321.html">20251001_0321</a>
+<a href="archive/20250925_0335.html">20250925_0335</a>
+<a href="archive/20250924_0350.html">20250924_0350</a>
+<a href="archive/20250923_0348.html">20250923_0348</a>
+<a href="archive/20250922_0346.html">20250922_0346</a>
+<a href="archive/20250921_0345.html">20250921_0345</a>
+<a href="archive/20250920_0342.html">20250920_0342</a>
+<a href="archive/20250919_0346.html">20250919_0346</a>
+<a href="archive/20250918_0342.html">20250918_0342</a>
+<a href="archive/20250917_0336.html">20250917_0336</a>
+<a href="archive/20250916_0333.html">20250916_0333</a>
+<a href="archive/20250915_0333.html">20250915_0333</a>
+<a href="archive/20250914_0328.html">20250914_0328</a>
+<a href="archive/20250913_0322.html">20250913_0322</a>
+<a href="archive/20250912_0335.html">20250912_0335</a>
+<a href="archive/20250911_0337.html">20250911_0337</a>
+<a href="archive/20250910_0338.html">20250910_0338</a>
+<a href="archive/20250909_0341.html">20250909_0341</a>
+<a href="archive/20250908_0342.html">20250908_0342</a>
+<a href="archive/20250907_0333.html">20250907_0333</a>
+<a href="archive/20250906_0350.html">20250906_0350</a>
+<a href="archive/20250905_0319.html">20250905_0319</a>
+<a href="archive/20250904_0323.html">20250904_0323</a>
+<a href="archive/20250903_0355.html">20250903_0355</a>
+<a href="archive/20250902_0325.html">20250902_0325</a>
+<a href="archive/20250901_0355.html">20250901_0355</a>
+<a href="archive/20250831_0355.html">20250831_0355</a>
+<a href="archive/20250830_0356.html">20250830_0356</a>
+<a href="archive/20250829_0355.html">20250829_0355</a>
+<a href="archive/20250828_0333.html">20250828_0333</a>
+<a href="archive/20250827_1654.html">20250827_1654</a>
+<a href="archive/20250827_1602.html">20250827_1602</a>
+<a href="archive/20250827_1557.html">20250827_1557</a>
+<a href="archive/20250827_0320.html">20250827_0320</a>
+<a href="archive/20250826_0320.html">20250826_0320</a>
+<a href="archive/20250825_1752.html">20250825_1752</a>
+<a href="archive/20250825_1709.html">20250825_1709</a>
+<a href="archive/20250825_1652.html">20250825_1652</a>
+<a href="archive/20250825_1647.html">20250825_1647</a>
+<a href="archive/20250825_1645.html">20250825_1645</a>
+<a href="archive/20250825_1631.html">20250825_1631</a>
+<a href="archive/20250825_1606.html">20250825_1606</a>
+<a href="archive/20250825_1559.html">20250825_1559</a>
+<a href="archive/20250825_1558.html">20250825_1558</a>
+<a href="archive/20250825_1556.html">20250825_1556</a>
+<a href="archive/20250825_1531.html">20250825_1531</a>
+<a href="archive/20250825_1525.html">20250825_1525</a>
+<a href="archive/20250825_1516.html">20250825_1516</a>
+<a href="archive/20250825_1450.html">20250825_1450</a>
+<a href="archive/20250825_1444.html">20250825_1444</a>
+<a href="archive/20250825_1438.html">20250825_1438</a>
+<a href="archive/20250825_1414.html">20250825_1414</a>
+<a href="archive/20250825_1413.html">20250825_1413</a>
+<a href="archive/20250825_1410.html">20250825_1410</a>
+<a href="archive/20250825_1408.html">20250825_1408</a>
+<a href="archive/20250825_1405.html">20250825_1405</a>
+<a href="archive/20250825_1401.html">20250825_1401</a>
+<a href="archive/20250825_1355.html">20250825_1355</a>
+<a href="archive/20250825_1347.html">20250825_1347</a>
+<a href="archive/20250825_1345.html">20250825_1345</a>
+<a href="archive/20250825_1344.html">20250825_1344</a>
+<a href="archive/20250825_1343.html">20250825_1343</a>
+<a href="archive/20250825_1340.html">20250825_1340</a>
+<a href="archive/20250825_1339.html">20250825_1339</a>
+<a href="archive/20250825_1333.html">20250825_1333</a>
+<a href="archive/20250825_1323.html">20250825_1323</a>
+<a href="archive/20250825_1317.html">20250825_1317</a>
+<a href="archive/20250825_1243.html">20250825_1243</a>
+<a href="archive/20250824_0342.html">20250824_0342</a>
+<a href="archive/20250823_0343.html">20250823_0343</a>
+<a href="archive/20250823_0142.html">20250823_0142</a>
+<a href="archive/20250822_2331.html">20250822_2331</a>
+<a href="archive/20250822_2308.html">20250822_2308</a>
+<a href="archive/20250822_2258.html">20250822_2258</a>
+<a href="archive/20250822_2241.html">20250822_2241</a>
+<a href="archive/20250822_2228.html">20250822_2228</a>
+<a href="archive/20250822_2206.html">20250822_2206</a>
+<a href="archive/20250822_2147.html">20250822_2147</a>
+<a href="archive/20250822_2111.html">20250822_2111</a>
+<a href="archive/20250822_1259.html">20250822_1259</a>
+<a href="archive/20250822_1233.html">20250822_1233</a>
+<a href="archive/20250822_1229.html">20250822_1229</a>
+<a href="archive/20250822_1223.html">20250822_1223</a>
+<a href="archive/20250822_1210.html">20250822_1210</a>
+<a href="archive/20250822_1201.html">20250822_1201</a>
+<a href="archive/20250822_1111.html">20250822_1111</a>
+<a href="archive/20250822_1058.html">20250822_1058</a>
+<a href="archive/20250822_1052.html">20250822_1052</a>
+<a href="archive/20250822_1045.html">20250822_1045</a>
+<a href="archive/20250822_0657.html">20250822_0657</a>
+<a href="archive/20250822_0553.html">20250822_0553</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>
