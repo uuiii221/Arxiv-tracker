@@ -1,0 +1,46 @@
+[
+  {
+    "id": "http://arxiv.org/abs/2612.45735v1",
+    "title": "Rethinking Data, Annotation, and Targets in Deep Learning for Skin Image Analysis",
+    "authors": [
+      "Kumar Abhishek"
+    ],
+    "primary_category": null,
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "published": "2026-12-29T01:13:56+00:00",
+    "updated": "2026-12-29T01:13:56+00:00",
+    "comments": "Published at the Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026 Doctoral Symposium; 13 pages, 1 figure",
+    "journal_ref": null,
+    "venue_inferred": "MICCAI",
+    "summary": "Deep learning for dermatological image analysis now rivals expert accuracy on standard benchmarks. That progress, however, rests on simplifying assumptions that ease benchmarking but diverge from the conditions of clinical practice. My doctoral research revisits one at each stage of the skin-lesion pipeline: that the standard training recipe suits scarce, imbalanced, and imperfectly labeled data; that a lesion has a single correct segmentation; and that the diagnosis is the only output worth predicting. On training, I introduce a Matthews correlation coefficient segmentation loss for severe class imbalance; $ζ$-mixup, a manifold-preserving generalization of mixup; and a quality-guided semi-supervised framework that grounds pseudolabel reliability in predicted segmentation quality rather than model confidence. On annotation, I discover plausible, diverse segmentation \"styles\" without annotator correspondence, and show that inter-annotator agreement is associated with malignancy, is predictable from the image alone, and, used as a \"soft\" clinical feature, improves diagnostic accuracy. On the target, I predict clinical management directly rather than inferring it from diagnosis, and recover lesion elevation, a property clinicians assess by palpation, from 2D images. Alongside these methods I release corrected benchmarks and the largest public multi-annotator skin lesion segmentation dataset. Together, this work treats data quality, annotator disagreement, and the choice of prediction target as design decisions rather than defaults, and provides the public resources needed to study them.",
+    "html_url": "https://arxiv.org/abs/2612.45735v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45735v1",
+    "code_urls": [
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [],
+    "figure_status": "not_found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2612.45735v1",
+      "format": "pdf",
+      "pages": 13,
+      "text_pages": 13,
+      "characters": 44699,
+      "bytes": 456811,
+      "sha256": "b61a1bc8ef087db1df99439c291ea693bb1b8fe6d0c61abf32abe8e4f7ff0516"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "该博士论文围绕皮肤图像分析流程的三个阶段，质疑并改进三类默认假设：训练目标与数据增强是否适合稀缺、不平衡、标注不完美的数据；病灶分割是否存在唯一正确标注；诊断是否为唯一值得预测的目标。作者提出MCC分割损失、ζ-mixup、质量引导半监督学习、无需标注者对应的StyleSeg分割风格发现、将标注者间一致性作为可预测的临床特征，以及直接预测临床管理决策和从2D图像恢复病灶隆起。论文报告了多项基准上的改进，并发布修正数据集与大规模多标注者分割数据集。",
+      "tldr": "",
+      "full_md": "# 论文阅读笔记：Rethinking Data, Annotation, and Targets in Deep Learning for Skin Image Analysis\n\n## 1. 问题与动机\n\n本文是一篇博士论文综述性论文，主张皮肤图像深度学习在标准基准上已接近专家水平 [p. 1]，但这一进展依赖若干简化假设，而这些假设与临床实践不符 [p. 1-2]。作者将皮肤病灶分析视为一个流水线：数据收集与标注、病灶分割、预测输出，并指出每个阶段都存在被默认接受但值得质疑的假设 [p. 2]。\n\n具体而言：(i) 皮肤标注稀缺、昂贵且类别不平衡，现有标签高效方法（半监督、弱监督、自监督）虽已发展，但在训练目标、数据增强和伪标签可信度估计上仍有改进空间 [p. 2]；(ii) 专家分割存在标注者间与标注者内变异，但标准做法是将多个标注聚合为单一共识掩码，丢弃了变异信息 [p. 2]；(iii) 诊断虽几乎是通用预测目标，但临床实际采取的是管理决策，且临床依赖的隆起等线索无法从2D RGB图像直接记录 [p. 2]。作者据此提出三个研究问题，分别对应流水线三个阶段 [p. 2]。\n\n作者强调这些问题不限于皮肤科，严重类别不平衡、标注预算稀缺、专家分歧、标签与临床决策不匹配在各模态中普遍存在，皮肤科因具备公开多标注者分割、管理决策与隆起标注、多站点人口学丰富数据集而成为合适试验场 [p. 2]。\n\n## 2. 方法\n\n### 问题一：稳健、标签高效的训练\n\n**MCC分割损失**：作者指出Dice损失仅由真阳性、假阳性、假阴性计算，对病灶较小时占主导的真阴性不敏感 [p. 5]。作者提出基于Matthews相关系数（MCC）的损失，MCC同时考虑混淆矩阵全部四项，取值范围为−1到1（−1表示完全不相交，1表示完美预测），训练时最小化其可微补 [p. 5]。\n\n**ζ-mixup**：标准mixup对两个样本做凸组合，可能将增强样本置于数据流形之外并赋予不合理标签 [p. 5]。作者提出ζ-mixup，通过p-级数插值对T≥2个样本做凸组合，包含mixup作为特例，并声称更好地保持数据内在维度 [p. 5]。该方法可归约为对一个小批次的单次矩阵乘法，是无需改动网络或训练循环的即插即用替换 [p. 5]。\n\n**质量引导半监督学习**：作者指出分割质量可在无真值时估计，但现有估计器评估的是已完成的分割 [p. 5]。作者提出训练一个专用网络从图像-掩码对估计分割质量；该预测器从合成损坏和部分训练的分割模型产生的受控质量掩码中学习，从而见到训练过程中出现的错误模式而非仅合成错误 [p. 5]。质量估计通过质量感知正则化损失和基于质量的伪标签重加权进入训练，可作为现有SSL方法的即插即用增强 [p. 5]。\n\n### 问题二：将变异性视为信号\n\n**无需标注者对应的分割风格发现**：作者提出分割风格发现问题，并提出StyleSeg，从无标注者对应信息的图像-掩码对语料中学习合理、多样且语义一致的分割“风格”，同时提出AS2度量量化发现风格与标注者偏好之间的一致性 [p. 5]。\n\n**标注者间一致性作为临床特征**：作者将标注者间一致性（IAA）作为可测量量，依次检验三点：是否与恶性相关、能否仅从图像预测、该预测是否有用 [p. 5]。作者称预测的IAA可作为多任务目标中的“软”临床特征，使仅用图像训练的模型能依据专家预期分歧程度来条件化其恶性预测 [p. 5-6]。\n\n### 问题三：临床对齐的目标\n\n**直接预测管理决策**：作者指出临床实际采取的是管理决策（如安抚、监测、切除），它并非诊断的确定性函数：同一诊断因病灶部位和患者元数据不同而对应不同管理，且某些情况下切除活检本身才确立诊断 [p. 6]。作者提出从病灶图像加患者元数据直接预测管理，而非由预测诊断推断；管理是比细粒度诊断更粗的目标，直接预测可避免将诊断不确定性传播到临床决策 [p. 6]。\n\n**从2D图像恢复病灶隆起**：皮肤科医生通过触诊评估隆起，它影响ABCDE规则中的“演变/隆起”成分，但远程皮肤科和纯图像CAD通常无法获得 [p. 6]。作者提出从单张2D图像预测图像级隆起标签，用训练好的预测器为缺少该标签的数据集打标，并将估计的隆起作为辅助输入送入诊断模型 [p. 6]。\n\n## 3. 贡献\n\n作者声称的贡献包括：三类无需架构修改的训练方法（MCC损失、ζ-mixup、质量引导SSL）[p. 5-6]；StyleSeg与AS2度量，以及将IAA作为可预测临床特征 [p. 5]；直接预测管理与恢复隆起 [p. 6]；以及发布修正基准（DermaMNIST-C、DermaMNIST-E、Fitzpatrick-C）和多标注者数据集ISIC-MultiAnnot、IMA++ [p. 7]。\n\n我的解读：本文是博士论文概述而非单一方法论文，其核心主张是“数据质量、标注者分歧和预测目标选择应作为设计决策而非默认值” [p. 1]。各方法分别发表于不同会议/期刊 [p. 4]，本文提供的是统一框架与结果汇总，而非完整实验细节。\n\n## 4. 实验与结果\n\n**问题一**：MCC损失在三个公开数据集上相对Dice训练显著提升平均Jaccard指数，最高提升11.25%，并在三个数据集上均获得更好的敏感度-特异度权衡 [p. 6]。ζ-mixup更好地保持数据内在维度，在26个自然与医学图像分类数据集上优于mixup、CutMix和标准增强 [p. 6]。质量引导SSL在跨皮肤镜与结肠镜的五个数据集、三种分割架构上优于基于置信度和不确定性的SSL基线，且标注集与未标注集来自不同来源，更接近临床实践 [p. 6]。作者指出三者均无需架构修改 [p. 6]。\n\n**问题二**：StyleSeg在四个公开SLS数据集上持续优于竞争方法，产生多样且合理的分割；即使建模十种风格，其最不合理分割与真值的吻合度仍远高于多假设基线，且发现风格与记录的标注者偏好一致 [p. 6]。在IMA++上，良性病灶的IAA高于恶性；作者比较完整分布而非仅均值，确认一致性与恶性存在统计显著关联（p<0.001）[p. 6-7]。一致性可直接从皮肤镜图像预测，作为多任务模型中的“软”临床特征，在IMA++和四个公开数据集上将恶性分类的平衡准确率提升4.2% [p. 7]。\n\n**问题三**：在Interactive Atlas of Dermoscopy（1,011例、20种诊断、三种管理决策）上，直接预测管理比先预测诊断再推断管理总体准确率高13.73%，并显著降低过度切除率，错误预测为切除的病例减少24.56% [p. 7]。由于两模型看到相同图像并共享骨干，增益归因于预测目标的改变而非诊断任务重标注 [p. 7]。在公开MClass-D基准上，模型的管理建议与157名皮肤科医生的吻合度与医生彼此间吻合度相当 [p. 7]。隆起预测标签作为辅助输入提升诊断分类，AUROC增益最高6.29% [p. 7]。\n\n**数据资源**：作者审计了DermaMNIST、其来源HAM10000和Fitzpatrick17k，发现数据质量问题会抬高报告性能 [p. 7]。HAM10000的10,015张图像仅来自7,470个唯一病灶，DermaMNIST划分未考虑该重叠，导致13.47%的病灶出现在多个划分中 [p. 7]。作者发布修正数据集DermaMNIST-C、DermaMNIST-E、Fitzpatrick-C [p. 7]。IMA++包含14,967张皮肤镜图像的17,684个分割掩码，其中2,394张各带2至5个掩码，并含标注者技能水平和分割工具元数据 [p. 7]。\n\n## 5. 评估\n\n**有支持的结论**：论文报告了多项带具体数字的改进（MCC损失最高11.25% Jaccard提升、管理预测13.73%准确率提升、24.56%过度切除减少、IAA特征4.2%平衡准确率提升、隆起辅助最高6.29% AUROC提升）[p. 6-7]，并提供了数据集审计的具体发现（13.47%病灶跨划分）[p. 7]。\n\n**报告的限制与未来工作**：作者承认三条研究线目前基本独立发展，下一步是将标注变异和预测分割质量贯穿到管理决策，构建不确定性感知决策支持模型 [p. 8]。作者指出IAA目前通过标注者对间指标平均汇总，无法区分“一名标注者与其余不一致”与“所有标注者轻度不一致”，需要原则性的群体度量 [p. 8]。作者还指出分歧目前按每图像一个数值预测，而实际分歧空间局部化于模糊边界，预测密集空间图可指导标注并反馈不确定性 [p. 8]。作者强调工作需从回顾性基准走向与临床合作者的前瞻性评估 [p. 8]。\n\n**缺失证据**：本文为概述性论文，未报告各方法的具体训练超参数、骨干网络细节、数据划分比例、标注预算、随机种子或统计检验方法；多数结果引用自已发表论文 [p. 4, 9-10]。MCC损失“三个公开数据集”的具体名称、质量引导SSL“五个数据集”与“三种架构”的具体名称、StyleSeg“四个公开SLS数据集”的具体名称均未在本文列出 [p. 6]。ζ-mixup的p-级数插值具体公式、MCC损失的可微补具体形式、质量感知正则化损失的具体表达式均未给出 [p. 5]。\n\n## 6. 复现\n\n本文报告的可复现设置有限：\n- MCC损失：最小化MCC的可微补，MCC范围−1到1 [p. 5]；具体公式未报告。\n- ζ-mixup：对T≥2样本用p-级数插值做凸组合，可归约为小批次单次矩阵乘法，无需改网络或训练循环 [p. 5]；p值、T值未报告。\n- 质量引导SSL：训练专用质量估计网络，用合成损坏和部分训练模型产生的掩码训练，通过质量感知正则化损失和伪标签重加权接入 [p. 5]；网络结构、损坏类型、损失权重未报告。\n- StyleSeg：从无标注者对应的图像-掩码对学习风格，AS2度量量化风格与标注者偏好一致性 [p. 5]；风格数（结果中提到十种风格）[p. 6]、训练细节未报告。\n- 管理预测：输入为病灶图像加患者元数据，与诊断推断模型共享骨干 [p. 6-7]；骨干类型、元数据字段未报告。\n- 隆起预测：从单张2D图像预测图像级标签，作为辅助输入 [p. 6]；标签来源、辅助输入融合方式未报告。\n- 数据集：IMA++含14,967张图像、17,684个掩码、2,394张多掩码图像 [p. 7]；Interactive Atlas of Dermoscopy含1,011例、20诊断、3管理决策 [p. 7]；MClass-D涉及157名皮肤科医生 [p. 7]。\n- 未报告：训练/验证/测试划分、标注预算、学习率、批大小、迭代轮数、硬件、代码链接。\n\n复现需查阅各原始发表论文 [p. 4, 9-10] 获取完整细节。",
+      "source": "fulltext"
+    }
+  }
+]
