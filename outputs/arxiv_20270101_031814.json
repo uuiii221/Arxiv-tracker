@@ -1,0 +1,65 @@
+[
+  {
+    "id": "http://arxiv.org/abs/2612.48107v1",
+    "title": "Wavelet-Domain Multi-Scale Enhancement and Spectral Regularization for Semi-Supervised Ultrasound Image Segmentation",
+    "authors": [
+      "Xinwei Zhang",
+      "Junyu Wu",
+      "Chunyi Yue",
+      "Jax Luo",
+      "Xiangyu Meng",
+      "Guoping Xu"
+    ],
+    "primary_category": null,
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "published": "2026-12-30T09:42:35+00:00",
+    "updated": "2026-12-30T09:42:35+00:00",
+    "comments": "32 pages, 6 figures",
+    "journal_ref": null,
+    "venue_inferred": null,
+    "summary": "Ultrasound image segmentation is essential for computer-aided diagnosis owing to its non-invasive, low-cost and real-time advantages. However, accurate segmentation remains challenging due to variable anatomical scales, ambiguous boundaries, speckle noise and limited pixel-level annotations. This work proposes a frequency-decoupled semi-supervised framework named WMSR (Wavelet Multi-Scale Enhancement and Spectral Regularization) to improve cross-scale feature learning and generalization under scarce labels. Built on a teacher-student weak-to-strong consistency scheme with a frozen pre-trained Vision Transformer encoder and a Dense Prediction Transformer decoder, WMSR integrates the Wavelet Low-Frequency Multi-Scale (WLMS) module to aggregate multi-receptive-field features in the low-frequency sub-band of 2D-DWT, together with 2D Spectral Wavelet Dropout (SWD) at the bottleneck to randomly mask high-frequency sub-bands and suppress speckle artifacts. Evaluated on three public ultrasound datasets (BUS-BRA, TN3K, CCAUI), WMSR outperforms eight semi-supervised baselines under both 1% and 5% labeled settings and achieves favorable zero-shot cross-organ generalization. Ablation studies verify the complementary roles of WLMS and SWD. The results show that the joint wavelet-based low-frequency enhancement and high-frequency spectral regularization improves structural completeness and boundary precision for semi-supervised ultrasound segmentation. Our code will be released at [https://github.com/xwdevai/WMSR](https://github.com/xwdevai/WMSR).",
+    "html_url": "https://arxiv.org/abs/2612.48107v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48107v1",
+    "code_urls": [
+      "https://github.com/xwdevai/WMSR",
+      "https://huggingface.co/huggingface",
+      "https://huggingface.co/docs/hub/spaces"
+    ],
+    "project_urls": [],
+    "other_urls": [],
+    "figures": [
+      {
+        "filename": "58d2559edd184167e174f6bc.png",
+        "number": 2,
+        "page": 8,
+        "caption": "Fig. 2. Overall architecture of the proposed WMSR framework and its wavelet-domain modules. (a) Overall pipeline: the pretrained DINOv2 encoder parameters remain frozen during training, while the four WLMS modules inserted after blocks 3, 6, 9, and 12 and the DPT decoder are trainable; the SWD modules at the encoder–decoder bottleneck apply frequency-selective regularization before DPT decoding during training only. (b) WLMS performs four-branch",
+        "kind": "figure",
+        "source_url": "https://arxiv.org/pdf/2612.48107v1#page=8",
+        "sha256": "58d2559edd184167e174f6bc3ecea0530b24fdda51a10a77c1edc5e78775ea02",
+        "width": 1224,
+        "height": 1010,
+        "bytes": 252814
+      }
+    ],
+    "figure_status": "found",
+    "fulltext_source": {
+      "url": "https://arxiv.org/pdf/2612.48107v1",
+      "format": "pdf",
+      "pages": 32,
+      "text_pages": 32,
+      "characters": 120378,
+      "bytes": 1659817,
+      "sha256": "3fc9bc4813518f86d9396a651752a97bbc72520d76e7246f220e38606ffbc6d9"
+    },
+    "notes_zh": {
+      "digest_en": "",
+      "digest_zh": "WMSR在冻结DINOv2-Small编码器+DPT解码器的教师-学生弱到强一致性框架中，引入两个小波域模块：WLMS在编码器第3/6/9/12块后对2D-Haar DWT的低频LL子带做四分支多感受野卷积残差聚合、高频子带原样旁路；SWD在瓶颈处用db3小波仅对LH/HL/HH子带做p=0.1的Bernoulli掩码（仅学生强增强无标签分支训练时启用）。在BUS-BRA、TN3K、CCAU三个公开超声数据集1%/5%标注下均优于8个半监督基线，且BUS-BRA→TN3K零样本迁移领先；消融显示WLMS单独有效、SWD单独反而降性能、二者组合最佳，且低频子带对结构定位最关键。",
+      "tldr": "",
+      "full_md": "# WMSR：小波域多尺度增强与谱正则化的半监督超声分割阅读笔记\n\n## 1. 问题与动机\n\n超声分割面临目标尺度差异大、边界模糊、斑点噪声强、像素级标注昂贵四重困难 [p. 2]。作者指出两类现有方法不足：其一，CNN多分支/ASPP/FPN等虽能提供多感受野，但把低频结构聚合与高频细节处理混在同一空间表示中；而ViT（如DINOv2）token网格分辨率固定，缺乏层级多尺度归纳偏置，DPT虽在解码端重组多深度特征，但编码器内部仍缺少频率选择性的局部多尺度建模 [p. 3]。其二，半监督一致性中的特征扰动（Dropout、SpatialDropout、互补通道掩码）都在空间域整通道置零，会同时抹掉低频轮廓与高频斑点，无法独立调节高频噪声 [p. 3–4]。因此作者提出频率解耦策略：低频做多尺度增强、高频做随机正则。\n\n## 2. 方法\n\n**整体架构**（Fig. 2(a)，[p. 8]）：冻结的DINOv2-Small编码器（L=12块，C=384，patch=14），在第3、6、9、12块后插入4个可训练WLMS模块；四个读出特征经SWD（仅训练时）送入可训练DPT解码器；整体置于教师-学生弱到强一致性流程中 [p. 8–9]。\n\n**2D-DWT基础**：一级DWT把特征图分解为LL（低频近似）与LH/HL/HH（水平/垂直/对角高频细节），可逆重构 [p. 9–10]。\n\n**WLMS**（Fig. 2(b)，[p. 8, 10–11]）：对第l块patch token重排为2D特征，奇数尺寸先复制填充，做一级Haar DWT得{LL,LH,HL,HH}。仅在LL上并行施加4个无偏置卷积分支，核/膨胀率{(k,d)}={(1,1),(3,1),(3,2),(3,4)}，各接GELU，输出逐元素平均后加恒等残差：LL' = LL + (1/4)Σ GELU(Conv_{k_m,d_m}(LL))。三个高频子带原样旁路，再经IDWT并裁剪回原尺寸。l∈{3,6,9}的更新token继续前传，四个深度读出经LayerNorm形成F3/F6/F9/F12；训练时对冻结块用非重入梯度检查点以维持梯度流。\n\n**SWD**（Fig. 2(c)，[p. 8, 11–12]）：对四个读出特征用db3小波做一级DWT，LL保持不变，对每个高频子带独立采样标量Bernoulli(1−p)掩码（p=0.1，广播到整个batch/通道/空间），保留部分按1/(1−p)缩放以保持无偏，再IDWT并裁剪。SWD仅在学生网络处理无标签强增强分支时启用，在标注监督、EMA教师推理、验证与测试时完全关闭。\n\n**DPT解码** [p. 12]：1×1卷积把384通道映射为[48,96,192,384]，经转置卷积/恒等/步长卷积构造四级金字塔（518×518输入下为148/74/37/19），统一到64通道后经4个RefineNet块自顶向下融合（19→37→74→148→296），分割头（3×3 Conv+ReLU+1×1 Conv）输出logits并双线性上采样。\n\n**训练目标** [p. 12–13]：标注图像用像素级交叉熵L_s；无标签图像经弱增强送入EMA教师得概率P^w、硬伪标签与置信掩码M^w（阈值τ=0.95）；两个独立强增强视图（颜色抖动、随机灰度、高斯模糊、CutMix，CutMix区域置换同步作用于伪标签与掩码）送入带SWD的学生，一致性损失L_u为两分支掩码交叉熵平均；总损失L_total=(L_s+L_u)/2。仅更新WLMS与DPT，教师权重按θ̄_t=α_t θ̄_{t−1}+(1−α_t)θ_t更新，α_t=min(1−1/(t+1),0.996)。\n\n## 3. 贡献\n\n作者主张的新颖性：(1) WMSR框架及WLMS模块——在多个编码阶段仅对下采样低频子带做多感受野残差聚合、高频旁路；(2) 将2D SWD作为编码器-解码器瓶颈处的频率选择性正则，替代空间互补通道dropout；(3) 在三个公开超声基准上系统验证 [p. 4]。我的解读：SWD本身源自文献[27]（分类/检测），WLMS的四分支多尺度卷积与残差结构也属常见设计；真正的新意在于把二者组合进冻结ViT+DPT的弱到强一致性流程，并给出频率解耦必要性的消融证据（Table 5–7、9–10）。\n\n## 4. 实验与结果\n\n**数据与划分** [p. 13–14]：BUS-BRA（1875图，1312/188/375训练/验证/测试；1%为13标注+1299无标注，5%为66+1246）；TN3K（3493图，2445/349/699；1%为25+2420，5%为122+2323）；CCAU（1100图，770/110/220；1%为8+762，5%为39+731）。指标：IoU、Dice、HD95（像素）。\n\n**设置** [p. 14]：PyTorch，单张RTX 4090；AdamW（β1=0.9，β2=0.999，weight decay 0.01），学习率2×10⁻⁴，多项式衰减power 0.9；每迭代2标注+2无标注，每无标注样本生成2个强增强视图；输入随机缩放裁剪至518×518；100 epochs，固定种子0，按验证集前景IoU选checkpoint。基线：ADVENT、BCP、FixMatch、ICT、MT、UA-MT、URPC（标准2D U-Net骨干）与UniMatch V2（与WMSR共享相同冻结DINOv2-Small+DPT），同一划分与标注比例 [p. 15]。\n\n**主结果**（Table 1–3，[p. 15–17]）：\n- BUS-BRA：1%时IoU 82.70/Dice 90.53/HD95 15.11（UniMatch V2为80.29/89.07/20.16，BCP为69.79/82.21/52.87）；5%时83.31/90.90/21.22（UniMatch V2为80.78/89.37/22.49）。\n- TN3K：1%时69.47/81.99/57.10（UniMatch V2为68.22/81.11/66.92）；5%时71.74/83.55/50.58（UniMatch V2为69.93/82.31/66.39）。\n- CCAU：1%时90.73/95.14/7.80（UniMatch V2为90.21/94.85/9.52）；5%时91.59/95.61/7.35（UniMatch V2为91.28/95.44/10.27）。\n作者指出BUS-BRA 5%的HD95高于1%（21.22 vs 15.11）与checkpoint按IoU选择及p=0.1在5%下正则偏弱有关，Table 8显示p=0.4时5% HD95降至14.55、Dice 91.12% [p. 16]。\n\n**消融**（5%标注，Table 4，[p. 17–18]）：基线（无WLMS/SWD）Dice为89.37/82.31/95.44；仅WLMS升至90.46/83.01/95.58且HD95大幅下降（22.49→17.35等）；仅SWD反而降至89.03/80.92/95.24且HD95升高；二者合用达最高Dice（90.90/83.55/95.61）与TN3K、CCAU最低HD95（50.58、7.35）。注意BUS-BRA上WLMS单独HD95（17.35）优于组合（21.22）。\n\n**其他消融**：Table 5（[p. 19]）显示去掉任一模块的DWT都会降低1% IoU/Dice，但5%下两变体HD95（17.31/18.00）低于ALL-DWT（21.22）。Table 6（[p. 20]）1%下移除LL导致Dice骤降（BUS-BRA 89.54→78.25，TN3K 81.58→59.12），移除高频影响较小但仍明显。Table 7（[p. 20–21]）WLMS卷积仅作用于LL最优。Table 8（[p. 21]）p扫描：1%下p=0.1最佳，5%下p=0.4最佳（83.69/91.12/14.55）。Table 9（[p. 22]）SWD仅掩码高频最优。Table 10（[p. 22–23]）db3优于Haar（BUS-BRA 5% IoU +1.38%）。\n\n**零样本迁移**（Table 11，[p. 23–24]）：BUS-BRA训练模型直接测TN3K，1%时WMSR 49.79/66.48/89.76，5%时50.45/67.07/89.31，均优于UniMatch V2（48.80/65.59/98.56；49.40/66.13/101.13）；多数CNN基线Dice≤40%。\n\n**可视化** [p. 24–27]：Fig. 4–6展示5%标注下定性对比与CCAU Grad-CAM，作者称WMSR掩码更完整、边界更平滑、激活更集中于管腔。\n\n## 5. 评估\n\n支持的结论：在统一划分与设置下，WMSR相对8个基线在三个数据集两种标注比例上均取得最高IoU/Dice与最低HD95；消融支持WLMS与SWD的互补性及低频子带对结构定位的关键作用；零样本迁移优势明显。局限与缺失证据：(1) 作者自述WLMS使用固定单级Haar与预定义膨胀率、SWD使用固定p，可能不适应不同探头/深度/标注比例，建议可学习小波提升与自适应dropout [p. 27–28]；(2) 仅2D超声、单一种子（seed 0）、无重复实验方差或显著性检验；(3) 基线骨干不同（CNN vs ViT），与UniMatch V2的差距较小（如CCAU 5% IoU +0.31%），部分HD95优势在5%下反转（Table 5、7、9）；(4) 未报告参数量/推理开销对比，尽管声称WLMS开销小；(5) 未在3D或其他模态验证。\n\n## 6. 复现\n\n已报告：DINOv2-Small冻结编码器、DPT解码器、WLMS插于第3/6/9/12块（Haar，四分支{(1,1),(3,1),(3,2),(3,4)}，GELU，平均+残差）、SWD（db3，p=0.1，仅学生强增强无标签分支）、τ=0.95、EMA最大0.996、AdamW超参、学习率2×10⁻⁴多项式衰减0.9、518×518输入、100 epochs、seed 0、按验证IoU选模型、数据划分与标注数量、强增强类型（颜色抖动/随机灰度/高斯模糊/CutMix）。未报告：弱增强具体形式、CutMix的β/比例参数、batch内无标注样本数以外的总batch、梯度检查点实现细节、DPT各层通道与RefineNet具体配置（仅给出部分）、推理时是否使用教师或学生、代码仓库尚未发布（仅承诺）。",
+      "source": "fulltext"
+    }
+  }
+]
